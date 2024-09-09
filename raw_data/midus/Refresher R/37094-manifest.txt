@@ -1,0 +1,71 @@
+File Manifest for ICPSR 37094
+
+Ryff, Carol D., and Richard J. Davidson. Midlife in the United States
+(MIDUS Refresher): Neuroscience Project, 2012-2016. ICPSR37094-v2. Ann
+Arbor, MI: Inter-university Consortium for Political and Social Research
+[distributor], 2019-12-16. http://doi.org/10.3886/ICPSR37094.v2
+
+Details on the version history can be found below the file listings.
+
+
+Study-level Documentation
+
+    Filename                            Record  Record    Var.    Date        MD5
+                                        Length  Count     Count   Updated     Checksum
+
+    37094-descriptioncitation.pdf       -       -         -       2019-12-16  -
+
+    37094-related_literature.txt        -       -         -       daily       -
+
+    37094-manifest.txt                  -       -         -       daily       -
+
+
+DS0001 Midlife in the United States (MIDUS Refresher): Neuroscience
+Project, 2012-2016
+
+    Filename                            Record  Record    Var.    Date        MD5
+                                        Length  Count     Count   Updated     Checksum
+
+    37094-0001-Codebook-ICPSR.pdf       -       -         -       2019-12-16  44f34ea20f27faeed6cf31a0652066e1
+
+    37094-0001-Codebook-MIDUS_DDI.pdf   -       -         -       2019-12-16  a49c657106eced0cf5e46edf978499ca
+
+    37094-0001-Data.dta                 -       138       493     2019-12-16  5f05c6dff5dd51e561880e1d68790335
+
+    37094-0001-Data.rda                 -       138       493     2019-12-16  717ef8ae320267fe723d1c3e583d24d5
+
+    37094-0001-Data.sav                 -       138       493     2019-12-16  8bcc487bd6da7655e33d06abdb7f513d
+
+    37094-0001-Data.stc                 -       138       493     2019-12-16  014ae388017ac8fc2d878dd5a57b8f8e
+
+    37094-0001-Data.tsv                 -       138       493     2019-12-16  c8ea5e9dfdef7e5b2b93f152ca0eae50
+
+    37094-0001-Data.txt                 2661    138       493     2019-12-16  126ee0d58315c8b7daaaf531a65ee26e
+
+    37094-0001-Documentation-CANTAB.pdf -       -         -       2019-12-16  5f13a45fffbdfa71eb4c0536b423022e
+
+    37094-0001-Documentation-acknowledgement.pdf -       -         -       2019-12-16  d383c558a3dabd3196525baa9e8a0a8a
+
+    37094-0001-Documentation-instruments.pdf -       -         -       2019-12-16  a41963ae7ada60e08e579799d1506229
+
+    37094-0001-Documentation-psychophysiology.pdf -       -         -       2019-12-16  0ac814d6182125e1b37a5f7ef2d2763c
+
+    37094-0001-Documentation-readme.pdf -       -         -       2019-12-16  b687401af8d446015b18291dda553e4c
+
+    37094-0001-Documentation-scales.pdf -       -         -       2019-12-16  88a3850b65c0ece452400c927d634630
+
+    37094-0001-Documentation-variable_names.pdf -       -         -       2019-12-16  f26eb07d14a3e7c2991fca4f89a05d6f
+
+    37094-0001-Setup.dct                -       -         -       2019-12-16  52f5dadf096c407c4b3f2f56c8c72e43
+
+    37094-0001-Setup.do                 -       -         -       2019-12-16  4e673337c3edde698f221ba2c73552ae
+
+    37094-0001-Setup.sas                -       -         -       2019-12-16  654100acaa5812f2d7e4589b8574a184
+
+    37094-0001-Setup.sps                -       -         -       2019-12-16  28e3c9e4e8b3373c62cead44d370ebaf
+
+
+Version History
+
+2019-12-16 This collection has been updated to include fully curated data
+files with standardized labels and an ICPSR codebook with question text.

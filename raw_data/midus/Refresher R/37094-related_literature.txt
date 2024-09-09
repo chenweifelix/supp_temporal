@@ -1,0 +1,41 @@
+Bibliography
+Midlife in the United States (MIDUS Refresher): Neuroscience Project, 2012-
+2016
+
+This bibliography includes published and unpublished works that are related 
+to ICPSR study 37094. It includes works that are based on primary
+or secondary analysis of the data, or which describe or critique those
+data or the collection methodology. 
+
+If you publish a work or know of other works that are based on these data,
+please send the complete citation and name of the ICPSR study used to:
+icpsr-biblio-notify@umich.edu 
+
+
+1. Craig, Curtis M.; Neilson, Brittany N.; Klein, Martina I.; Overbeek,
+Randy W., "Self-reported nature exposure and its association with well-
+being as measured with affect and cognition." Visions for Sustainability.
+2019, (11), 83 - 84. DOI: 10.13135/2384-8677/3380
+Full text: http://www.ojs.unito.it/index.php/visions/article/view/3380/3083
+
+2. Grupe, Daniel W.; Schaefer, Stacey M.; Lapate, Regina C.; Schoen, Andrew
+J.; Gresham, Lauren K.; Mumford, Jeanette A.; Davidson, Richard J.,
+"Behavioral and neural indices of affective coloring for neutral social
+stimuli." Social Cognitive and Affective Neuroscience. Mar 2018, 13, (3),
+310 - 320. DOI: 10.1093/scan/nsy011
+Full text: http://www.ojs.unito.it/index.php/visions/article/view/3380/3083
+
+3. Pedersen, Walker S.; Schaefer, Stacey M.; Gresham, Lauren K.; Lee,
+Seungbeum D.; Kelly, Michael P.; Mumford, Jeanette A.; Oler, Jonathan A.;
+Davidson, Richard J., "Higher resting-state BNST-CeA connectivity is
+associated with greater corrugator supercilii reactivity to negatively
+valenced images." NeuroImage. Feb 2020, 207, (116428),. DOI:
+10.1016/j.neuroimage.2019.116428 T32MH018931; 1F32AT010101-01
+Full text: http://www.ojs.unito.it/index.php/visions/article/view/3380/3083
+
+4. Yu, Qinggang; King, Anthony P.; Yoon, Carolyn; Liberzon, Israel;
+Davidson, Richard J.; Kitayama, Shinobu, "Interdependent self-construal
+predicts increased gray matter volume of scene processing regions in the
+brain." Biological Psychology. In press 2021,. DOI:
+10.1016/j.biopsycho.2021.108050
+Full text: http://www.ojs.unito.it/index.php/visions/article/view/3380/3083

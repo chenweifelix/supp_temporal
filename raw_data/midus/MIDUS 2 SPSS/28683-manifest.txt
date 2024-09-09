@@ -1,0 +1,78 @@
+File Manifest for ICPSR 28683
+
+Ryff, Carol D., and Richard J. Davidson. Midlife in the United States
+(MIDUS 2): Neuroscience Project, 2004-2009. ICPSR28683-v4. Ann Arbor, MI:
+Inter-university Consortium for Political and Social Research
+[distributor], 2019-01-23. http://doi.org/10.3886/ICPSR28683.v4
+
+Details on the version history can be found below the file listings.
+
+
+Study-level Documentation
+
+    Filename                            Record  Record    Var.    Date        MD5
+                                        Length  Count     Count   Updated     Checksum
+
+    28683-descriptioncitation.pdf       -       -         -       2019-01-31  -
+
+    28683-related_literature.txt        -       -         -       daily       -
+
+    28683-manifest.txt                  -       -         -       daily       -
+
+
+DS0001 Midlife in the United States (MIDUS 2): Neuroscience Project, 2004-
+2009
+
+    Filename                            Record  Record    Var.    Date        MD5
+                                        Length  Count     Count   Updated     Checksum
+
+    28683-0001-Codebook-MIDUS_DDI.pdf   -       -         -       2019-01-23  31133ce77a6f27d8c1766958b15617ac
+
+    28683-0001-Codebook.pdf             -       -         -       2019-01-23  a3179967347b1523c0503109d3210c81
+
+    28683-0001-Data.dta                 -       331       339     2019-01-23  b9db1df7993335bba37631feba8f95c1
+
+    28683-0001-Data.rda                 -       331       339     2019-01-23  96d0d79a781c057447ff0ab0d04b289e
+
+    28683-0001-Data.sav                 -       331       339     2019-01-23  45b309b06c69205586ba3a10d3f54e65
+
+    28683-0001-Data.stc                 -       331       339     2019-01-23  e51679e25f1dd56d129c2a1cc279f740
+
+    28683-0001-Data.tsv                 -       331       339     2019-01-23  c93adc5827739a9b7ce4811f4ceb68f2
+
+    28683-0001-Data.txt                 1552    331       339     2019-01-23  1e2f953340c4ae5039d30c31c7113e69
+
+    28683-0001-Documentation-instruments.pdf -       -         -       2019-01-23  bb3b80ff7b68c309c036c4cdcdde32a7
+
+    28683-0001-Documentation-readme.pdf -       -         -       2019-01-23  bdb106a34b9fd3694d384775e44e837c
+
+    28683-0001-Documentation-scales.pdf -       -         -       2019-01-23  ee6970757202f683e372d345966cf3c2
+
+    28683-0001-Documentation-varnames.pdf -       -         -       2019-01-23  94f9f28254c14aa2717a167a14ca363e
+
+    28683-0001-Questionnaire.pdf        -       -         -       2019-01-23  be02cb481904342567ee2c847ef26855
+
+    28683-0001-Setup.dct                -       -         -       2019-01-23  83d25f9b32fe10ee90bcfa0f06ab7828
+
+    28683-0001-Setup.do                 -       -         -       2019-01-23  486f5a36a71bef5194099ad709662233
+
+    28683-0001-Setup.sas                -       -         -       2019-01-23  df699dc857fcb005cb941cb6fd6703c8
+
+    28683-0001-Setup.sps                -       -         -       2019-01-23  6d72fd5ad52ff11df051f7cf88fafc8f
+
+    28683-0001-Supplemental_syntax.do   -       -         -       2019-01-23  7eb075565a30d48482709feebfdd6c9d
+
+    28683-0001-Supplemental_syntax.sas  -       -         -       2019-01-23  7c35751bf2d32737f4cdc96e6eb5ebc4
+
+    28683-0001-Zipped_package-midusxml.zip -       -         -       2019-01-23  f15a589c00b0057346760c0c60faf6ef
+
+
+Version History
+
+2019-01-23 This collection was updated to include filter, date, and
+additional electroencephalography (EEG) related variables. The study title
+was also updated to include the study time period.  2017-11-20 This
+collection is being updated, per request from the PI, to reflect a title
+change; the corresponding downloadable files are only being updated to
+reflect the title change, where applicable.  2011-10-25 The document titled
+DDI codebook has been renamed Codebook.

@@ -1,0 +1,134 @@
+Bibliography
+Midlife in the United States (MIDUS 2): Neuroscience Project, 2004-2009
+
+This bibliography includes published and unpublished works that are related 
+to ICPSR study 28683. It includes works that are based on primary
+or secondary analysis of the data, or which describe or critique those
+data or the collection methodology. 
+
+If you publish a work or know of other works that are based on these data,
+please send the complete citation and name of the ICPSR study used to:
+icpsr-biblio-notify@umich.edu 
+
+
+1. Alvarez, Gabriella M.; Hackman, Daniel A.; Miller, Adam Bryant;
+Muscatell, Keely A., "Systemic inflammation is associated with differential
+neural reactivity and connectivity to affective images." Social Cognitive
+and Affective Neuroscience. Oct 2020, 15, (10), 1024 - 1033. DOI:
+10.1093/scan/nsaa065
+
+2. Berwick, Amy Courtenay, "Relationships Between Education, Personality,
+Change in Personality Traits, and the Use of Mental Health Services Among
+Middle-aged Women Over a 10-year Time Span." Dissertation, University of
+North Carolina at Charlotte, 2013.
+
+3. Chung, Moo K.; Kim, Seung-Goo; Schaefer, Stacey M.; van Reekum, Carien
+M.; Peschke-Schmitz, Lara; Sutterer, Matthew J.; Davidson, Richard J.,
+"Improved statistical power with a sparse shape model in detecting an aging
+effect in the hippocampus and amygdala." Proceedings - Society of Photo-
+Optical Instrumentation Engineers. 2014, 90340Y. DOI: 10.1117/12.2036497
+
+4. Craig, Curtis; Neilson, Brittany; Overbeek, Randy W., "An association
+between nature exposure and physiological measures of emotion and
+cognition." Proceedings of the Human Factors and Ergonomics Society Annual
+Meeting. Sep 2016, 60, 1369 - 1373. DOI: 10.1177/1541931213601316
+
+5. Finley, Anna J.; Angus, Douglas J.; van Reekum, Carien M.; Davidson,
+Richard; Schaefer, Stacey M., "Cross-Sectional Associations Between Theta-
+Beta Ratios and Individual Peak Alpha Frequency Across Adulthood."
+PsyArXiv, Preprint. Mar 24, 2021.. DOI: 10.31234/osf.io/n7sg6
+
+6. Heller, A.S.; van Reekum, C.M.; Schaefer, S.M.; Lapate, R.C.; Radler,
+B.T.; Ryff, C.D.; Davidson, R.J., "Sustained ventral striatal activity
+predicts eudaimonic well-being and cortisol output." Psychological Science.
+in press 2013,.
+
+7. Hosseinbor, A.P.; Chung, M.K.; Koay, C.G.; Schaefer, S.M.; van Reekum,
+C.M.; Schmitz, L.P.; Sutterer, M.; Alexander, A.L.; Davidson, R.J., "4D
+hyperspherical harmonic (HyperSPHARM) representation of surface anatomy: A
+holistic treatment of multiple disconnected anatomical structures." Medical
+Image Analysis. in press 2015,. DOI: 10.1016/j.media.2015.02.004
+
+8. Hosseinbor, A.P.; Chung, M.K.; Schaefer, S.M.; van Reekum, C.M.;
+Peschke-Schmitz, L.; Sutterer, M.; Alexander, Andrew L.; Davidson, R.J.,
+"4D hyperspherical harmonic (HyperSPHARM) representation of multiple
+disconnected brain subcortical structures." In Mori, Kensaku; Sakuma,
+Ichiro; Sato, Yoshinobu; Barillot, Christian; Navab, Nassir, Medical Image
+Computing and Computer-assisted Intervention--MICCAI 2013. 16th
+International Conference Nagoya, Japan, September 22-26, 2013 Proceedings,
+Part I. 598 - 605, Heidelberg: Springer,2013.
+
+9. Hostinar, Camelia E.; Davidson, Richard J.; Graham, Eileen K.; Mroczek,
+Daniel K.; Lachman, Margie E.; Seeman, Teresa E.; van Reekum, Carien M.;
+Miller, Gregory E., "Frontal brain asymmetry, childhood maltreatment, and
+low-grade inflammation at midlife." Psychoneuroendocrinology. Jan 2017, 75,
+152 - 163. DOI: 10.1016/j.psyneuen.2016.10.026
+
+10. Javaras, K.N.; Schaefer, S.M.; van Reekum, C.M.; Lapate, R.C.;
+Greischar, L.L.; Bachhuber, D.R.; Love, G.D.; Ryff, C.D.; Davidson, R.J.,
+"Conscientiousness predicts greater recovery from negative emotion."
+Emotion. Oct 2012, 12, (5), 875 - 881. DOI: 10.1037/a0028105
+
+11. Kelley, Nicholas J.; Hughes, Matthew L., "Resting frontal EEG asymmetry
+and emotion regulation in older Adults: The Midlife in the United States
+(MIDUS) Study." Psychology and Aging. May 2019, 34, (3), 341 - 347. DOI:
+10.1037/pag0000344 T32 NS047987
+
+12. Lapate, R.C.; van Reekum, C.M.; Schaefer, S.M.; Greischar, L.L.;
+Norris, C.J.; Bachhuber, D.R.; Ryff, C.D.; Davidson, R.J., "Prolonged
+marital stress is associated with short-lived responses to positive
+stimuli." Psychophysiology. in press 2014,. DOI: 10.1111/psyp.12203
+
+13. Musek, Janek, "Toward the Best Model of Personality: Classical
+Hierarchy or Bifactor Structure?." Presented at the 17th European
+Conference on Personality, European Association of Personality Psychology
+(EAPP), Lausanne, Switzerland, Jul 15-19, 2014.
+
+14. Puccetti, Nikki A.; Schaefer, Stacey M.; van Reekum, Carien M.; Ong,
+Anthony D.; Almeida, David M.; Ryff, Carol D.; Davidson, Richard J.;
+Heller, Aaron S., "Linking amygdala persistence to real-world emotional
+experience and psychological well-being." Journal of Neuroscience. Apr 21,
+2021, 41, (16), 3721. DOI: 10.1523/JNEUROSCI.1637-20.2021
+
+15. Reading, Stephanie Rummans, "Relationship between Psychosocial Stress
+and Allostatic Load: Findings from the MIDUS study." Dissertation,
+University of California, Los Angeles, 2015.
+
+16. Ryff, Carol D.; Krueger, Robert F., The Oxford Handbook of Integrative
+Health Science. New York, NY: Oxford University Press, 2018. DOI:
+10.1093/oxfordhb/9780190676384.001.0001
+
+17. Schaefer, S.M.; Morozink Boylan, J.; van Reekum, C.M.; Lapate, R.C.;
+Norris, C.J.; Ryff, C.D.; Davidson, R.J., "Purpose in life predicts better
+emotional recovery from negative stimuli." PLOS One. 2013, 8, (11), e80329.
+DOI: 10.1371/journal.pone.0080329
+
+18. Schaefer, S.M.; van Reekum, C.M.; Lapate, R.C.; Heller, A.S.; Grupe,
+D.W.; Davidson, R.J., "The temporal dynamics of emotional responding:
+Implications for well-being and health from the MIDUS neuroscience
+project." In Ryff, Carol D.; Krueger, Robert F., The Oxford Handbook of
+Integrative Health Science. 355 - 366, New York, NY: Oxford University
+Press,2018.
+
+19. Shields, Grant S.; Moons, Wesley G., "Avoidance-related EEG asymmetry
+predicts circulating interleukin-6." Emotion. Mar 2016, 16, (2), 150 - 154.
+DOI: 10.1037/emo0000120
+
+20. Shkurko, Yulia S., "The speed and accuracy of decision making managers
+and subordinates." Siberian Journal of Psychology. 2016, 59,.
+
+21. Ward, Megan Elizabeth, "Does 'Comfort Food' Work? How Using Food to
+Cope Is Associated with Self-Reported Physical Health and Weight-Related
+Health." Masters thesis, Pennsylvania State University, 2009.
+
+22. van Reekum, C.M.; Schaefer, S.M.; Lapate, R.C.; Norris, C.J.; Tun,
+P.A.; Lachman, M.E.; Ryff, C.A.; Davidson, R.J., "Aging is associated with
+a prefrontal lateral-medial shift during picture-induced negative affect."
+Social Cognitive and Affective Neuroscience. Feb 2018, 13, (2), 156 - 163.
+DOI: 10.1093/scan/nsx144
+
+23. van Reekum, Carien M.; Schaefer, Stacey M.; Lapate, Regina C.; Norris,
+Catherine J.; Greischar, Lawrence L.; Davidson, Richard J., "Aging is
+associated with positive responding to neutral information but reduced
+recovery from negative information." Social Cognitive and Affective
+Neuroscience. 2011, 6, (2), 177 - 185. DOI: 10.1093/scan/nsq031

@@ -1,0 +1,70 @@
+File Manifest for ICPSR 38862
+
+Ryff, Carol D., and Richard J. Davidson. Midlife in the United States
+(MIDUS 3): Neuroscience Project, 2017-2022. ICPSR38862-v1. Ann Arbor, MI:
+Inter-university Consortium for Political and Social Research
+[distributor], 2023-10-18. http://doi.org/10.3886/ICPSR38862.v1
+
+
+Study-level Documentation
+
+    Filename                            Record  Record    Var.    Date        MD5
+                                        Length  Count     Count   Updated     Checksum
+
+    38862-descriptioncitation.pdf       -       -         -       2023-10-18  -
+
+    38862-related_literature.txt        -       -         -       daily       -
+
+    38862-manifest.txt                  -       -         -       daily       -
+
+
+DS0001 Midlife in the United States (MIDUS 3): Neuroscience Project, 2017-
+2022
+
+    Filename                            Record  Record    Var.    Date        MD5
+                                        Length  Count     Count   Updated     Checksum
+
+    38862-0001-Codebook-ICPSR.pdf       -       -         -       2023-10-18  2ac1098d31eb550ac17fd9e3c624f1f4
+
+    38862-0001-Codebook-MIDUS_DDI.pdf   -       -         -       2023-10-18  a4d0c180b511f730b66dc619fe4c660b
+
+    38862-0001-Data.dta                 -       231       3141    2023-10-18  fa4b33744d8e3b6bdc560794908a446e
+
+    38862-0001-Data.rda                 -       231       3141    2023-10-18  5ab193c5a9306fc9b49a22ef2ceea8f4
+
+    38862-0001-Data.sav                 -       231       3141    2023-10-18  1435059e7ca5c3c16a21eaa72905795c
+
+    38862-0001-Data.stc                 -       231       3141    2023-10-18  15f8b3be996a5668a6527cb254259af1
+
+    38862-0001-Data.tsv                 -       231       3141    2023-10-18  8f28b0701c0d100bdef2b611969951c7
+
+    38862-0001-Data.txt                 21575   231       3141    2023-10-18  61b4269f55f0f9223d7af6fe3c295e24
+
+    38862-0001-Documentation-CANTAB.pdf -       -         -       2023-10-18  ff8300d120c0df000785d29899a1c306
+
+    38862-0001-Documentation-MIDUS_acknowledgement.pdf -       -         -       2023-10-18  17cd6b2778f57e8218e7dd7beb06e8de
+
+    38862-0001-Documentation-README.pdf -       -         -       2023-10-18  2353ddd8f1a1188535e86749d3d60c2a
+
+    38862-0001-Documentation-brain_measures.pdf -       -         -       2023-10-18  85646f851e6fd6d27357ea37a994b740
+
+    38862-0001-Documentation-instruments.pdf -       -         -       2023-10-18  e7e3fc2b9a6cdd33ee7f6c1a3c846831
+
+    38862-0001-Documentation-psychophysiology.pdf -       -         -       2023-10-18  8783f09ec2d8de025e3efffd3a5ad85b
+
+    38862-0001-Documentation-scales.pdf -       -         -       2023-10-18  5d20947a301534b26de528d070cb40e5
+
+    38862-0001-Documentation-variable_names.pdf -       -         -       2023-10-18  7bac12366565f2eeb98604475c80ce53
+
+    38862-0001-Setup.dct                -       -         -       2023-10-18  d6eb62c875cefeeffdce5e631019b3df
+
+    38862-0001-Setup.do                 -       -         -       2023-10-18  8c44104d1bdb4a91bd5648c0b34787da
+
+    38862-0001-Setup.sas                -       -         -       2023-10-18  8108a19513411de99ac40b6d7ed45b7c
+
+    38862-0001-Setup.sps                -       -         -       2023-10-18  8ee1ce34115c2f33750795c50631879f
+
+    38862-0001-Supplemental_syntax.do   -       -         -       2023-10-18  b276640c6a8f207b5891b40ebfed926b
+
+    38862-0001-Supplemental_syntax.sas  -       -         -       2023-10-18  c6515e6c4f0b91c52ae03b76fcb3bb8d
+

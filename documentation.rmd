@@ -1,0 +1,30 @@
+# Research questions: 
+
+1. Longitudinal changes in suppression of positive and of negative emotions (within-person effect) 
+    - roughly 8 years apart for both the MIDUS and the psfd data 
+    - Within-person changes --> Might be a different normative change across cultures
+
+2. Cultural differences in the change's effect on well-being? 
+    - The changes in suppression might have different effects on people's well-being across cultures 
+
+# 2024-09-06
+
+# MIDUS: 
+
+- MIUDS 2 and 3 are longitudinal data, but there were a lot of missing values of suppression of positive emotions in MIDUS 2, leaving valid data point = 118 
+- Even though MIDUS 3 has more valid data points, it's useless. 
+- Because the sizes of MIDUS and PSFD are very different, I might end up only focusing on the PSFD data.
+
+# PSFD: 
+
+- Describe and compute composite scores {@rln: analysis/sp2-desc/src/1.2-2012_desc.R}
+
+- Clean
+    - See {clean script @rln: analysis/sp1-clean/src/1-clean_psfd.R}
+    - See {variable my documentation 2012 @rln: ./analysis/sp1-clean/src/psdf2012_var_documentation.rmd}
+    - See {variable official documentation 2012 @rln: ./raw_data/psfd/rr2012/rr2012_編碼簿_v201605.doc}
+    - See {variable my documentation 2020 @rln: ./analysis/sp1-clean/src/psdf2020_var_documentation.rmd}
+    - See {variable official documentation 2020 @rln: ./raw_data/psfd/rr2020/RR2020_編碼簿_v202208.pdf}
+
+- Think:
+    - Include children sample to analyze? 
