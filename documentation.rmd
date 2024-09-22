@@ -1,3 +1,29 @@
+---
+output: 
+  html_document:
+    toc: true
+    toc_float: true
+    theme: readable
+---
+
+```{r echo=FALSE, warning=FALSE, message=FALSE}
+library(tidyverse)
+library(huxtable)
+```
+
+```{css echo=FALSE}
+body {
+  background-color: black;
+  color: white;
+  font-size: 16pt;
+  margin: 1cm 1cm 2cm 1cm;
+}
+/**Box filling**/
+.list-group-item {
+  background-color: black;
+}
+```
+
 # Research questions: 
 
 1. Longitudinal changes in suppression of positive and of negative emotions (within-person effect) 
@@ -6,6 +32,31 @@
 
 2. Cultural differences in the change's effect on well-being? 
     - The changes in suppression might have different effects on people's well-being across cultures 
+
+# 2024-09-10: Frequency 
+
+{@rln: analysis/sp3-stat/src/3.1-2012_freq.R}
+
+**Increase with age --> more cultural influences**
+**Higher social class --> higher endorsement of cultural norms**
+
+- Correlation matrix 
+    - Suppression of positive emotions: 
+        - Increase with age 
+        - Decrease with education, subjective SES, and monthly salary
+    - Suppression of negative emotions:
+        - Decrease with age
+        - Increase with education, and monthly salary; not associated with subjective SES
+    - Reappraisal: 
+        - Decrease with age 
+        - Increase with education, subjective SES, and monthly salary
+
+- Linear regression with quadratic terms shows parallel results. Even when there is a quadratic effect, the effect is small, and the linear effect is more substantial.
+
+```{r}
+read_rds("./analysis/sp3-stat/out/2012_cor_mat.rds")
+```
+
 
 # 2024-09-06
 

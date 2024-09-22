@@ -88,6 +88,7 @@ age_2012 =
     mutate(interview_year = 2012) %>% 
     mutate(birth_year = ifelse(birth_year == 96, NA_real_, birth_year + 1911)) %>% 
     mutate(age_2012 = ifelse(is.na(birth_year), age, as.numeric(interview_year - birth_year))) %>%
+    mutate(age_2012 = ifelse(age_2012 == 96, NA_real_, age_2012)) %>%
     pull(age_2012) 
 
 df_psfd_2012$age = age_2012
