@@ -292,14 +292,15 @@ summaryh(mod_age_ses_edu_trust_taken_advan)
 
 vec_mod_intersec = ls() %>% str_subset("mod_age_ses")
 
-tab_model(vec_mod_intersec %>% str_subset("life") %>% lapply(get))
-tab_model(vec_mod_intersec %>% str_subset("regret") %>% lapply(get))
-tab_model(vec_mod_intersec %>% str_subset("emo_wb") %>% lapply(get))
-tab_model(vec_mod_intersec %>% str_subset("health") %>% lapply(get))
-tab_model(vec_mod_intersec %>% str_subset("emo_supp") %>% lapply(get))
-tab_model(vec_mod_intersec %>% str_subset("ins_supp") %>% lapply(get))
-tab_model(vec_mod_intersec %>% str_subset("trust_no") %>% lapply(get))
-tab_model(vec_mod_intersec %>% str_subset("trust_taken") %>% lapply(get))
+tab_model(vec_mod_intersec %>% str_subset("life") %>% lapply(get), file = "./analysis/sp3-stat/out/mod_intersec_life_eval.html") 
+tab_model(vec_mod_intersec %>% str_subset("regret") %>% lapply(get), file = "./analysis/sp3-stat/out/mod_intersec_regret.html")
+tab_model(vec_mod_intersec %>% str_subset("emo_wb") %>% lapply(get), file = "./analysis/sp3-stat/out/mod_emo_wb.html")
+tab_model(vec_mod_intersec %>% str_subset("health") %>% lapply(get), file = "./analysis/sp3-stat/out/mod_intersec_health.html")
+tab_model(vec_mod_intersec %>% str_subset("emo_supp") %>% lapply(get), file = "./analysis/sp3-stat/out/mod_interset_emo_support.html")
+tab_model(vec_mod_intersec %>% str_subset("ins_supp") %>% lapply(get), file = "./analysis/sp3-stat/out/mod_intersec_ins_support.html")
+tab_model(vec_mod_intersec %>% str_subset("trust_no") %>% lapply(get), file = "./analysis/sp3-stat/out/mod_intersec_trust_no_care.html")
+tab_model(vec_mod_intersec %>% str_subset("trust_taken") %>% lapply(get), file = "./analysis/sp3-stat/out/mod_intersec_trust_taken_advan.html")
+
 # Archive ----
 df_psfd_wide %>% 
     select(contains("supp"), contains("reap"), contains("age"), contains("overall")) %>% 

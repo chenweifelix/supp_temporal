@@ -33,11 +33,18 @@ body {
 2. Cultural differences in the change's effect on well-being? 
     - The changes in suppression might have different effects on people's well-being across cultures 
 
-# 2024-09-24: Main effects 
+# 2024-09-24: Main effects, Moderation, and Intersection 
 
 {@rln: analysis/sp3-stat/src/3.1-2012_conse.R}
 
+- No consistent intersection effects --> Make these exploratory analyses 
+- Focus more on the moderating effect of age and SES only, instead of the intersection of the two 
+
 ## DV trends 
+
+{@rln: analysis/sp3-stat/src/3.1-2012-dv_trends.R}
+
+- Linear trend fits the data better, because even if significant quadratic trends are found, the effect size is small and a clear curve is not observed.
 
 # 2024-09-10: Frequency 
 
