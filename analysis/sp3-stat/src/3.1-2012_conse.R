@@ -4,6 +4,7 @@ library(rstatix)
 library(hausekeep)
 library(lmerTest)
 library(emmeans)
+library(sjPlot)
 
 # Load data ----- 
 list_desc = readRDS("./analysis/sp2-desc/out/1.2-2012_desc.rds")
@@ -33,7 +34,9 @@ summaryh(lmer(z_regret_comp ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_hous
 summaryh(lmer(z_emo_wb_comp ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
 ## Social resources ----
 summaryh(lmer(z_soc_emo_support_bin ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
+summaryh(lmer(z_soc_emo_support_num ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
 summaryh(lmer(z_soc_ins_support_bin ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
+summaryh(lmer(z_soc_ins_support_num ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
 
 summaryh(lmer(z_trust_collab ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
 summaryh(lmer(z_trust_no_care ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
@@ -41,8 +44,9 @@ summaryh(lmer(z_trust_taken_advan ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|i
 
 ## Physical health ----
 summaryh(lmer(z_overall_health ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
-summaryh(lmer(z_health_compare ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
-summaryh(lmer(health_affect_functioning ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012))
+summaryh(lmer(z_health_compare ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012)) # Singularity issue 
+summaryh(lm(z_health_compare ~ z_supp_pos + z_supp_neg + z_reap_comp, df_sub_psfd_2012))
+summaryh(glmer(health_affect_functioning ~ z_supp_pos + z_supp_neg + z_reap_comp + (1|id_house), df_sub_psfd_2012, family = binomial, control = glmerControl(optimizer = "bobyqa")))
 
 # Moderation func ----
 vec_z_ivs = c("z_supp_pos", "z_supp_neg", "z_reap_comp")
@@ -54,6 +58,9 @@ vec_z_dvs = c("z_overall_life_eval", "z_regret_comp",
         "z_overall_health", "z_health_compare", "health_affect_functioning")
 
 func_mod = function(df, dv, ivs, mod){
+    if (length(mod) > 1){
+        mod = paste(mod, collapse = " * ")
+    }
     str_formula_predictors = str_c(ivs, str_c(" * ", mod), collapse = " + ")
     str_formula = str_c(dv, " ~ ", str_formula_predictors, " + (1|id_house)")
     model = lmer(as.formula(str_formula), df)
@@ -70,66 +77,229 @@ df_sub_psfd_2012$age_gp %>% table
 ## Cognitive well-being ----
 ### Life evaluation ----
 func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, str_z_mod) %>% summaryh()
-summaryh(mod_life_eval_age_num)
-# Main eff: 
-## supp of pos; Reap
-# Interaction: 
-## reap*age
-emtrends(mod_life_eval_age_num, ~z_age, var = "z_reap_comp", at = list(z_age = c(-1,-.5, 0, .5, 1)))
-# Less and less effective with age
-mod_life_eval_age_gp = func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, "age_gp")
-emtrends(mod_life_eval_age_gp, ~age_gp, var = "z_reap_comp", at = list(age_gp = levels(df_sub_psfd_2012$age_gp)))
-# Most effective in younger and mid-yong age groups, rebound in older age group
+mod_age_life_eval = lmer(z_overall_life_eval ~ z_supp_pos*z_age + z_supp_neg*z_age + z_reap_comp*z_age + (1|id_house), df_sub_psfd_2012)
+summaryh(mod_age_life_eval)
+test(emtrends(mod_age_life_eval, ~z_age, var = "z_reap_comp", at = list(z_age = c(-1,-.5, 0, .5, 1))))
 
 ### Regret ----
-mod_regret_age_num = func_mod(df_sub_psfd_2012, "z_regret_comp", vec_z_ivs, "z_age")
-summaryh(mod_regret_age_num)
-emtrends(mod_regret_age_num, ~z_age, var = "z_reap_comp", at = list(z_age = c(-1,-.5, 0, .5, 1)))
-mod_regret_age_gp = func_mod(df_sub_psfd_2012, "z_regret_comp", vec_z_ivs, "age_gp")
-emtrends(mod_regret_age_gp, ~age_gp, var = "z_reap_comp", at = list(age_gp = levels(df_sub_psfd_2012$age_gp)))
+mod_age_regret = func_mod(df_sub_psfd_2012, "z_regret_comp", vec_z_ivs, "z_age")
+summaryh(mod_age_regret)
+test(emtrends(mod_age_regret, ~z_age, var = "z_reap_comp", at = list(z_age = c(-1,-.5, 0, .5, 1))))
 
 ## Emotional well-being ----
-mod_emo_wb_age_num = func_mod(df_sub_psfd_2012, "z_emo_wb_comp", vec_z_ivs, "z_age")
-summaryh(mod_emo_wb_age_num)
+mod_age_emo_wb = func_mod(df_sub_psfd_2012, "z_emo_wb_comp", vec_z_ivs, "z_age")
+summaryh(mod_age_emo_wb)
+
+## Physical health ----
+mod_age_health = func_mod(df_sub_psfd_2012, "z_overall_health", vec_z_ivs, "z_age")
+summaryh(mod_age_health)
 
 ## Social resources ----
-### Emotional support ----
-df_sub_psfd_2012$soc_emo_support_bin %>% table
-mod_soc_emo_support_age_num = glmer(soc_emo_support_bin~z_reap_comp*z_age + z_supp_pos*z_age + z_supp_neg*z_age  + (1|id_house), df_sub_psfd_2012, family = binomial, control = glmerControl(optimizer = "bobyqa")) 
-summaryh(mod_soc_emo_support_age_num)
-emtrends(mod_soc_emo_support_age_num, ~z_age, var = "z_supp_pos", at = list(z_age = c(-1,-.5, 0, .5, 1)))
-emtrends(mod_soc_emo_support_age_num, ~z_age, var = "z_reap_comp", at = list(z_age = c(-1,-.5, 0, .5, 1)))
-reghelper::simple_slopes(mod_soc_emo_support_age_num)
+mod_age_soc_emo_support = func_mod(df_sub_psfd_2012 %>% filter(soc_emo_support_num < 50), "z_soc_emo_support_num", vec_z_ivs, "z_age") 
+summaryh(mod_age_soc_emo_support)
+mod_age_soc_ins_support = func_mod(df_sub_psfd_2012 %>% filter(soc_ins_support_num < 50), "z_soc_ins_support_num", vec_z_ivs, "z_age") 
+summaryh(mod_age_soc_emo_support)
 
-df_sub_psfd_2012$soc_ins_support_bin %>% table
-mod_soc_ins_support_age_num = glmer(soc_ins_support_bin~z_supp_pos*z_age + z_supp_neg*z_age + z_reap_comp*z_age + (1|id_house), df_sub_psfd_2012, family = poisson, control = glmerControl(optimizer = "bobyqa")) 
-# Convergence issue
-df_temp = df_sub_psfd_2012 %>% group_by(id_house) %>% filter(row_number() == 1) %>% ungroup()
-df_temp$age_gp %>% table
-mod_soc_ins_support_age_num = glm(soc_ins_support_bin~z_supp_pos*z_age + z_supp_neg*z_age + z_reap_comp*z_age, df_temp, family = binomial) 
-summaryh(mod_soc_ins_support_age_num)
-emtrends(mod_soc_ins_support_age_num, ~z_age, var = "z_supp_pos", at = list(z_age = c(-1,-.5, 0, .5, 1)))
-##
+## Trust ---- 
+mod_age_trust_no_care = func_mod(df_sub_psfd_2012, "z_trust_no_care", vec_z_ivs, "z_age") 
+summaryh(mod_age_trust_no_care)
+test(emtrends(mod_age_trust_no_care, ~z_age, var = "z_supp_pos", at = list(z_age = c(-1,-.5, 0, .5, 1))))
+mod_age_trust_taken_advan = func_mod(df_sub_psfd_2012, "z_trust_taken_advan", vec_z_ivs, "z_age") 
+summaryh(mod_age_trust_taken_advan)
+test(emtrends(mod_age_trust_taken_advan, ~z_age, var = "z_supp_pos", at = list(z_age = c(-1,-.5, 0, .5, 1))))
 
-summaryh(lmer(z_trust_no_care ~ z_supp_pos*z_age + z_supp_neg*z_age + z_reap_comp*z_age + (1|id_house), df_sub_psfd_2012))
-summaryh(lmer(z_trust_taken_advan ~ z_supp_pos*z_age + z_supp_neg*z_age + z_reap_comp*z_age + (1|id_house), df_sub_psfd_2012))
-summaryh(lmer(z_overall_health ~ z_supp_pos*z_age + z_supp_neg*z_age + z_reap_comp*z_age + (1|id_house), df_sub_psfd_2012))
-summaryh(lmer(z_health_compare ~ z_supp_pos*z_age + z_supp_neg*z_age + z_reap_comp*z_age + (1|id_house), df_sub_psfd_2012))
+# SES moderation ----
+## Subjectvie SES  -----
+vec_ses_sub_lvl = (df_sub_psfd_2012$z_ses_sub %>% unique() %>% na.omit()) %>% sort()
+### Cognitive well-being ----
+func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, "z_ses_sub") %>% summaryh()
+func_mod(df_sub_psfd_2012, "z_regret_comp", vec_z_ivs, "z_ses_sub") %>% summaryh()
 
+## Emotional well-being ----
+func_mod(df_sub_psfd_2012, "z_emo_wb_comp", vec_z_ivs, "z_ses_sub") %>% summaryh()
 
-summaryh(mod_ses_mod)
+## Physical health ----
+func_mod(df_sub_psfd_2012, "z_overall_health", vec_z_ivs, "z_ses_sub") %>% summaryh()
 
- #SES moderation ----
-lmer(z_overall_life_eval ~ z_supp_pos*z_ses_salary_range + z_supp_neg*z_ses_salary_range + z_reap_comp*z_ses_salary_range + (1|id_house), df_sub_psfd_2012)
-lmer(z_overall_life_eval ~ z_supp_pos*z_ses_sub + z_supp_neg*z_ses_sub + z_reap_comp*z_ses_sub + (1|id_house), df_sub_psfd_2012)
-lmer(z_overall_life_eval ~ z_supp_pos*z_ses_edu + z_supp_neg*z_ses_edu + z_reap_comp*z_ses_edu + (1|id_house), df_sub_psfd_2012)
+## Social resources ----
+mod_ses_sub_emo_support = func_mod(df_sub_psfd_2012, "z_soc_emo_support_num", vec_z_ivs, "z_ses_sub") 
+summaryh(mod_ses_sub_emo_support)
+test(emtrends(mod_ses_sub_emo_support, ~z_ses_sub, var = "z_supp_pos", at = list(z_ses_sub = vec_ses_sub_lvl))) 
+func_mod(df_sub_psfd_2012, "z_soc_ins_support_num", vec_z_ivs, "z_ses_sub") %>% summaryh()
 
+## Trust ----
+func_mod(df_sub_psfd_2012, "z_trust_no_care", vec_z_ivs, "z_ses_sub") %>% summaryh()
+func_mod(df_sub_psfd_2012, "z_trust_no_care", vec_z_ivs, "z_ses_sub") %>% summaryh()
 
+## Salary range ----
+### Cognitive well-being ----
+func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_overall_life_eval", vec_z_ivs, "z_ses_salary_range") %>% summaryh()
+func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_regret_comp", vec_z_ivs, "z_ses_salary_range") %>% summaryh()
 
+### Emotional well-being ----
+func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_emo_wb_comp", vec_z_ivs, "z_ses_salary_range") %>% summaryh()
 
+### Physical health ----
+func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_overall_health", vec_z_ivs, "z_ses_salary_range") %>% summaryh()
 
-reghelper::simple_slopes(mod_ses_mod)
+### Social resources ----
+func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_soc_emo_support_num", vec_z_ivs, "z_ses_salary_range") %>% summaryh()
+func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_soc_ins_support_num", vec_z_ivs, "z_ses_salary_range") %>% summaryh()
 
+### Trust ----
+mod_ses_sal_trust_no_care = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_trust_no_care", vec_z_ivs, "z_ses_salary_range") 
+summaryh(mod_ses_sal_trust_no_care)
+#Think: This might be an antecedent of suppression, instead of the result thereof 
+mod_ses_sal_trust_taken_advan = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_trust_taken_advan", vec_z_ivs, "z_ses_salary_range") 
+summaryh(mod_ses_sal_trust_taken_advan)
+test(emtrends(mod_ses_sal_trust_taken_advan, ~z_ses_salary_range, var = "z_supp_pos", at = list(z_ses_salary_range = c(-1, 0, 1))))
+
+## Education ----
+### Cognitive well-being ----
+func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, "z_ses_edu") %>% summaryh()
+mod_ses_edu_regret = func_mod(df_sub_psfd_2012, "z_regret_comp", vec_z_ivs, "z_ses_edu") 
+summaryh(mod_ses_edu_regret)
+test(emtrends(mod_ses_edu_regret, ~z_ses_edu, var = "z_supp_pos", at = list(z_ses_edu = c(-1, 0, 1))))
+test(emtrends(mod_ses_edu_regret, ~z_ses_edu, var = "z_supp_neg", at = list(z_ses_edu = c(-1, 0, 1))))
+
+## Emotional well-being ----
+func_mod(df_sub_psfd_2012, "z_emo_wb_comp", vec_z_ivs, "z_ses_edu") %>% summaryh()
+
+## Physical health ----
+mod_ses_edu_health = func_mod(df_sub_psfd_2012, "z_overall_health", vec_z_ivs, "z_ses_edu") 
+summaryh(mod_ses_edu_health)
+test(emtrends(mod_ses_edu_health, ~z_ses_edu, var = "z_supp_pos", at = list(z_ses_edu = c(-1, 0, 1))))
+
+## Social resources ----
+mod_ses_edu_emo_supp = func_mod(df_sub_psfd_2012, "z_soc_emo_support_num", vec_z_ivs, "z_ses_edu") 
+summaryh(mod_ses_edu_emo_supp)
+test(emtrends(mod_ses_edu_emo_supp, ~z_ses_edu, var = "z_supp_pos", at = list(z_ses_edu = c(-1, 0, 1))))
+
+mod_ses_edu_ins_supp = func_mod(df_sub_psfd_2012, "z_soc_ins_support_num", vec_z_ivs, "z_ses_edu")
+summaryh(mod_ses_edu_ins_supp)
+test(emtrends(mod_ses_edu_ins_supp, ~z_ses_edu, var = "z_supp_pos", at = list(z_ses_edu = c(-1, 0, 1))))
+
+## Trust ----
+mod_ses_edu_trust_no_care = func_mod(df_sub_psfd_2012, "z_trust_no_care", vec_z_ivs, "z_ses_edu")
+summaryh(mod_ses_edu_trust_no_care)
+test(emtrends(mod_ses_edu_trust_no_care, ~z_ses_edu, var = "z_supp_pos", at = list(z_ses_edu = c(-1, 0, 1))))
+
+mod_ses_edu_trust_taken_advan = func_mod(df_sub_psfd_2012, "z_trust_taken_advan", vec_z_ivs, "z_ses_edu") 
+summaryh(mod_ses_edu_trust_taken_advan)
+test(emtrends(mod_ses_edu_trust_taken_advan, ~z_ses_edu, var = "z_supp_pos", at = list(z_ses_edu = c(-1, 0, 1))))
+
+######## --------- ####### 
+
+# Intersectionality ------
+##########
+# To avoid model over-fit, for those without three-way interactions, 
+# run two-way interaction models 
+##########
+## Age and sub SES ----
+### Cognitive well-being ----
+mod_age_ses_sub_life_eval = func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, c("z_age", "z_ses_sub")) 
+summaryh(mod_age_ses_sub_life_eval)
+test(emtrends(mod_age_ses_sub_life_eval, ~ z_age*z_ses_sub, var = "z_reap_comp", at = list(z_age = c(-1, 0, 1), z_ses_sub = vec_ses_sub_lvl)))
+
+mod_age_ses_sub_regret = func_mod(df_sub_psfd_2012, "z_regret_comp", vec_z_ivs, c("z_age", "z_ses_sub"))
+summaryh(mod_age_ses_sub_regret)
+
+## Emotional well-being ----
+mod_age_ses_sub_emo_wb = func_mod(df_sub_psfd_2012, "z_emo_wb_comp", vec_z_ivs, c("z_age", "z_ses_sub"))
+summaryh(mod_age_ses_sub_emo_wb) 
+
+## Physical health ----
+mod_age_ses_sub_health = func_mod(df_sub_psfd_2012, "z_overall_health", vec_z_ivs, c("z_age", "z_ses_sub"))
+summaryh(mod_age_ses_sub_health)
+
+## Social resources ----
+mod_age_ses_sub_emo_supp = func_mod(df_sub_psfd_2012, "z_soc_emo_support_num", vec_z_ivs, c("z_age", "z_ses_sub"))
+summaryh(mod_age_ses_sub_emo_supp)
+
+mod_age_ses_sub_ins_supp = func_mod(df_sub_psfd_2012, "z_soc_ins_support_num", vec_z_ivs, c("z_age", "z_ses_sub"))
+summaryh(mod_age_ses_sub_ins_supp)
+test(emtrends(mod_age_ses_sub_ins_supp, ~ z_age*z_ses_sub, var = "z_supp_pos", at = list(z_age = c(-1, 0, 1), z_ses_sub = vec_ses_sub_lvl)))
+test(emtrends(mod_age_ses_sub_ins_supp, ~ z_age*z_ses_sub, var = "z_supp_neg", at = list(z_age = c(-1, 0, 1), z_ses_sub = vec_ses_sub_lvl))) # To get contrast, add `pairwise` before "~"
+## Trust ----
+mod_age_ses_sub_trust_no_care = func_mod(df_sub_psfd_2012, "z_trust_no_care", vec_z_ivs, c("z_age", "z_ses_sub"))
+summaryh(mod_age_ses_sub_trust_no_care)
+test(emtrends(mod_age_ses_sub_trust_no_care, ~ z_age*z_ses_sub, var = "z_supp_pos", at = list(z_age = c(-1, 0, 1), z_ses_sub = vec_ses_sub_lvl)))
+
+mod_age_ses_sub_trust_taken_advan = func_mod(df_sub_psfd_2012, "z_trust_taken_advan", vec_z_ivs, c("z_age", "z_ses_sub"))
+summaryh(mod_age_ses_sub_trust_taken_advan)
+
+## Age and salary range ----
+### Cognitive well-being ----
+mod_age_ses_sal_life_eval = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_overall_life_eval", vec_z_ivs, c("z_age", "z_ses_salary_range"))
+summaryh(mod_age_ses_sal_life_eval)
+
+mod_age_ses_sal_regret = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_regret_comp", vec_z_ivs, c("z_age", "z_ses_salary_range"))
+summaryh(mod_age_ses_sal_regret)
+
+## Emotional well-being ----
+mod_age_ses_sal_emo_wb = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_emo_wb_comp", vec_z_ivs, c("z_age", "z_ses_salary_range"))
+summaryh(mod_age_ses_sal_emo_wb)
+
+## Physical health ----
+mod_age_ses_sal_health = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_overall_health", vec_z_ivs, c("z_age", "z_ses_salary_range"))
+summaryh(mod_age_ses_sal_health)
+
+## Social resources ----
+mod_age_ses_sal_emo_supp = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_soc_emo_support_num", vec_z_ivs, c("z_age", "z_ses_salary_range"))
+summaryh(mod_age_ses_sal_emo_supp)
+
+mod_age_ses_sal_ins_supp = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_soc_ins_support_num", vec_z_ivs, c("z_age", "z_ses_salary_range"))
+summaryh(mod_age_ses_sal_ins_supp)
+
+## Trust ----
+mod_age_ses_sal_trust_no_care = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_trust_no_care", vec_z_ivs, c("z_age", "z_ses_salary_range"))
+summaryh(mod_age_ses_sal_trust_no_care)
+
+mod_age_ses_sal_trust_taken_advan = func_mod(df_sub_psfd_2012 %>% filter(have_job == 1), "z_trust_taken_advan", vec_z_ivs, c("z_age", "z_ses_salary_range"))
+summaryh(mod_age_ses_sal_trust_taken_advan)
+
+## Age and education ----
+### Cognitive well-being ----
+mod_age_ses_edu_life_eval = func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, c("z_age", "z_ses_edu"))
+summaryh(mod_age_ses_edu_life_eval)
+
+mod_age_ses_edu_regret = func_mod(df_sub_psfd_2012, "z_regret_comp", vec_z_ivs, c("z_age", "z_ses_edu"))
+summaryh(mod_age_ses_edu_regret)
+
+## Emotional well-being -------
+mod_age_ses_edu_emo_wb = func_mod(df_sub_psfd_2012, "z_emo_wb_comp", vec_z_ivs, c("z_age", "z_ses_edu"))
+summaryh(mod_age_ses_edu_emo_wb)
+test(emtrends(mod_age_ses_edu_emo_wb, ~ z_age*z_ses_edu, var = "z_supp_neg", at = list(z_age = c(-1, 0, 1), z_ses_edu = c(-1, 0, 1))))
+test(emtrends(mod_age_ses_edu_emo_wb, ~ z_age*z_ses_edu, var = "z_reap_comp", at = list(z_age = c(-1, 0, 1), z_ses_edu = c(-1, 0, 1))))
+
+## Physical health ----
+mod_age_ses_edu_health = func_mod(df_sub_psfd_2012, "z_overall_health", vec_z_ivs, c("z_age", "z_ses_edu"))
+summaryh(mod_age_ses_edu_health)
+
+## Social resources ----
+mod_age_ses_edu_emo_supp = func_mod(df_sub_psfd_2012, "z_soc_emo_support_num", vec_z_ivs, c("z_age", "z_ses_edu"))
+summaryh(mod_age_ses_edu_emo_supp)
+
+mod_age_ses_edu_ins_supp = func_mod(df_sub_psfd_2012, "z_soc_ins_support_num", vec_z_ivs, c("z_age", "z_ses_edu"))
+summaryh(mod_age_ses_edu_ins_supp)
+
+## Trust ----
+mod_age_ses_edu_trust_no_care = func_mod(df_sub_psfd_2012, "z_trust_no_care", vec_z_ivs, c("z_age", "z_ses_edu"))
+summaryh(mod_age_ses_edu_trust_no_care)
+
+mod_age_ses_edu_trust_taken_advan = func_mod(df_sub_psfd_2012, "z_trust_taken_advan", vec_z_ivs, c("z_age", "z_ses_edu"))
+summaryh(mod_age_ses_edu_trust_taken_advan)
+
+vec_mod_intersec = ls() %>% str_subset("mod_age_ses")
+
+tab_model(vec_mod_intersec %>% str_subset("life") %>% lapply(get))
+tab_model(vec_mod_intersec %>% str_subset("regret") %>% lapply(get))
+tab_model(vec_mod_intersec %>% str_subset("emo_wb") %>% lapply(get))
+tab_model(vec_mod_intersec %>% str_subset("health") %>% lapply(get))
+tab_model(vec_mod_intersec %>% str_subset("emo_supp") %>% lapply(get))
+tab_model(vec_mod_intersec %>% str_subset("ins_supp") %>% lapply(get))
+tab_model(vec_mod_intersec %>% str_subset("trust_no") %>% lapply(get))
+tab_model(vec_mod_intersec %>% str_subset("trust_taken") %>% lapply(get))
 # Archive ----
 df_psfd_wide %>% 
     select(contains("supp"), contains("reap"), contains("age"), contains("overall")) %>% 

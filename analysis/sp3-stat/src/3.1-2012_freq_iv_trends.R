@@ -42,11 +42,53 @@ summaryh(lmer(z_supp_pos ~ z_age + I(z_age**2) + (1|id_house), df_sub_psfd_2012)
 summaryh(lmer(z_supp_neg ~ z_age + I(z_age**2) + (1|id_house), df_sub_psfd_2012)) 
 summaryh(lmer(z_reap_comp ~ z_age + I(z_age**2) + (1|id_house), df_sub_psfd_2012))
 
+## Plot ----
+df_plot =    
+    df_sub_psfd_2012 %>% select(supp_pos, supp_neg, reap_comp, age, ses_sub, ses_edu, ses_salary_range, id_house) %>% 
+    pivot_longer(cols = c(supp_pos, supp_neg, reap_comp), names_to = "Strategy", values_to = "value") %>%  
+    mutate(Strategy = plyr::mapvalues(Strategy, from = c("supp_pos", "supp_neg", "reap_comp"), 
+                              to = c("Suppression of positive emotions", "Suppression of negative emotions", "Reappraisal")))
+plt_age_effect = 
+    df_plot %>% 
+    ggplot(aes(x = age, y = value, group = Strategy, color = Strategy)) +
+    labs(x = "Age", y = "Value") +
+    geom_smooth(method='lm', formula = y~poly(x, 2), size = 1.5) +
+    scale_x_continuous(breaks = seq(25, 80, 5), limits = c(26, 78)) +
+    scale_y_continuous(breaks = seq(1, 7, 1), limits = c(1, 7)) + 
+    scale_color_manual(values = c("black", "purple", "salmon")) +
+    theme_minimal() + 
+    theme(
+        axis.text = element_text(size = 12), 
+        axis.title = element_text(size = 14),
+        legend.position = "top",
+        legend.title = element_text(size = 14),
+        legend.text = element_text(size = 12)
+    )
+
 # SES 
 ## sub ses  
 summaryh(lmer(z_supp_pos ~ z_ses_sub + I(z_ses_sub**2) + (1|id_house), df_sub_psfd_2012)) 
 summaryh(lmer(z_supp_neg ~ z_ses_sub + I(z_ses_sub**2) + (1|id_house), df_sub_psfd_2012))
 summaryh(lmer(z_reap_comp ~ z_ses_sub + I(z_ses_sub**2) + (1|id_house), df_sub_psfd_2012))
+
+### plot
+plt_sub_ses_effect = 
+    df_plot %>% 
+    ggplot(aes(x = ses_sub, y = value, group = Strategy, color = Strategy)) +
+    labs(x = "Subjective SES", y = "Value") +
+    geom_smooth(method='lm', formula = y~poly(x, 2), size = 1.5) +
+    #scale_x_continuous(breaks = seq(25, 80, 5), limits = c(26, 78)) +
+    scale_y_continuous(breaks = seq(1, 7, 1), limits = c(1, 7)) + 
+    scale_color_manual(values = c("black", "purple", "salmon")) +
+    theme_minimal() + 
+    theme(
+        axis.text = element_text(size = 12), 
+        axis.title = element_text(size = 14),
+        legend.position = "top",
+        legend.title = element_text(size = 14),
+        legend.text = element_text(size = 12)
+    )
+
 
 # edu
 summaryh(lmer(z_supp_pos ~ z_ses_edu + I(z_ses_edu**2) + (1|id_house), df_sub_psfd_2012))
@@ -57,6 +99,24 @@ df_sub_psfd_2012 %>%
     geom_point() +
     stat_smooth(method='lm', formula = y~poly(x,2)) +
     theme_minimal()
+
+
+plt_ses_edu = 
+    df_plot %>% 
+    ggplot(aes(x = ses_edu, y = value, group = Strategy, color = Strategy)) +
+    labs(x = "Education", y = "Value") +
+    geom_smooth(method='lm', formula = y~poly(x, 2), size = 1.5) +
+    scale_x_continuous(breaks = seq(1, 15, 1), limits = c(1, 15)) +
+    scale_y_continuous(breaks = seq(1, 7, 1), limits = c(1, 7)) + 
+    scale_color_manual(values = c("black", "purple", "salmon")) +
+    theme_minimal() + 
+    theme(
+        axis.text = element_text(size = 12), 
+        axis.title = element_text(size = 14),
+        legend.position = "top",
+        legend.title = element_text(size = 14),
+        legend.text = element_text(size = 12)
+    )
 
 # salary value
 summaryh(lmer(z_supp_pos ~ z_ses_salary_range + I(z_ses_salary_range**2) + (1|id_house), df_sub_psfd_2012)) 
@@ -73,6 +133,45 @@ df_sub_psfd_2012 %>%
     stat_smooth(method='lm', formula = y~poly(x,2)) +
     theme_minimal()
 
+plt_ses_salary =
+    df_plot %>% 
+    ggplot(aes(x = ses_salary_range, y = value, group = Strategy, color = Strategy)) +
+    labs(x = "Salary", y = "Value") +
+    geom_smooth(method='lm', formula = y~poly(x, 2), size = 1.5) +
+    scale_x_continuous(breaks = seq(0, 23, 1), limits = c(0, 23), expand = c(0, 1)) +
+    scale_y_continuous(breaks = seq(1, 7, 1), limits = c(1, 7)) + 
+    scale_color_manual(values = c("black", "purple", "salmon")) +
+    theme_minimal() + 
+    theme(
+        axis.text = element_text(size = 12), 
+        axis.title = element_text(size = 14),
+        legend.position = "top",
+        legend.title = element_text(size = 14),
+        legend.text = element_text(size = 12)
+    )
+
+
+plt_age_effect
+plt_sub_ses_effect  
+plt_ses_edu
+plt_ses_salary
+
+
+# Intersection ------
+# age + ses_sub
+summaryh(lmer(z_supp_pos ~ z_age*z_ses_sub + (1|id_house), df_sub_psfd_2012)) 
+summaryh(lmer(z_supp_neg ~ z_age*z_ses_sub + (1|id_house), df_sub_psfd_2012)) 
+summaryh(lmer(z_reap_comp ~ z_age*z_ses_sub + (1|id_house), df_sub_psfd_2012))
+
+# age + ses_edu
+summaryh(lmer(z_supp_pos ~ z_age*z_ses_edu + (1|id_house), df_sub_psfd_2012))
+summaryh(lmer(z_supp_neg ~ z_age*z_ses_edu + (1|id_house), df_sub_psfd_2012))
+summaryh(lmer(z_reap_comp ~ z_age*z_ses_edu + (1|id_house), df_sub_psfd_2012))
+ 
+# age + ses_salary
+summaryh(lmer(z_supp_pos ~ z_age*z_ses_salary_range + (1|id_house), df_sub_psfd_2012)) 
+summaryh(lmer(z_supp_neg ~ z_age*z_ses_salary_range + (1|id_house), df_sub_psfd_2012)) 
+summaryh(lmer(z_reap_comp ~ z_age*z_ses_salary_range + (1|id_house), df_sub_psfd_2012)) 
 
 # Archive ------ 
 

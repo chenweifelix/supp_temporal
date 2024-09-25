@@ -33,11 +33,18 @@ body {
 2. Cultural differences in the change's effect on well-being? 
     - The changes in suppression might have different effects on people's well-being across cultures 
 
+# 2024-09-24: Main effects 
+
+{@rln: analysis/sp3-stat/src/3.1-2012_conse.R}
+
+## DV trends 
+
 # 2024-09-10: Frequency 
 
 {@rln: analysis/sp3-stat/src/3.1-2012_freq.R}
 
 **Increase with age --> more cultural influences**
+
 **Higher social class --> higher endorsement of cultural norms**
 
 - Correlation matrix 
@@ -68,7 +75,7 @@ read_rds("./analysis/sp3-stat/out/2012_cor_mat.rds")
 
 # PSFD: 
 
-- Describe and compute composite scores {@rln: analysis/sp2-desc/src/1.2-2012_desc.R}
+- Describe and compute composite scores {@rln: analysis/sp2-desc/src/2-2012_desc.R}
 
 - Clean
     - See {clean script @rln: analysis/sp1-clean/src/1-clean_psfd.R}

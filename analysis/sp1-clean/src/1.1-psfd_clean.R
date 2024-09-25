@@ -26,6 +26,8 @@ list_var_replace_2012 =
     a02a01 = "birth_year",
     a02a02 = "age",   
     a05 = "have_job",
+    a07b = "retire_1", # 自願退休 = 3 
+    a07c = "retire_2", # 屆齡退休 = 3
     
     # ER 
     c02f = "supp_neg",
