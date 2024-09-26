@@ -27,11 +27,15 @@ body {
 # Research questions: 
 
 1. Longitudinal changes in suppression of positive and of negative emotions (within-person effect) 
-    - roughly 8 years apart for both the MIDUS and the psfd data 
-    - Within-person changes --> Might be a different normative change across cultures
+    - roughly 8 years apart for the psfd data 
 
-2. Cultural differences in the change's effect on well-being? 
-    - The changes in suppression might have different effects on people's well-being across cultures 
+# TODO: 
+
+- Run power analysis for each model's interaction term, if significant 
+
+# Think: 
+
+- Only consider suppression?
 
 # 2024-09-24: Main effects, Moderation, and Intersection 
 
@@ -39,6 +43,7 @@ body {
 
 - No consistent intersection effects --> Make these exploratory analyses 
 - Focus more on the moderating effect of age and SES only, instead of the intersection of the two 
+    - Although, the two-way interactions are mostly non-sigifcant too 
 
 ## DV trends 
 
