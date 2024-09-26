@@ -9,7 +9,6 @@ library(emmeans)
 list_desc = readRDS("./analysis/sp2-desc/out/1.2-2012_desc.rds")
 df_sub_psfd_2012 = read_csv("./analysis/sp2-desc/out/1.2-2012_desc.csv")
 vec_colnames = colnames(df_sub_psfd_2012)
-emm_options(pbkrtest.limit = nrow(df_sub_psfd_2012) ,lmerTest.limit = nrow(df_sub_psfd_2012))
 
 tab_summary = df_sub_psfd_2012 %>% summary() 
 df_sub_psfd_2012 = 
@@ -36,7 +35,7 @@ cor_mat =
     cor_mat() %>% 
     cor_mark_significant()
 
-cor_mat %>% huxtable::as_hux() %>% write_rds("./analysis/sp3-stat/out/2012_cor_mat.rds")
+cor_mat %>% huxtable::as_hux() %>% write_rds("./analysis/sp3-stat_2012_cross_sec/out/2012_cor_mat.rds")
 
 summaryh(lmer(z_supp_pos ~ z_age + I(z_age**2) + (1|id_house), df_sub_psfd_2012)) 
 summaryh(lmer(z_supp_neg ~ z_age + I(z_age**2) + (1|id_house), df_sub_psfd_2012)) 

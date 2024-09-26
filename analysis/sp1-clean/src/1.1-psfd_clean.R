@@ -162,6 +162,12 @@ list_var_replace_2020 =
     w06a = "ses_salary_value",
     w06b = "ses_salary_range",
 
+    # Regret 
+    h05a = "regret_1", 
+    h05b = "regret_2", 
+    h05c = "regret_3",
+    h05d = "regret_4",
+
     # Perspective taking 
     h12a = "persp_take_1",
     h12b = "persp_take_2",
@@ -345,7 +351,7 @@ df_sub_merge_long = df_sub_merge_long %>% mutate(regret_comp = rowMeans(select(.
 
 # Trust do not form a reliable scale
 df_sub_merge_long %>% filter(wave == "2012") %>% select(trust_1, trust_2, trust_3, trust_5, trust_6) %>% psych::alpha(., check.keys = T)
-df_sub_merge_long %>% filter(wave == "2020") %>% select(starts_with("trust")) %>% cor_mat
+#df_sub_merge_long %>% filter(wave == "2020") %>% select(starts_with("trust")) %>% cor_mat
 
 df_sub_merge_long = df_sub_merge_long %>% mutate(trust_taken_advan = trust_3, trust_no_care = trust_4, trust_collab = trust_5)
 
@@ -368,6 +374,7 @@ df_sub_merge_long_2020_half = df_sub_merge_long %>% filter(wave == "2020") %>% s
 df_sub_psfd_2020_wide = df_sub_merge_long_2020_half %>% select(all_of(colnames(df_sub_psfd_2020)), overall_life_eval, ends_with("comp"), trust_taken_advan, trust_no_care, trust_collab, age_gp)
 df_sub_psfd_2020_wide %>% write_csv("./analysis/sp1-clean/out/psdf_sub_2020.csv")
 colnames(df_sub_psfd_2020_wide)[6:length(colnames(df_sub_psfd_2020))] = paste0("t2_", colnames(df_sub_psfd_2020)[6:length(colnames(df_sub_psfd_2020))])
+
 
 df_sub_merge_wide = 
     full_join(

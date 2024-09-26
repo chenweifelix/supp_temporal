@@ -68,7 +68,7 @@ body {
 - Linear regression with quadratic terms shows parallel results. Even when there is a quadratic effect, the effect is small, and the linear effect is more substantial.
 
 ```{r}
-read_rds("./analysis/sp3-stat/out/2012_cor_mat.rds")
+read_rds("./analysis/sp3-stat_2012_cross_sec/out/2012_cor_mat.rds")
 ```
 
 

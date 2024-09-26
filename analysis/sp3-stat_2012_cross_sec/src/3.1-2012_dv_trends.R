@@ -8,7 +8,6 @@ library(lmerTest)
 list_desc = readRDS("./analysis/sp2-desc/out/1.2-2012_desc.rds")
 df_sub_psfd_2012 = read_csv("./analysis/sp2-desc/out/1.2-2012_desc.csv")
 vec_colnames = colnames(df_sub_psfd_2012)
-emm_options(pbkrtest.limit = nrow(df_sub_psfd_2012) ,lmerTest.limit = nrow(df_sub_psfd_2012))
 
 tab_summary = df_sub_psfd_2012 %>% summary() 
 df_sub_psfd_2012 = df_sub_psfd_2012 %>% mutate(age_gp = as.factor(age_gp)) 
