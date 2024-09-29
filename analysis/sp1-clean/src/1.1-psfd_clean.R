@@ -177,13 +177,13 @@ list_var_replace_2020 =
     h12f = "persp_take_6",
     h12g = "persp_take_7",
 
-    # Social integration
-    h13a = "soc_int_1_rely",
-    h13b = "soc_int_2_empty",
-    h13c = "soc_int_3_accompany",
-    h13d = "soc_int_4_trust",
-    h13e = "soc_int_5_exclude",
-    h13f = "soc_int_6_close",
+    # Social integration / loneliness
+    h13a = "lone_1_rely",
+    h13b = "lone_2_empty",
+    h13c = "lone_3_accompany",
+    h13d = "lone_4_trust",
+    h13e = "lone_5_exclude",
+    h13f = "lone_6_close",
 
     # Questions for older adults 
     ## Social resources
@@ -230,6 +230,8 @@ age_2020 =
     pull(age)
 df_psfd_2020$age = age_2020
 
+df_psfd_2020 = df_psfd_2020 %>% mutate(overall_health = 6 - overall_health)
+
 # Reduce data dimension ----
 df_sub_psfd_2012 = 
     df_psfd_2012 %>% 
@@ -275,7 +277,7 @@ df_sub_merge_long =
                                        T ~ 6 - old_being_cared)) %>% # reverse scale
     mutate(old_is_important = ifelse(old_is_important != 0 & old_is_important < 4, 5-old_is_important, NA_real_)) %>%
     mutate(old_consult = ifelse(old_consult != 0 & old_consult < 4, 5-old_consult, NA_real_)) %>% 
-    mutate(across(c(soc_int_1_rely:soc_int_6_close), \(x) ifelse(x > 5, NA_real_, x))) %>% 
+    mutate(across(c(lone_1_rely:lone_6_close), \(x) ifelse(x > 5, NA_real_, x))) %>% 
     mutate(across(starts_with("act_"), \(x) ifelse(x %in% c(0, 6, 8), NA_real_, x))) %>% # 0 na (younger sample), 6, 8 = invalid values
     mutate(across(starts_with("act_"), \(x) ifelse(x > 5, NA_real_, 6-x)))
 
@@ -354,6 +356,15 @@ df_sub_merge_long %>% filter(wave == "2012") %>% select(trust_1, trust_2, trust_
 #df_sub_merge_long %>% filter(wave == "2020") %>% select(starts_with("trust")) %>% cor_mat
 
 df_sub_merge_long = df_sub_merge_long %>% mutate(trust_taken_advan = trust_3, trust_no_care = trust_4, trust_collab = trust_5)
+
+out_alpha = df_sub_merge_long %>% filter(wave == "2020") %>% select(starts_with("lone_")) %>% psych::alpha(., check.keys = T)
+vec_lone_r = unlist(out_alpha$keys) %>% str_subset("^lone")
+vec_lone = unlist(out_alpha$keys) %>% str_subset("-") %>% str_remove_all("-")
+
+df_sub_merge_long = 
+    df_sub_merge_long %>% 
+    mutate(across(all_of(vec_lone_r), \(x) 6-x, .names = str_c("r_", "{.col}")))%>% 
+    mutate(lone_comp = rowMeans(select(., all_of(str_c("r_", vec_lone_r)), all_of(vec_lone)), na.rm = T))
 
 # Age 
 df_sub_merge_long = 

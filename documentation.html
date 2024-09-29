@@ -1493,21 +1493,6 @@ border-radius: 0px;
 </div>
 
 
-<pre class="css"><code>body {
-  background-color: black;
-  color: white;
-  font-size: 16pt;
-  margin: 1cm 1cm 2cm 1cm;
-}
-/**Box filling**/
-.list-group-item {
-  background-color: black;
-}
-/**Item being selected**/
-.list-group-item.active, .list-group-item.active:focus, .list-group-item.active:hover {
-    background-color: #D1F2EB;
-    color:black !important;
-}</code></pre>
 <style type="text/css">
 body {
 background-color: black;
@@ -1519,11 +1504,6 @@ margin: 1cm 1cm 2cm 1cm;
 .list-group-item {
 background-color: black;
 }
-
-.list-group-item.active, .list-group-item.active:focus, .list-group-item.active:hover {
-background-color: #D1F2EB;
-color:black !important;
-}
 </style>
 <div id="research-questions" class="section level1">
 <h1>Research questions:</h1>
@@ -1531,21 +1511,54 @@ color:black !important;
 <li>Longitudinal changes in suppression of positive and of negative
 emotions (within-person effect)
 <ul>
-<li>roughly 8 years apart for both the MIDUS and the psfd data</li>
-<li>Within-person changes –&gt; Might be a different normative change
-across cultures</li>
-</ul></li>
-<li>Cultural differences in the change’s effect on well-being?
-<ul>
-<li>The changes in suppression might have different effects on people’s
-well-being across cultures</li>
+<li>roughly 8 years apart for the psfd data</li>
 </ul></li>
 </ol>
+</div>
+<div id="todo" class="section level1">
+<h1>TODO:</h1>
+<ul>
+<li>Run power analysis for each model’s interaction term, if
+significant</li>
+</ul>
+</div>
+<div id="think" class="section level1">
+<h1>Think:</h1>
+<ul>
+<li>Only consider suppression?</li>
+</ul>
+</div>
+<div id="main-effects-moderation-and-intersection" class="section level1">
+<h1>2024-09-24: Main effects, Moderation, and Intersection</h1>
+<p>{<span class="citation">@rln</span>:
+analysis/sp3-stat/src/3.1-2012_conse.R}</p>
+<ul>
+<li>No consistent intersection effects –&gt; Make these exploratory
+analyses</li>
+<li>Focus more on the moderating effect of age and SES only, instead of
+the intersection of the two
+<ul>
+<li>Although, the two-way interactions are mostly non-sigifcant too</li>
+</ul></li>
+</ul>
+<div id="dv-trends" class="section level2">
+<h2>DV trends</h2>
+<p>{<span class="citation">@rln</span>:
+analysis/sp3-stat/src/3.1-2012-dv_trends.R}</p>
+<ul>
+<li>Linear trend fits the data better, because even if significant
+quadratic trends are found, the effect size is small and a clear curve
+is not observed.</li>
+</ul>
+</div>
 </div>
 <div id="frequency" class="section level1">
 <h1>2024-09-10: Frequency</h1>
 <p>{<span class="citation">@rln</span>:
 analysis/sp3-stat/src/3.1-2012_freq.R}</p>
+<p><strong>Increase with age –&gt; more cultural influences</strong></p>
+<p><strong>Higher social class –&gt; higher endorsement of cultural
+norms</strong></p>
 <ul>
 <li>Correlation matrix
 <ul>
@@ -1570,7 +1583,7 @@ subjective SES</li>
 when there is a quadratic effect, the effect is small, and the linear
 effect is more substantial.</li>
 </ul>
-<pre class="r"><code>read_rds(&quot;./analysis/sp3-stat/out/2012_cor_mat.rds&quot;)</code></pre>
+<pre class="r"><code>read_rds(&quot;./analysis/sp3-stat_2012_cross_sec/out/2012_cor_mat.rds&quot;)</code></pre>
 <table class="huxtable" data-quarto-disable-processing="true" style="border-collapse: collapse; border: 0px; margin-bottom: 2em; margin-top: 2em; ; margin-left: auto; margin-right: auto;  ">
 <col><col><col><col><col><col><col><col><col><col><col><tr>
 <th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">rowname</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">supp_pos</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">supp_neg</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">reap_comp</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">age</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">ses_sub</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">ses_edu</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">ses_salary_value</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">ses_salary_range</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">overall_life_eval</th><th style="vertical-align: top; text-align: left; white-space: normal; border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;    padding: 6pt 6pt 6pt 6pt; font-weight: normal;">emo_wb_comp</th></tr>
@@ -1615,7 +1628,7 @@ up only focusing on the PSFD data.</li>
 <h1>PSFD:</h1>
 <ul>
 <li><p>Describe and compute composite scores {<span class="citation">@rln</span>:
-analysis/sp2-desc/src/1.2-2012_desc.R}</p></li>
+analysis/sp2-desc/src/2-2012_desc.R}</p></li>
 <li><p>Clean</p>
 <ul>
 <li>See {clean script <span class="citation">@rln</span>:

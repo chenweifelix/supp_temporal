@@ -1,3 +1,6 @@
+# For interpretation of the change-scores analyses
+# see: https://www.econometrics-with-r.org/10.2-PDWTTP.html
+
 # load libraries ------
 library(tidyverse)
 library(rstatix)

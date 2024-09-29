@@ -141,6 +141,7 @@ range from 1-7 (low to hight)
 - f02: 當您需要外出，例如去看醫生、買東西或找朋友、且需要有人幫助您時，是不是有人可以幫您？(1=yes, 2=no)
 - f03: 一般來說，您覺得您對您的家人重不重要？(1=very important,4=no at all, 0=na)
 - f04: 您的家人在決定或商量事情的時候，他們會不會問您的意見？(1=very often, 2=sometimes, 3=seldom, 4=never, 0=na)
+
 ## Activities 
 (1) 每週四次以上
 (2) 每週一至三次

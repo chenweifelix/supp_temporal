@@ -37,6 +37,13 @@ body {
 
 - Only consider suppression?
 
+# 2024-09-26: Longitudinal 
+
+{@rln: analysis/sp3-stat/src/3.1-2012_longi.R}
+
+1. Multiple regression shows that suppression of positive emotions and reappraisal can predict future well-being 
+2. But they can't reliably predict the change of these variables, using a residual change score
+
 # 2024-09-24: Main effects, Moderation, and Intersection 
 
 {@rln: analysis/sp3-stat/src/3.1-2012_conse.R}

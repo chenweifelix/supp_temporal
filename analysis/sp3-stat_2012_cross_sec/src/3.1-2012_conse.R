@@ -59,7 +59,6 @@ tab_model(list(mod_life_eval, mod_regret, mod_emo_wb, mod_health, mod_emo_suppor
 
 # Moderation func ----
 vec_z_ivs = c("z_supp_pos", "z_supp_neg")
-str_z_mod = "z_age"
 vec_z_dvs = c("z_overall_life_eval", "z_regret_comp", 
         "z_emo_wb_comp", 
         "z_soc_emo_support_bin", "z_soc_ins_support_bin", 
@@ -85,7 +84,7 @@ df_sub_psfd_2012$age_gp %>% table
 
 ## Cognitive well-being ----
 ### Life evaluation ----
-mod_age_life_eval = func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, str_z_mod)
+mod_age_life_eval = func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, "z_age")
 summaryh(mod_age_life_eval)
 test(emtrends(mod_age_life_eval, ~z_age, var = "z_supp_pos", at = list(z_age = c(-1,-.5, 0, .5, 1))))
 
@@ -218,6 +217,38 @@ test(emtrends(mod_ses_edu_trust_taken_advan, ~z_ses_edu, var = "z_supp_pos", at 
 
 tab_model(list(mod_ses_edu_life_eval, mod_ses_edu_regret, mod_ses_edu_emo_wb, mod_ses_edu_health, mod_ses_edu_emo_supp, mod_ses_edu_ins_supp, mod_ses_edu_trust_no_care, mod_ses_edu_trust_taken_advan), 
          file = "./analysis/sp3-stat_2012_cross_sec/out/mod_ses_edu_no_reap.html")
+
+
+# Gender moderation --------
+## Cognitive well-being ------  
+mod_gender_life_eval = func_mod(df_sub_psfd_2012, "z_overall_life_eval", vec_z_ivs, "gender")
+summaryh(mod_gender_life_eval)
+
+mod_gender_regret = func_mod(df_sub_psfd_2012, "z_regret_comp", vec_z_ivs, "gender")
+summaryh(mod_gender_regret)
+
+## Emotional well-being -------
+mod_gender_emo_wb = func_mod(df_sub_psfd_2012, "z_emo_wb_comp", vec_z_ivs, "gender")
+summaryh(mod_gender_emo_wb)
+
+## Physical health ----
+mod_gender_health = func_mod(df_sub_psfd_2012, "z_overall_health", vec_z_ivs, "gender")
+summaryh(mod_gender_emo_wb)
+
+## Social resources
+mod_gender_emo_supp = func_mod(df_sub_psfd_2012, "z_soc_emo_support_num", vec_z_ivs, "gender") 
+summaryh(mod_gender_emo_supp)
+
+mod_gender_ins_supp = func_mod(df_sub_psfd_2012, "z_soc_ins_support_num", vec_z_ivs, "gender")
+summaryh(mod_gender_ins_supp)
+
+## Trust ----
+mod_gender_trust_no_care = func_mod(df_sub_psfd_2012, "z_trust_no_care", vec_z_ivs, "gender")
+summaryh(mod_gender_trust_no_care)
+test(emtrends(mod_gender_trust_no_care, ~gender, var = "z_supp_pos", at = list(gender = c(0, 1))))
+
+mod_gender_trust_taken_advan = func_mod(df_sub_psfd_2012, "z_trust_taken_advan", vec_z_ivs, "gender") 
+summaryh(mod_gender_trust_taken_advan)
 
 ##############################
 ######## ---------- ##########  
