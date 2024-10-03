@@ -1,0 +1,40 @@
+TITLE:
+life_eval_ER_age_mod
+DATA:
+FILE = "analysis/sp7-lgm/src/mplus/z_life_eval_ER_age_mod.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+     t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+     t12_reap_comp t12_age; 
+MISSING=.;
+usevariables = 
+t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+t12_reap_comp t12_age
+SupPos_age SupNeg_age Reap_age;
+
+DEFINE:
+SupPos_age = t12_supp_pos*t12_age;
+SupNeg_age = t12_supp_neg*t12_age;
+Reap_age = t12_reap_comp*t12_age;
+
+ANALYSIS:
+ESTIMATOR = MLR
+
+MODEL:
+  i s |
+  t1_overall_life_eval@0
+  t2_overall_life_eval@1
+  t3_overall_life_eval@2
+  t4_overall_life_eval@3
+  t5_overall_life_eval@4;
+
+  i with s;
+
+  i on t12_supp_pos t12_supp_neg t12_reap_comp;
+  s on t12_supp_pos t12_supp_neg t12_reap_comp;
+  i on t12_age SupPos_age SupNeg_age Reap_age;
+  s on t12_age SupPos_age SupNeg_age Reap_age;
+OUTPUT:
+stdyx CINTERVAL

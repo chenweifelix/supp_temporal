@@ -1,0 +1,290 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/02/2024  10:04 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  lgm_overall_life_eval
+  DATA:
+  FILE = "./analysis/sp6-lgm_each_var/src/mplus/overall_life_eval.dat";
+
+  VARIABLE:
+  NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+       t4_overall_life_eval t5_overall_life_eval;
+   MISSING=.;
+
+  MODEL:
+  i s |
+  t1_overall_life_eval@0
+  t2_overall_life_eval@1
+  t3_overall_life_eval@2
+  t4_overall_life_eval@3
+  t5_overall_life_eval@4
+  OUTPUT:
+  stdyx
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+lgm_overall_life_eval
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                    5
+Number of independent variables                                  0
+Number of continuous latent variables                            2
+
+Observed dependent variables
+
+  Continuous
+   T1_OVERALL  T2_OVERALL  T3_OVERALL  T4_OVERALL  T5_OVERALL
+
+Continuous latent variables
+   I           S
+
+
+Estimator                                                       ML
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  ./analysis/sp6-lgm_each_var/src/mplus/overall_life_eval.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            17
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_OVERA      T2_OVERA      T3_OVERA      T4_OVERA      T5_OVERA
+              ________      ________      ________      ________      ________
+ T1_OVERA       1.000
+ T2_OVERA       0.908         0.909
+ T3_OVERA       0.867         0.856         0.868
+ T4_OVERA       0.816         0.803         0.807         0.816
+ T5_OVERA       0.746         0.734         0.737         0.736         0.746
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_OVERALL_LIFE       4.944      -0.559       1.000    1.30%       4.000      5.000      5.000
+            4989.000       1.493       0.603       7.000    8.14%       5.000      6.000
+     T2_OVERALL_LIFE       4.904      -0.432       1.000    0.99%       4.000      5.000      5.000
+            4534.000       1.497       0.322       7.000    8.38%       5.000      6.000
+     T3_OVERALL_LIFE       4.991      -0.482       1.000    0.85%       4.000      5.000      5.000
+            4329.000       1.455       0.410       7.000    9.19%       5.000      6.000
+     T4_OVERALL_LIFE       5.008      -0.568       1.000    1.01%       4.000      5.000      5.000
+            4071.000       1.446       0.601       7.000    8.72%       5.000      6.000
+     T5_OVERALL_LIFE       4.937      -0.505       1.000    1.26%       4.000      5.000      5.000
+            3723.000       1.706       0.139       7.000    9.62%       5.500      6.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       10
+
+Loglikelihood
+
+          H0 Value                      -32193.560
+          H1 Value                      -32153.466
+
+Information Criteria
+
+          Akaike (AIC)                   64407.121
+          Bayesian (BIC)                 64472.273
+          Sample-Size Adjusted BIC       64440.496
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                             80.189
+          Degrees of Freedom                    10
+          P-Value                           0.0000
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.038
+          90 Percent C.I.                    0.030  0.045
+          Probability RMSEA <= .05           0.996
+
+CFI/TLI
+
+          CFI                                0.988
+          TLI                                0.988
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           6062.549
+          Degrees of Freedom                    10
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.033
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ I        |
+    T1_OVERALL         1.000      0.000    999.000    999.000
+    T2_OVERALL         1.000      0.000    999.000    999.000
+    T3_OVERALL         1.000      0.000    999.000    999.000
+    T4_OVERALL         1.000      0.000    999.000    999.000
+    T5_OVERALL         1.000      0.000    999.000    999.000
+
+ S        |
+    T1_OVERALL         0.000      0.000    999.000    999.000
+    T2_OVERALL         1.000      0.000    999.000    999.000
+    T3_OVERALL         2.000      0.000    999.000    999.000
+    T4_OVERALL         3.000      0.000    999.000    999.000
+    T5_OVERALL         4.000      0.000    999.000    999.000
+
+ S        WITH
+    I                 -0.056      0.008     -7.487      0.000
+
+ Means
+    I                  4.935      0.016    308.850      0.000
+    S                  0.003      0.005      0.656      0.512
+
+ Intercepts
+    T1_OVERALL         0.000      0.000    999.000    999.000
+    T2_OVERALL         0.000      0.000    999.000    999.000
+    T3_OVERALL         0.000      0.000    999.000    999.000
+    T4_OVERALL         0.000      0.000    999.000    999.000
+    T5_OVERALL         0.000      0.000    999.000    999.000
+
+ Variances
+    I                  0.819      0.028     29.520      0.000
+    S                  0.036      0.003     12.064      0.000
+
+ Residual Variances
+    T1_OVERALL         0.686      0.024     29.081      0.000
+    T2_OVERALL         0.730      0.020     37.383      0.000
+    T3_OVERALL         0.762      0.020     38.221      0.000
+    T4_OVERALL         0.688      0.020     34.016      0.000
+    T5_OVERALL         0.793      0.028     28.098      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ I        |
+    T1_OVERALL         0.738      0.009     77.744      0.000
+    T2_OVERALL         0.746      0.010     73.669      0.000
+    T3_OVERALL         0.739      0.011     64.441      0.000
+    T4_OVERALL         0.741      0.013     56.359      0.000
+    T5_OVERALL         0.687      0.014     50.750      0.000
+
+ S        |
+    T1_OVERALL         0.000      0.000    999.000    999.000
+    T2_OVERALL         0.156      0.007     23.903      0.000
+    T3_OVERALL         0.309      0.013     23.843      0.000
+    T4_OVERALL         0.465      0.020     23.790      0.000
+    T5_OVERALL         0.575      0.024     23.994      0.000
+
+ S        WITH
+    I                 -0.329      0.031    -10.498      0.000
+
+ Means
+    I                  5.453      0.094     57.926      0.000
+    S                  0.018      0.027      0.656      0.512
+
+ Intercepts
+    T1_OVERALL         0.000      0.000    999.000    999.000
+    T2_OVERALL         0.000      0.000    999.000    999.000
+    T3_OVERALL         0.000      0.000    999.000    999.000
+    T4_OVERALL         0.000      0.000    999.000    999.000
+    T5_OVERALL         0.000      0.000    999.000    999.000
+
+ Variances
+    I                  1.000      0.000    999.000    999.000
+    S                  1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_OVERALL         0.456      0.014     32.557      0.000
+    T2_OVERALL         0.496      0.010     49.695      0.000
+    T3_OVERALL         0.508      0.009     54.340      0.000
+    T4_OVERALL         0.461      0.011     42.466      0.000
+    T5_OVERALL         0.457      0.014     32.520      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_OVERA           0.544      0.014     38.872      0.000
+    T2_OVERA           0.504      0.010     50.481      0.000
+    T3_OVERA           0.492      0.009     52.550      0.000
+    T4_OVERA           0.539      0.011     49.593      0.000
+    T5_OVERA           0.543      0.014     38.602      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.277E-02
+       (ratio of smallest to largest eigenvalue)
+
+
+     Beginning Time:  22:04:24
+        Ending Time:  22:04:24
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

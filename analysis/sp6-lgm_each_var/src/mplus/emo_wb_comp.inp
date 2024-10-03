@@ -1,0 +1,16 @@
+TITLE:
+lgm_emo_wb_comp
+DATA:
+FILE = "./analysis/sp6-lgm_each_var/src/mplus/emo_wb_comp.dat";
+ 
+VARIABLE:
+NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp; 
+ MISSING=.;
+ 
+MODEL:
+i s | 
+t1_emo_wb_comp@0 
+t2_emo_wb_comp@1 
+t3_emo_wb_comp@2 
+OUTPUT:
+stdyx

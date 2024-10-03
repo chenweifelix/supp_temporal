@@ -1,0 +1,104 @@
+Title: APIM;
+Data: file = Data for Mplus.dat; 
+Variable: 
+names = 
+dyad_id ind_id 
+z_supp_pos_a z_supp_neg_a z_supp_pos_p z_supp_neg_p 
+z_BDI_comp_a z_BDI_comp_p z_BAI_comp_a z_BAI_comp_p 
+z_pre_stress_a z_c_stress_a z_p_stress_a 
+z_pre_stress_p z_c_stress_p z_p_stress_p	
+z_collap_stress_a z_collap_stress_p z_SES_comp_diff2_a z_sub_SES_diff_a;
+
+usev = 
+z_BAI_comp_a z_BAI_comp_p 
+z_supp_pos_a z_supp_neg_a z_supp_pos_p z_supp_neg_p
+z_sub_SES_diff_a
+z_c_stress_a z_c_stress_p
+SupPos_a_SES SupNeg_a_SES SupPos_p_SES SupNeg_p_SES; 
+
+missing is all (999);
+
+DEFINE:
+SupPos_a_SES =  z_supp_pos_a*z_sub_SES_diff_a;
+SupNeg_a_SES =  z_supp_neg_a*z_sub_SES_diff_a;
+SupPos_p_SES =  z_supp_pos_p*z_sub_SES_diff_a;
+SupNeg_p_SES =  z_supp_neg_p*z_sub_SES_diff_a;
+
+
+Analysis: 
+estimator = ML;
+bootstrap = 1000;
+
+Model: 
+
+[z_BAI_comp_a]; [z_BAI_comp_p]; [z_c_stress_a];[z_c_stress_p];
+
+
+z_BAI_comp_a on z_c_stress_a (b1); ! Y on M 
+
+z_BAI_comp_a on z_supp_pos_a (c1); ! Y on X 
+z_BAI_comp_a on SupPos_a_SES (c2); ! Y on XW 
+
+
+z_c_stress_a on z_supp_pos_a (a1); ! M on X  
+z_c_stress_a on SupPos_a_SES (a2); ! M on XW   
+
+!!! Other actor's paths !!! 
+z_BAI_comp_a on z_supp_neg_a z_supp_pos_p z_supp_neg_p 
+	z_sub_SES_diff_a 
+	z_c_stress_p
+	SupNeg_a_SES
+	SupPos_p_SES SupNeg_p_SES
+	; ! Y on Xs 
+z_c_stress_a on z_supp_neg_a z_supp_pos_p z_supp_neg_p 
+	z_sub_SES_diff_a 
+	SupNeg_a_SES
+	SupPos_p_SES SupNeg_p_SES
+	; ! M on Xs
+
+! Partner's effects 
+z_BAI_comp_p on z_supp_pos_a z_supp_neg_a z_supp_pos_p z_supp_neg_p
+	 z_sub_SES_diff_a 
+	 SupPos_p_SES SupNeg_p_SES 
+	 SupPos_a_SES SupNeg_a_SES
+	 z_c_stress_a z_c_stress_p; ! Y on Xs 
+z_c_stress_p on z_supp_pos_a z_supp_neg_a z_supp_pos_p z_supp_neg_p 
+	z_sub_SES_diff_a 
+	SupPos_p_SES SupNeg_p_SES
+	SupPos_a_SES SupNeg_a_SES; ! M on Xs
+
+
+z_BAI_comp_a with z_BAI_comp_p;
+z_c_stress_a with z_c_stress_p;
+
+MODEL CONSTRAINT:
+NEW(LOW_W MED_W HIGH_W !Moderation levels 
+    IND_LOWW IND_MEDW IND_HIW !Ind effects at different levels 
+    DIR_LOWW DIR_MEDW DIR_HIW !Direct effects at different levels 
+    TOT_LOWW TOT_MEDW TOT_HIW
+    MOD_MED_INDEX); !Total effects at different levels 
+    
+LOW_W = -1; MED_W = 0; HIGH_W = 1; 
+
+! Calc conditional indirect effects for each combination of moderator values
+IND_LOWW = a1*b1 + a2*b1*LOW_W;
+IND_MEDW = a1*b1 + a2*b1*MED_W;
+IND_HIW = a1*b1 + a2*b1*HIGH_W;
+! Calc conditional direct effects for each combination of moderator values
+DIR_LOWW = c1 + c2*LOW_W;
+DIR_MEDW = c1 + c2*MED_W;
+DIR_HIW = c1 + c2*HIGH_W;
+! Calc conditional total effects for each combination of moderator values
+TOT_LOWW = IND_LOWW + DIR_LOWW;
+TOT_MEDW = IND_MEDW + DIR_MEDW;
+TOT_HIW = IND_HIW + DIR_HIW;
+! Calc moderated-mediated index (Hayes 2015, 2018a) 
+MOD_MED_INDEX = a2*b1;
+
+LOOP(mod,-2,2,0.1);
+PLOT(indirect);
+indirect = b1 * (a1 + a2*mod);
+PLOT: TYPE = PLOT2;
+
+Output: 
+cint(bcbootstrap)

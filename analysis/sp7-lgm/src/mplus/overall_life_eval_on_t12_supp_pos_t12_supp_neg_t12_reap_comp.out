@@ -1,0 +1,58 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/02/2024  10:38 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  overall_life_eval_on_t12_supp_pos_t12_supp_neg_t12_reap_comp
+  DATA:
+  FILE = "analysis/sp7-lgm/src/mplus/overall_life_eval_on_t12_supp_pos_t12_supp_neg_t12_reap
+
+  VARIABLE:
+  NAMES = t12_supp_pos t12_supp_neg t12_reap_comp;
+   MISSING=.;
+
+  ANALYSIS:
+  ESTIMATOR = MLR
+  MODEL:
+  i s |
+  t1_overall_life_eval@0
+  t2_overall_life_eval@1
+  t3_overall_life_eval@2
+  t4_overall_life_eval@3
+  t5_overall_life_eval@4;
+  i with s;
+
+  i on t12_supp_pos t12_supp_neg t12_reap_comp;
+  s on t12_supp_pos t12_supp_neg t12_reap_comp;
+  OUTPUT:
+  stdyx CINTERVAL
+
+*** WARNING
+  Input line exceeded 90 characters. Some input may be truncated.
+  FILE = "analysis/sp7-lgm/src/mplus/overall_life_eval_on_t12_supp_pos_t12_supp_neg_t12_reap_
+*** WARNING in DATA command
+  Statement not terminated by a semicolon:
+  FILE = "analysis/sp7-lgm/src/mplus/overall_life_eval_on_t12_supp_pos_t12_supp_neg_t12_reap_
+*** WARNING in DATA command
+  Mismatched quotation in FILE option.  A quotation mark will be assumed at
+  the end of the line.
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+*** ERROR in DATA command
+  The file specified for the FILE option cannot be found.  Check that this
+  file exists:  analysis/sp7-lgm/src/mplus/overall_life_eval_on_t12_supp_pos_t12_supp_neg_t12_reap_
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

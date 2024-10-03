@@ -1,0 +1,19 @@
+TITLE:
+lgm_overall_life_eval
+DATA:
+FILE = "./analysis/sp6-lgm_each_var/src/mplus/overall_life_eval.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+     t4_overall_life_eval t5_overall_life_eval; 
+ MISSING=.;
+ 
+MODEL:
+i s | 
+t1_overall_life_eval@0 
+t2_overall_life_eval@1 
+t3_overall_life_eval@2 
+t4_overall_life_eval@3 
+t5_overall_life_eval@4
+OUTPUT:
+stdyx

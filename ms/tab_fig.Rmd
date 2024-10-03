@@ -1,0 +1,76 @@
+---
+title: "  "
+#author: "Chen-Wei Yu"
+
+linkCitations: True
+lang: en-US
+linkReferences: True
+nameInLink: False
+colorlinks: True
+date: \today
+floatsintext: True
+
+csl: "`r system.file('rmd', 'apa7.csl', package = 'papaja')`"
+documentclass: "apa7"
+
+abstract: 
+  " "
+keywords: 
+
+output: 
+  papaja::apa6_pdf:
+    latex_engine: xelatex
+    numbersections: true
+    toc: yes
+    includes:
+      in_header: "/Users/yuchenwei/Desktop/template/apa_tex_pkgs.tex"
+
+replace_ampersands: no # So the APA style can be rendered correctly
+bibliography: [/Users/yuchenwei/Desktop/template/zotero_cite.bib]
+
+---
+```{r, echo=FALSE,warning=FALSE,message=FALSE}
+library(tidyverse)
+library(knitr)
+library(huxtable)
+library(papaja)
+```
+
+```{r note_on_bottom, include=FALSE}
+library(knitr)
+# Set the custom plot hook with conditional notes
+notes = NULL
+knit_hooks$set(plot = function(x, options, .notes = notes) {
+  paste("\n\n\\begin{figure}\n",
+        "\\caption{", options$fig.cap, "}\n",
+        "\\label{fig:", opts_current$get("label"), "}\n",
+        "\\includegraphics[width=\\linewidth]{",
+        opts_knit$get("base.url"), paste(x, collapse = "."),
+        "}\n",
+        if(!is.null(.notes) ){paste("\\textit{Note.} ", .notes)}else{" "},
+        "\n\\end{figure}\n",
+        sep = '')
+})
+```
+
+\newpage
+\pagestyle{fancy} 
+\setcounter{page}{1}
+
+\blandscape
+
+# Cross-sectional associations
+
+\pagestyle{empty}
+```{r}
+read_rds("../analysis/sp3-stat_2012_cross_sec/out/tab_main_effects.rds") %>% 
+  set_caption("Cross-sectional multilevel regression results") %>% 
+  set_caption_pos("topleft") %>% 
+  set_width(1) %>% 
+  set_col_width(col = 1, value = .4) %>% 
+  set_font_size(12) %>% 
+  set_wrap(row = 1, col = everywhere, TRUE) 
+  #set_escape_contents(row = 1, col = everywhere, FALSE)
+```
+
+\elandscape

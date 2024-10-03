@@ -1,0 +1,27 @@
+TITLE:
+overall_life_eval_on_all_ER
+DATA:
+FILE = "analysis/sp7-lgm/src/mplus/overall_life_eval_on_all_ER.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+     t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+     t12_reap_comp; 
+ MISSING=.;
+ 
+ANALYSIS:
+ESTIMATOR = MLR
+MODEL:
+i s | 
+t1_overall_life_eval@0 
+t2_overall_life_eval@1 
+t3_overall_life_eval@2 
+t4_overall_life_eval@3 
+t5_overall_life_eval@4;
+
+i with s; 
+
+i on t12_supp_pos t12_supp_neg t12_reap_comp; 
+s on t12_supp_pos t12_supp_neg t12_reap_comp; 
+OUTPUT:
+stdyx CINTERVAL

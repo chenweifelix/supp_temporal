@@ -51,7 +51,10 @@ df_psfd_2014 =
 df_psfd_2014 %>% select(all_of(vec_num_var)) %>% summary
 
 df_psfd_2014 %>% select(overall_happy, overall_goodlife) %>% cor_test()
-df_psfd_2014 = df_psfd_2014 %>% mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T)) 
+df_psfd_2014 = 
+    df_psfd_2014 %>% 
+    mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T), 
+           overall_health = 6 - overall_health) 
 
 # 2016 ------
 list_var_replace_2016 = 
@@ -87,7 +90,7 @@ df_psfd_2016 %>% select(all_of(vec_num_var)) %>% summary
 df_psfd_2016 = 
     df_psfd_2016 %>% 
     mutate(across(c(overall_goodlife), \(x) ifelse(x > 7, NA_real_, x))) %>% 
-    mutate(across(overall_health, \(x) ifelse(x > 5, NA_real_, x))) %>% 
+    mutate(across(overall_health, \(x) ifelse(x > 5, NA_real_, x)), overall_health = 6 - overall_health) %>% 
     mutate(across(starts_with("emo_"), \(x) ifelse(x > 6 , NA_real_, 7 - x))) 
 
 df_psfd_2016 %>% select(all_of(vec_num_var)) %>% summary
@@ -144,7 +147,10 @@ df_psfd_2018 =
 df_psfd_2018 %>% select(all_of(vec_num_var)) %>% summary
 
 df_psfd_2018 %>% select(overall_happy, overall_goodlife) %>% cor_test()
-df_psfd_2018 = df_psfd_2018 %>% mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T)) 
+df_psfd_2018 = 
+    df_psfd_2018 %>% 
+    mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T), 
+           overall_health = 6 - overall_health) 
 
 # 2022 ------
 list_var_replace_2022 = 
@@ -214,7 +220,10 @@ df_psfd_2022 =
     mutate(lone_comp = rowMeans(select(., all_of(str_c("r_", vec_lone_r)), all_of(vec_lone)), na.rm = T))
 
 df_psfd_2022 %>% select(overall_happy, overall_goodlife) %>% cor_test()
-df_psfd_2022 = df_psfd_2022 %>% mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T)) 
+df_psfd_2022 = 
+    df_psfd_2022 %>% 
+    mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T), 
+           overall_health = 6 - overall_health) 
 
 # Reduce data dimension ----
 df_sub_psfd_2014 = 

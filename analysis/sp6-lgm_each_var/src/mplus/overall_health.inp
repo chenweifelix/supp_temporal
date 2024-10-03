@@ -1,0 +1,19 @@
+TITLE:
+lgm_overall_health
+DATA:
+FILE = "./analysis/sp6-lgm_each_var/src/mplus/overall_health.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_health t2_overall_health t3_overall_health t4_overall_health
+     t5_overall_health; 
+ MISSING=.;
+ 
+MODEL:
+i s | 
+t1_overall_health@0 
+t2_overall_health@1 
+t3_overall_health@2 
+t4_overall_health@3 
+t5_overall_health@4
+OUTPUT:
+stdyx

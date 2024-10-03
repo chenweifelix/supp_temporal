@@ -230,7 +230,7 @@ age_2020 =
     pull(age)
 df_psfd_2020$age = age_2020
 
-df_psfd_2020 = df_psfd_2020 %>% mutate(overall_health = 6 - overall_health)
+#df_psfd_2020 = df_psfd_2020 %>% mutate(overall_health = 6 - overall_health)
 
 # Reduce data dimension ----
 df_sub_psfd_2012 = 

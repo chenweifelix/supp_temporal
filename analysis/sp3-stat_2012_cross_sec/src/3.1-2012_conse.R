@@ -9,6 +9,7 @@ library(sjPlot)
 library(InteractionPoweR)
 library(pwr)
 library(estimatr)
+library(huxtable)
 # Load data ----- 
 list_desc = readRDS("./analysis/sp2-desc/out/1.2-2012_desc.rds")
 df_sub_psfd_2012 = read_csv("./analysis/sp2-desc/out/1.2-2012_desc.csv")
@@ -33,27 +34,39 @@ df_sub_psfd_2012 =
 
 # Main effect ------
 ## Cognitive well-being ----
-mod_life_eval = lmer(z_overall_life_eval ~ z_supp_pos + z_supp_neg + (1|id_house), df_sub_psfd_2012)
+mod_life_eval = lmer(z_overall_life_eval ~ z_supp_pos + z_supp_neg + z_reap_gen + (1|id_house), df_sub_psfd_2012)
 summaryh(mod_life_eval)
-mod_regret = lmer(z_regret_comp ~ z_supp_pos + z_supp_neg + (1|id_house), df_sub_psfd_2012)
+mod_regret = lmer(z_regret_comp ~ z_supp_pos + z_supp_neg + z_reap_gen + (1|id_house), df_sub_psfd_2012)
 summaryh(mod_regret) 
 
 ## Emotional well-being ---
-mod_emo_wb = lmer(z_emo_wb_comp ~ z_supp_pos + z_supp_neg + (1|id_house), df_sub_psfd_2012)
+mod_emo_wb = lmer(z_emo_wb_comp ~ z_supp_pos + z_supp_neg + z_reap_gen +(1|id_house), df_sub_psfd_2012)
 summaryh(mod_emo_wb)
 ## Physical health ----
-mod_health = lmer(z_overall_health ~ z_supp_pos + z_supp_neg + (1|id_house), df_sub_psfd_2012)
+mod_health = lmer(z_overall_health ~ z_supp_pos + z_supp_neg + z_reap_gen + (1|id_house), df_sub_psfd_2012)
 summaryh(mod_health)
 ## Social resources ----
-mod_emo_support = lmer(z_soc_emo_support_num ~ z_supp_pos + z_supp_neg + (1|id_house), df_sub_psfd_2012)
+mod_emo_support = lmer(z_soc_emo_support_num ~ z_supp_pos + z_supp_neg + z_reap_gen + (1|id_house), df_sub_psfd_2012)
 summaryh(mod_emo_support)
-mod_ins_support = lmer(z_soc_ins_support_num ~ z_supp_pos + z_supp_neg + (1|id_house), df_sub_psfd_2012)
+mod_ins_support = lmer(z_soc_ins_support_num ~ z_supp_pos + z_supp_neg + z_reap_gen + (1|id_house), df_sub_psfd_2012)
 summaryh(mod_ins_support)
 ## Trsut ----
-mod_trust_no_care = lmer(z_trust_no_care ~ z_supp_pos + z_supp_neg + (1|id_house), df_sub_psfd_2012)
+mod_trust_no_care = lmer(z_trust_no_care ~ z_supp_pos + z_supp_neg + z_reap_gen + (1|id_house), df_sub_psfd_2012)
 summaryh(mod_trust_no_care)
-mod_trust_taken_advan = lmer(z_trust_taken_advan ~ z_supp_pos + z_supp_neg + (1|id_house), df_sub_psfd_2012)
+mod_trust_taken_advan = lmer(z_trust_taken_advan ~ z_supp_pos + z_supp_neg + z_reap_gen + (1|id_house), df_sub_psfd_2012)
 summaryh(mod_trust_taken_advan)
+
+rab_reg = 
+    huxreg(mod_life_eval, mod_emo_wb, mod_emo_support, mod_ins_support, mod_trust_no_care, mod_health, 
+       statistics = c(N = "nobs"), 
+       ci_level = .95,
+       omit_coefs = c("(Intercept)", "sd__(Intercept)","sd__Observation"),
+       number_format = "%.2f")
+rab_reg[1, -1] = c("Life \nevaluation", "Emotional \nwell-being", "Emotional \nsupport", "Instrumental \nsupport", "Lack \nof support", "Physical \nhealth")
+rab_reg$names[2] = "Suppression of positive emotions"
+rab_reg$names[4] = "Suppression of negative emotions"
+rab_reg$names[6] = "Pro-hedonic reappraisal"
+rab_reg %>% write_rds("./analysis/sp3-stat_2012_cross_sec/out/tab_main_effects.rds")
 
 tab_model(list(mod_life_eval, mod_regret, mod_emo_wb, mod_health, mod_emo_support, mod_ins_support, mod_trust_no_care, mod_trust_taken_advan), file = "./analysis/sp3-stat_2012_cross_sec/out/main_effect_no_reap.html")
 
