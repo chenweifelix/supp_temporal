@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.9.29)  2 OCT 2024 16:19
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.9.29)  3 OCT 2024 23:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1255,6 +1255,13 @@ Overfull \hbox (120.79332pt too wide) in alignment at lines 369--369
 
 [1
 
+]
+File: ../SAS_2025/figs.pdf Graphic file (type pdf)
+<use ../SAS_2025/figs.pdf>
+
+
+[2
+
 ] AED endfloat: Processing end Figures and Tables (./tab_fig.aux)
  ***********
 LaTeX2e <2024-06-01> patch level 2
@@ -1262,12 +1269,12 @@ L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 38350 strings out of 476191
- 781488 string characters out of 5784762
- 1344328 words of memory out of 5000000
- 60304 multiletter control sequences out of 15000+600000
+ 38365 strings out of 476191
+ 781853 string characters out of 5784762
+ 1344442 words of memory out of 5000000
+ 60317 multiletter control sequences out of 15000+600000
  576294 words of font info for 75 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  109i,17n,136p,1562b,945s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on tab_fig.pdf (2 pages).
+Output written on tab_fig.pdf (3 pages).

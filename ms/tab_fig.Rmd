@@ -73,4 +73,12 @@ read_rds("../analysis/sp3-stat_2012_cross_sec/out/tab_main_effects.rds") %>%
   #set_escape_contents(row = 1, col = everywhere, FALSE)
 ```
 
+\newpage
+\clearpage
+
+```{r, fig.cap="Results from prospective regression models and residualized change regression models"}
+knitr::include_graphics("../SAS_2025/figs.pdf")
+notes = "Panel (a) shows the results from the prospective regression models. Panel (b) shows the results from the residualized change regression models. Y-axis is the standardized regression coefficient. Error bars represent 95\\% confidence intervals."
+```
+
 \elandscape

@@ -56,17 +56,18 @@ summaryh(mod_trust_no_care)
 mod_trust_taken_advan = lmer(z_trust_taken_advan ~ z_supp_pos + z_supp_neg + z_reap_gen + (1|id_house), df_sub_psfd_2012)
 summaryh(mod_trust_taken_advan)
 
-rab_reg = 
+tab_reg = 
     huxreg(mod_life_eval, mod_emo_wb, mod_emo_support, mod_ins_support, mod_trust_no_care, mod_health, 
        statistics = c(N = "nobs"), 
        ci_level = .95,
        omit_coefs = c("(Intercept)", "sd__(Intercept)","sd__Observation"),
        number_format = "%.2f")
-rab_reg[1, -1] = c("Life \nevaluation", "Emotional \nwell-being", "Emotional \nsupport", "Instrumental \nsupport", "Lack \nof support", "Physical \nhealth")
-rab_reg$names[2] = "Suppression of positive emotions"
-rab_reg$names[4] = "Suppression of negative emotions"
-rab_reg$names[6] = "Pro-hedonic reappraisal"
-rab_reg %>% write_rds("./analysis/sp3-stat_2012_cross_sec/out/tab_main_effects.rds")
+tab_reg[1, -1] = c("Life \nevaluation", "Emotional \nwell-being", "Emotional \nsupport", "Instrumental \nsupport", "Lack \nof support", "Physical \nhealth")
+tab_reg$names[2] = "Suppression of positive emotions"
+tab_reg$names[4] = "Suppression of negative emotions"
+tab_reg$names[6] = "Pro-hedonic reappraisal"
+tab_reg
+tab_reg %>% write_rds("./analysis/sp3-stat_2012_cross_sec/out/tab_main_effects.rds")
 
 tab_model(list(mod_life_eval, mod_regret, mod_emo_wb, mod_health, mod_emo_support, mod_ins_support, mod_trust_no_care, mod_trust_taken_advan), file = "./analysis/sp3-stat_2012_cross_sec/out/main_effect_no_reap.html")
 
