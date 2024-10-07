@@ -1,0 +1,58 @@
+TITLE:
+RICPM_Life_Eval
+DATA:
+FILE = "analysis/riclpm/code/mplus/RCPM_Burn-GQ_ac36f65006f0b396f670b06b3ad32d71.dat";
+ 
+VARIABLE:
+NAMES = T1GQ_mean T2GQ_mean T3GQ_mean T4GQ_mean T5GQ_mean T6GQ_mean T1Burn_mean
+     T2Burn_mean T3Burn_mean T4Burn_mean T5Burn_mean T6Burn_mean; 
+ MISSING=.;
+ 
+MODEL:
+! https://jeroendmulder.github.io/RI-CLPM/mplus.html
+! Create between components (random intercepts)
+RIx BY T1GQ_mean@1 T2GQ_mean@1 
+T3GQ_mean@1 T4GQ_mean@1 T5GQ_mean@1 T6GQ_mean@1;
+RIy BY T1Burn_mean@1 T2Burn_mean@1 
+T3Burn_mean@1 T4Burn_mean@1 T5Burn_mean@1 T6Burn_mean@1;
+
+! Create within-person centered variables
+wT1GQ_mean BY T1GQ_mean@1; 
+wT2GQ_mean BY T2GQ_mean@1;
+wT3GQ_mean BY T3GQ_mean@1; 
+wT4GQ_mean BY T4GQ_mean@1; 
+wT5GQ_mean BY T5GQ_mean@1;
+wT6GQ_mean BY T6GQ_mean@1;
+
+wT1Burn_mean BY T1Burn_mean@1; 
+wT2Burn_mean BY T2Burn_mean@1;
+wT3Burn_mean BY T3Burn_mean@1; 
+wT4Burn_mean BY T4Burn_mean@1; 
+wT5Burn_mean BY T5Burn_mean@1;
+wT6Burn_mean BY T6Burn_mean@1;
+
+! Constrain measurement error variances to 0
+T1GQ_mean-T6Burn_mean@0;
+
+! Estimate lagged effects between within-person centered variables
+wT2GQ_mean wT2Burn_mean ON wT1GQ_mean wT1Burn_mean;
+wT3GQ_mean wT3Burn_mean ON wT2GQ_mean wT2Burn_mean;
+wT4GQ_mean wT4Burn_mean ON wT3GQ_mean wT3Burn_mean;
+wT5GQ_mean wT5Burn_mean ON wT4GQ_mean wT4Burn_mean;
+wT6GQ_mean wT6Burn_mean ON wT5GQ_mean wT5Burn_mean;
+
+! Estimate covariance between random intercepts
+RIx WITH RIy;
+
+! Estimate covariance between within-person components at first wave
+wT1GQ_mean WITH wT1Burn_mean;
+
+! Estimate covariances between residuals of within-person components 
+! (i.e., innovations)
+wT2GQ_mean WITH wT2Burn_mean;
+wT3GQ_mean WITH wT3Burn_mean; 
+wT4GQ_mean WITH wT4Burn_mean;
+wT5GQ_mean WITH wT5Burn_mean; 
+wT6GQ_mean WITH wT6Burn_mean;
+OUTPUT:
+STDYX CINTERVAL

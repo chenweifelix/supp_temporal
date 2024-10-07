@@ -1,0 +1,44 @@
+TITLE: ricpm_LE
+DATA: FILE = "analysis/sp8-ricpm/src/mplus/ricpm_LE_obs.dat";
+VARIABLE: 
+NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+     t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+     t12_reap_comp id_house id_ind; 
+MISSING=.;
+IDVARIABLE = id_ind; 
+CLUSTER = id_house;
+ANALYSIS:
+ESTIMATOR = MLR;
+MODEL = NOCOV; ! Sets all default covariances to zero;
+Type = Complex;
+
+MODEL:
+! https://jeroendmulder.github.io/RI-CLPM/mplus.html
+
+! Create between components (random intercepts)
+RIy BY t1_overall_life_eval@1 t2_overall_life_eval@1 
+t3_overall_life_eval@1 t4_overall_life_eval@1 t5_overall_life_eval@1;
+
+! Create within-person centered variables
+wy1 BY t1_overall_life_eval@1; 
+wy2 BY t2_overall_life_eval@1;
+wy3 BY t3_overall_life_eval@1; 
+wy4 BY t4_overall_life_eval@1; 
+wy5 BY t5_overall_life_eval@1;
+
+! Constrain measurement error variances to 0
+t1_overall_life_eval-t5_overall_life_eval@0;
+
+! Estimate lagged effects between within-person centered variables
+wy2 ON wy1;
+wy3 ON wy2;
+wy4 ON wy3;
+wy5 ON wy4;
+
+! Estimate the effects of time-invariant predictors on observed values 
+t1_overall_life_eval-t5_overall_life_eval ON 
+t12_supp_pos t12_supp_neg t12_reap_comp;
+
+
+OUTPUT:
+stdyx CINTERVAL

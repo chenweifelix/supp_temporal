@@ -504,7 +504,7 @@ plt_resid_all =
     ) +
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
     scale_y_continuous(breaks = seq(-.2, .2, .05), limits = c(-.2, .2), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("2014 (controlled for 2012)", "2016 (controlled for 2014)", "2018 (controlled for 2016)", "2020 (controlled for 2018)")) +
+    scale_x_discrete(position = "top", labels = c("2014 (controlled for DV at t-1)", "2016 (controlled for DV at t-1)", "2018 (controlled for DV at t-1)", "2020 (controlled for DV at t-1)")) +
     scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
     labs(shape = "WB indicies") + 
     guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))

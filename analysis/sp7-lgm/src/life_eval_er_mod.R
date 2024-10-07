@@ -26,14 +26,7 @@ lgm_fit = runModels("analysis/sp7-lgm/src/mplus/life_eval_ER_age_mod.inp")
 mod_out = readModels("analysis/sp7-lgm/src/mplus/life_eval_ER_age_mod.out") 
 
 z_lgm_fit = runModels("analysis/sp7-lgm/src/mplus/z_life_eval_ER_age_mod.inp")
- bind_rows(
-        tidy(mod_resid_life_eval_14, conf.int = T) %>% mutate(wave = str_c("2014 (n = ", nobs(mod_resid_life_eval_14), ")")),
-        tidy(mod_resid_life_eval_16, conf.int = T) %>% mutate(wave = str_c("2016 (n = ", nobs(mod_resid_life_eval_16), ")")),
-        tidy(mod_resid_life_eval_18, conf.int = T) %>% mutate(wave = str_c("2018 (n = ", nobs(mod_resid_life_eval_18), ")")),
-        tidy(mod_resid_life_eval_20, conf.int = T) %>% mutate(wave = str_c("2018 (n = ", nobs(mod_resid_life_eval_20), ")")),
-        ) %>% mutate(dv = "Life evaluation (cognitive WB)") %>% 
-    filter(str_detect(term, "z_t12_supp_pos|z_t12_supp_neg|z_t12_reap_comp")) %>% 
-    mutate(term = factor(term, levels = c("z_t12_reap_comp", "z_t12_supp_pos", "z_t12_supp_neg")))
+
 
 # str_mod = "
 #   i s |
