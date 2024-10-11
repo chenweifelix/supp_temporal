@@ -1,4 +1,8 @@
-F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod_type = NULL, dv_short = NULL){
+F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod_type = NULL, dv_short = NULL, modx = NULL, standardize = T){
+
+    if (standardize){
+        data = data %>% mutate(across(c(everything(), -id_house, -id_ind), \(x) scale(x, scale = T) %>% as.numeric())) 
+    }
 
     # Load libraries 
     if (!require("tidyverse")) install.packages("tidyverse")
@@ -6,6 +10,7 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
     if (!require("insight")) install.packages("insight")
 
     # Write model 
+    ####################
     vec_var_y = str_c("t", 1:y_waves, "_", var_y)
     mod_ri_waves = paste(str_c("t", str_c(1:y_waves), "_" , var_y, "@1"), collapse = " ")
     mod_ri = str_c("RIy BY ", mod_ri_waves, ";")
@@ -24,59 +29,85 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
     }
 
     if (mod_type == "resid"){
-        dv = str_c("wy1-", "wy", y_waves)}
-    else if (mod_type == "obs"){
-        dv = str_c(vec_var_y[1], "-", vec_var_y[y_waves])}
-    else if (mod_type == "ri"){
+        dv = str_c("wy1-", "wy", y_waves)
+        }else if (mod_type == "obs"){
+        dv = str_c(vec_var_y[1], "-", vec_var_y[y_waves])
+        }else if (mod_type == "ri"){
         dv = "RIy"}
 
     mod_effects = str_c(dv, " ON ", str_c(var_xs, collapse = " ") , ";")
 
     if (length(cov) > 0){
-        str_cov_combine = str_c(cov, collapse = " ")
         mod_cov = str_c(dv, " ON ", str_c(cov, collapse = " ") , ";")
-    }
-    else {
+    }else {
        mod_cov = " "
     }
 
-    mod_combine = c(mod_ri, " ", mod_within_waves, " ", mod_measurment_error, " ", mod_lagged, " ", mod_effects, " ", mod_cov)
+    ####################
+    mod_combine = c(mod_ri, " ", mod_within_waves, " ", mod_measurment_error, " ", mod_lagged, " ", mod_effects, " ")
     mod_combine = mod_combine %>% str_wrap(width = 80)
     str_mod = str_c(mod_combine, collapse = "\n")
-
-    # # Replace y at each wave
-    # for (t in 1:y_waves){
-    #     y_t = vec_var_y[t]
-    #     y_replace = str_c("(?<!\\w)y", t, "(?!\\w)")
-    #     str_mod = str_replace_all(str_mod, y_replace, str_c(" ", y_t))
-    # }    
-    
-    # # Replace x with ER 
-    # str_mod = str_replace_all(str_mod, "x1", var_xs[1])
-    # str_mod = str_replace_all(str_mod, "x2", var_xs[2])
-    # str_mod = str_replace_all(str_mod, "x3", var_xs[3])
-
-    # Make sure the model is wrapped at 80 characters
-    #str_mod = str_mod %>% str_wrap(width = 80)
-    #str_mod = str_c(str_mod, collapse = "\n")
-
     # Title 
     str_title = str_c(mod_type, "_", dv_short)
 
     # Output parameters 
     str_output = "stdyx CINTERVAL"
 
+
+    if (!is.na(modx)){
+        mod_modx = str_c(dv, " ON ", str_c(modx, collapse = " ") , ";")
+        for (var_x in var_xs){
+            if (str_detect(var_x, "pos")){
+                str_int_pos = str_c("SupPos_", str_remove(modx, "t12_"))
+            } else if(str_detect(var_x, "neg")){
+                str_int_neg = str_c("SupNeg_", str_remove( modx, "t12_"))
+            } else if(str_detect(var_x, "reap")){
+                str_int_reap = str_c("Reap_", str_remove(modx, "t12_"))
+            }}
+        str_int_all = str_c(str_int_pos, str_int_neg, str_int_reap, sep = " ")
+        mod_interaction = str_c(dv, " ON ", str_int_all , ";")
+        str_mod = str_c(str_mod, "\n", mod_modx, "\n", mod_interaction)
+        str_title = str_c(str_title, "_", str_remove(modx, "t12_"))
+    }
+
     # Paths
     str_inp_path = str_c("analysis/", path, "/src/mplus/", str_title, ".inp")
     str_out_path = str_replace(str_inp_path, ".inp", ".out")
+
+    str_var_para = "IDVARIABLE = id_ind; CLUSTER = id_house;"
+    if (!is.na(modx)){
+        str_var_para_usev = str_c("USEVARIABLES = ", str_c(colnames(data), collapse = " "), " ", str_int_all, ";") %>% str_wrap(width = 80)
+        str_var_para = str_c("\n", str_var_para_usev, "\n", str_var_para)
+    } 
+    if (!is.na(modx)){
+        str_var_para_define_pos_age = str_c("SupPos_age = ", str_c(str_subset(var_xs, "pos"), "*", modx),";")
+        str_var_para_define_neg_age = str_c("SupNeg_age = ", str_c(str_subset(var_xs, "neg"), "*", modx),";")
+        str_var_para_define_reap_age = str_c("Reap_age = ", str_c(str_subset(var_xs, "reap"), "*", modx),";")
+        str_var_para_define = str_c(str_var_para_define_pos_age, " ", str_var_para_define_neg_age, " ", str_var_para_define_reap_age)
+        str_var_para_define = str_wrap(str_var_para_define, width = 80)
+    } else {
+        str_var_para_define = " "
+    }
+
+    str_corr = ""
+    vars = c(var_xs, modx, str_int_pos, str_int_neg, str_int_reap, cov)
+    for (i in 1:(length(vars) - 1)) {
+        current <- vars[i]
+        rest <- vars[(i+1):length(vars)]
+        # Construct the string for the current iteration
+        str_corr = paste0(str_corr, current, " with ", paste(rest, collapse = " "), "; ")
+    }
+    str_corr = str_wrap(str_corr, width = 80)
+    str_mod = str_c(str_mod, "\n", str_corr)
 
     mod_obj = 
         mplusObject(
             rdata = data, 
             TITLE = str_title, 
             MODEL = str_mod, 
-            VARIABLE = "IDVARIABLE = id_ind; CLUSTER = id_house;", 
+            VARIABLE = str_var_para, 
             ANALYSIS = "ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;", 
+            DEFINE = str_var_para_define,
             OUTPUT = str_output)
 
     mod_fit = mplusModeler(mod_obj,
@@ -96,7 +127,9 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
 # mod_type = "resid"
 # dv_short = "LE"
 # var_xs = c("t12_supp_pos", "t12_supp_neg", "t12_reap_comp")
-#var_y = "overall_life_eval"
-
+# var_y = "overall_life_eval"
+# modx = "t12_age"
+# y_waves = 5
+# cov = c()
 # cat(str_mod)
 

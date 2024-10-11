@@ -9,12 +9,10 @@ var_y = "overall_health"
 var_x1 = "t12_supp_pos"
 var_x2 = "t12_supp_neg"
 var_x3 = "t12_reap_comp"
-cov = c("t12_age", "t12_ses_salary_range", "t12_gender")
 data = 
       df %>% 
       select(matches(str_c("t[1-2][0-8]_",var_y)), 
-             all_of(c(var_x1,var_x2, var_x3)), id_house, id_ind, 
-             all_of(cov)) %>% 
+             all_of(c(var_x1,var_x2, var_x3)), id_house, id_ind, t12_age) %>% 
       select(-contains("z_")) %>% 
       select(-starts_with("t22")) 
 colnames(data)[1:5] = str_remove(colnames(data)[1:5], "t[1-2][0-8]") %>% str_c(str_c("t", c(1:5)), .)
@@ -22,6 +20,5 @@ colnames(data)
 # Model ---- 
 source("analysis/func/F_RICPM.R")
 
-F_RICMP(data, c(var_x1, var_x2, var_x3), var_y, y_waves = 5, cov = cov,
-        path = "sp9-ricpm_change", mod_type = "resid", 
-        dv_short = "health_clt")
+F_RICMP(data, c(var_x1, var_x2, var_x3), var_y, y_waves = 5, modx = "t12_age",
+        path = "sp9-ricpm_change", mod_type = "resid", dv_short = "health", standardize = T)
