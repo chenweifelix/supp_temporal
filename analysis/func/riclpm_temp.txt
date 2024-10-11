@@ -1,0 +1,25 @@
+! https://jeroendmulder.github.io/RI-CLPM/mplus.html
+! Create between components (random intercepts)
+RIy BY y1@1 y2@1 y3@1 y4@1 y5@1;
+
+! Create within-person centered variables
+wy1 BY y1@1; 
+wy2 BY y2@1;
+wy3 BY y3@1; 
+wy4 BY y4@1; 
+wy5 BY y5@1;
+
+! Constrain measurement error variances to 0
+y1-y5@0;
+
+! Estimate lagged effects between within-person centered variables
+wy2 ON wy1;
+wy3 ON wy2;
+wy4 ON wy3;
+wy5 ON wy4;
+
+! Estimate effects of ER 
+wy1-wy5 ON x1 x2 x3;
+x1 with x2 x3;
+x2 with x3;
+

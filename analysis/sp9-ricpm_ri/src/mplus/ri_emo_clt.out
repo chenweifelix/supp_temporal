@@ -1,0 +1,462 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/10/2024   9:35 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  ri_emo_clt
+  DATA:
+  FILE = "analysis/sp9-ricpm_ri/src/mplus/ri_emo_clt.dat";
+
+  VARIABLE:
+  NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+       t12_reap_comp id_house id_ind t12_age t12_ses_salary_range t12_gender;
+   MISSING=.;
+   IDVARIABLE = id_ind; CLUSTER = id_house;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+  wy1 BY t1_emo_wb_comp@1;
+  wy2 BY t2_emo_wb_comp@1;
+  wy3 BY t3_emo_wb_comp@1;
+
+  t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+
+  RIy ON t12_supp_pos t12_supp_neg t12_reap_comp;
+
+  RIy ON t12_age t12_ses_salary_range t12_gender;
+  OUTPUT:
+  stdyx CINTERVAL
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+*** WARNING
+  Data set contains cases with missing on x-variables.
+  These cases were not included in the analysis.
+  Number of cases with missing on x-variables:  68
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   2 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+ri_emo_clt
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4922
+
+Number of dependent variables                                    3
+Number of independent variables                                  6
+Number of continuous latent variables                            4
+
+Observed dependent variables
+
+  Continuous
+   T1_EMO_WB_  T2_EMO_WB_  T3_EMO_WB_
+
+Observed independent variables
+   T12_SUPP    T12_SUPP    T12_REAP    T12_AGE     T12_SES_    T12_GEND
+
+Continuous latent variables
+   RIY         WY1         WY2         WY3
+
+Variables with special functions
+
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  analysis/sp9-ricpm_ri/src/mplus/ri_emo_clt.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             4
+     Number of clusters                       4019
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       1.000
+ T2_EMO_W       0.869         0.869
+ T3_EMO_W       0.749         0.740         0.749
+ T12_SUPP       1.000         0.869         0.749         1.000
+ T12_SUPP       1.000         0.869         0.749         1.000         1.000
+ T12_REAP       1.000         0.869         0.749         1.000         1.000
+ T12_AGE        1.000         0.869         0.749         1.000         1.000
+ T12_SES_       1.000         0.869         0.749         1.000         1.000
+ T12_GEND       1.000         0.869         0.749         1.000         1.000
+
+
+           Covariance Coverage
+              T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________
+ T12_REAP       1.000
+ T12_AGE        1.000         1.000
+ T12_SES_       1.000         1.000         1.000
+ T12_GEND       1.000         1.000         1.000         1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_EMO_WB_COMP        2.992      -0.237       1.067    0.02%       2.600      2.867      3.000
+            4922.000       0.242       0.005       4.000    1.40%       3.133      3.400
+     T2_EMO_WB_COMP        4.606      -0.341       1.571    0.05%       4.071      4.500      4.643
+            4278.000       0.452       0.174       6.000    1.17%       4.786      5.143
+     T3_EMO_WB_COMP        2.952      -0.128       1.000    0.05%       2.533      2.800      2.933
+            3687.000       0.268      -0.013       4.000    2.03%       3.067      3.400
+     T12_SUPP_POS          3.243       0.451       1.000   12.88%       2.000      3.000      3.000
+            4922.000       2.354      -0.649       7.000    1.50%       3.000      5.000
+     T12_SUPP_NEG          4.418      -0.438       1.000    3.82%       3.000      5.000      5.000
+            4922.000       2.325      -0.759       7.000    4.37%       5.000      6.000
+     T12_REAP_COMP         5.102      -1.031       1.000    0.57%       4.333      5.000      5.000
+            4922.000       1.054       1.805       7.000    2.72%       5.333      6.000
+     T12_AGE              42.662       0.869      26.000    1.93%      30.000     33.000     34.000
+            4922.000     223.250      -0.674      78.000    0.02%      40.000     59.000
+     T12_SES_SALARY_       4.286       1.458       0.000   26.43%       0.000      4.000      5.000
+            4922.000      13.773       5.051      23.000    0.57%       5.000      7.000
+     T12_GENDER            0.526      -0.104       0.000   47.40%       0.000      0.000      1.000
+            4922.000       0.249      -1.989       1.000   52.60%       1.000      1.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       15
+
+Loglikelihood
+
+          H0 Value                       -8632.628
+          H0 Scaling Correction Factor      1.1605
+            for MLR
+          H1 Value                       -8577.419
+          H1 Scaling Correction Factor      1.1294
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   17295.256
+          Bayesian (BIC)                 17392.778
+          Sample-Size Adjusted BIC       17345.114
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                            101.240*
+          Degrees of Freedom                    12
+          P-Value                           0.0000
+          Scaling Correction Factor         1.0907
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.039
+          90 Percent C.I.                    0.032  0.046
+          Probability RMSEA <= .05           0.995
+
+CFI/TLI
+
+          CFI                                0.975
+          TLI                                0.957
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           3633.162
+          Degrees of Freedom                    21
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.027
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY1      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      BY
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY3      BY
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      ON
+    WY1                0.315      0.049      6.370      0.000
+
+ WY3      ON
+    WY2                0.187      0.017     10.755      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.040      0.004     -8.879      0.000
+    T12_SUPP_N         0.003      0.005      0.716      0.474
+    T12_REAP_C         0.105      0.007     14.321      0.000
+    T12_AGE            0.009      0.000     19.583      0.000
+    T12_SES_SA         0.017      0.002      9.380      0.000
+    T12_GENDER         0.083      0.013      6.438      0.000
+
+ Intercepts
+    T1_EMO_WB_         2.069      0.047     44.107      0.000
+    T2_EMO_WB_         3.681      0.047     77.776      0.000
+    T3_EMO_WB_         2.028      0.047     43.341      0.000
+
+ Variances
+    WY1                0.104      0.005     21.584      0.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000      0.000    999.000    999.000
+    T2_EMO_WB_         0.000      0.000    999.000    999.000
+    T3_EMO_WB_         0.000      0.000    999.000    999.000
+    RIY                0.112      0.005     23.623      0.000
+    WY2                0.301      0.009     34.799      0.000
+    WY3                0.119      0.004     27.767      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         0.757      0.012     64.966      0.000
+    T2_EMO_WB_         0.556      0.011     51.662      0.000
+    T3_EMO_WB_         0.720      0.011     66.712      0.000
+
+ WY1      BY
+    T1_EMO_WB_         0.653      0.014     48.268      0.000
+
+ WY2      BY
+    T2_EMO_WB_         0.831      0.007    115.284      0.000
+
+ WY3      BY
+    T3_EMO_WB_         0.694      0.011     61.962      0.000
+
+ WY2      ON
+    WY1                0.182      0.029      6.333      0.000
+
+ WY3      ON
+    WY2                0.289      0.026     11.166      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.164      0.018     -8.921      0.000
+    T12_SUPP_N         0.014      0.019      0.716      0.474
+    T12_REAP_C         0.288      0.020     14.353      0.000
+    T12_AGE            0.364      0.019     19.420      0.000
+    T12_SES_SA         0.168      0.018      9.298      0.000
+    T12_GENDER         0.110      0.017      6.486      0.000
+
+ Intercepts
+    T1_EMO_WB_         4.199      0.115     36.665      0.000
+    T2_EMO_WB_         5.487      0.101     54.278      0.000
+    T3_EMO_WB_         3.913      0.109     35.749      0.000
+
+ Variances
+    WY1                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000    999.000    999.000    999.000
+    T2_EMO_WB_         0.000    999.000    999.000    999.000
+    T3_EMO_WB_         0.000    999.000    999.000    999.000
+    RIY                0.803      0.015     54.160      0.000
+    WY2                0.967      0.010     92.925      0.000
+    WY3                0.916      0.015     61.142      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_EMO_W           1.000    999.000    999.000    999.000
+    T2_EMO_W           1.000    999.000    999.000    999.000
+    T3_EMO_W           1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    RIY                0.197      0.015     13.288      0.000
+    WY2                0.033      0.010      3.166      0.002
+    WY3                0.084      0.015      5.583      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.439E-05
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY1      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      BY
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY3      BY
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      ON
+    WY1              0.187       0.218       0.233       0.315       0.396       0.411       0.442
+
+ WY3      ON
+    WY2              0.142       0.153       0.158       0.187       0.215       0.221       0.231
+
+ RIY      ON
+    T12_SUPP_P      -0.051      -0.049      -0.047      -0.040      -0.033      -0.031      -0.028
+    T12_SUPP_N      -0.009      -0.006      -0.004       0.003       0.011       0.013       0.016
+    T12_REAP_C       0.086       0.090       0.093       0.105       0.117       0.119       0.124
+    T12_AGE          0.008       0.008       0.008       0.009       0.010       0.010       0.010
+    T12_SES_SA       0.012       0.013       0.014       0.017       0.020       0.020       0.021
+    T12_GENDER       0.050       0.057       0.061       0.083       0.104       0.108       0.116
+
+ Intercepts
+    T1_EMO_W         1.948       1.977       1.992       2.069       2.146       2.161       2.190
+    T2_EMO_W         3.559       3.589       3.604       3.681       3.759       3.774       3.803
+    T3_EMO_W         1.908       1.937       1.951       2.028       2.105       2.120       2.149
+
+ Variances
+    WY1              0.091       0.094       0.096       0.104       0.111       0.113       0.116
+
+ Residual Variances
+    T1_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T2_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T3_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    RIY              0.100       0.103       0.104       0.112       0.120       0.121       0.124
+    WY2              0.278       0.284       0.286       0.301       0.315       0.318       0.323
+    WY3              0.108       0.110       0.112       0.119       0.126       0.127       0.130
+
+
+CONFIDENCE INTERVALS OF STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       0.727       0.735       0.738       0.757       0.777       0.780       0.787
+    T2_EMO_WB_       0.529       0.535       0.539       0.556       0.574       0.577       0.584
+    T3_EMO_WB_       0.692       0.699       0.702       0.720       0.738       0.741       0.748
+
+ WY1      BY
+    T1_EMO_WB_       0.618       0.626       0.631       0.653       0.675       0.679       0.688
+
+ WY2      BY
+    T2_EMO_WB_       0.812       0.817       0.819       0.831       0.843       0.845       0.850
+
+ WY3      BY
+    T3_EMO_WB_       0.665       0.672       0.676       0.694       0.712       0.716       0.723
+
+ WY2      ON
+    WY1              0.108       0.125       0.134       0.182       0.229       0.238       0.255
+
+ WY3      ON
+    WY2              0.223       0.238       0.247       0.289       0.332       0.340       0.356
+
+ RIY      ON
+    T12_SUPP_P      -0.211      -0.200      -0.194      -0.164      -0.134      -0.128      -0.117
+    T12_SUPP_N      -0.036      -0.024      -0.018       0.014       0.046       0.052       0.064
+    T12_REAP_C       0.236       0.249       0.255       0.288       0.321       0.327       0.340
+    T12_AGE          0.315       0.327       0.333       0.364       0.395       0.400       0.412
+    T12_SES_SA       0.121       0.132       0.138       0.168       0.197       0.203       0.214
+    T12_GENDER       0.067       0.077       0.082       0.110       0.138       0.144       0.154
+
+ Intercepts
+    T1_EMO_W         3.904       3.974       4.010       4.199       4.387       4.423       4.494
+    T2_EMO_W         5.226       5.288       5.320       5.487       5.653       5.685       5.747
+    T3_EMO_W         3.631       3.698       3.733       3.913       4.093       4.127       4.194
+
+ Variances
+    WY1              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ Residual Variances
+    T1_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T2_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T3_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    RIY              0.765       0.774       0.779       0.803       0.827       0.832       0.841
+    WY2              0.940       0.947       0.950       0.967       0.984       0.987       0.994
+    WY3              0.878       0.887       0.892       0.916       0.941       0.946       0.955
+
+
+     Beginning Time:  21:35:41
+        Ending Time:  21:35:41
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

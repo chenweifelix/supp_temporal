@@ -1,0 +1,566 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/10/2024   9:35 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  ri_health_clt
+  DATA:
+  FILE = "analysis/sp9-ricpm_ri/src/mplus/ri_health_clt.dat";
+
+  VARIABLE:
+  NAMES = t1_overall_health t2_overall_health t3_overall_health t4_overall_health
+       t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind
+       t12_age t12_ses_salary_range t12_gender;
+   MISSING=.;
+   IDVARIABLE = id_ind; CLUSTER = id_house;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_overall_health@1 t2_overall_health@1 t3_overall_health@1
+  t4_overall_health@1 t5_overall_health@1;
+
+  wy1 BY t1_overall_health@1;
+  wy2 BY t2_overall_health@1;
+  wy3 BY t3_overall_health@1;
+  wy4 BY t4_overall_health@1;
+  wy5 BY t5_overall_health@1;
+
+  t1_overall_health-t5_overall_health@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+  wy4 ON wy3;
+  wy5 ON wy4;
+
+  RIy ON t12_supp_pos t12_supp_neg t12_reap_comp;
+
+  RIy ON t12_age t12_ses_salary_range t12_gender;
+  OUTPUT:
+  stdyx CINTERVAL
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+*** WARNING
+  Data set contains cases with missing on x-variables.
+  These cases were not included in the analysis.
+  Number of cases with missing on x-variables:  68
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   2 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+ri_health_clt
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4922
+
+Number of dependent variables                                    5
+Number of independent variables                                  6
+Number of continuous latent variables                            6
+
+Observed dependent variables
+
+  Continuous
+   T1_OVERALL  T2_OVERALL  T3_OVERALL  T4_OVERALL  T5_OVERALL
+
+Observed independent variables
+   T12_SUPP    T12_SUPP    T12_REAP    T12_AGE     T12_SES_    T12_GEND
+
+Continuous latent variables
+   RIY         WY1         WY2         WY3         WY4         WY5
+
+Variables with special functions
+
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  analysis/sp9-ricpm_ri/src/mplus/ri_health_clt.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            17
+     Number of clusters                       4019
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_OVERA      T2_OVERA      T3_OVERA      T4_OVERA      T5_OVERA
+              ________      ________      ________      ________      ________
+ T1_OVERA       1.000
+ T2_OVERA       0.909         0.909
+ T3_OVERA       0.869         0.858         0.870
+ T4_OVERA       0.819         0.807         0.810         0.819
+ T5_OVERA       0.751         0.739         0.741         0.740         0.751
+ T12_SUPP       1.000         0.909         0.870         0.819         0.751
+ T12_SUPP       1.000         0.909         0.870         0.819         0.751
+ T12_REAP       1.000         0.909         0.870         0.819         0.751
+ T12_AGE        1.000         0.909         0.870         0.819         0.751
+ T12_SES_       1.000         0.909         0.870         0.819         0.751
+ T12_GEND       1.000         0.909         0.870         0.819         0.751
+
+
+           Covariance Coverage
+              T12_SUPP      T12_SUPP      T12_REAP      T12_AGE       T12_SES_
+              ________      ________      ________      ________      ________
+ T12_SUPP       1.000
+ T12_SUPP       1.000         1.000
+ T12_REAP       1.000         1.000         1.000
+ T12_AGE        1.000         1.000         1.000         1.000
+ T12_SES_       1.000         1.000         1.000         1.000         1.000
+ T12_GEND       1.000         1.000         1.000         1.000         1.000
+
+
+           Covariance Coverage
+              T12_GEND
+              ________
+ T12_GEND       1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_OVERALL_HEAL       3.449      -0.030       1.000    1.06%       3.000      3.000      3.000
+            4921.000       0.720      -0.141       5.000   10.95%       4.000      4.000
+     T2_OVERALL_HEAL       3.414      -0.014       1.000    0.85%       3.000      3.000      3.000
+            4476.000       0.679      -0.128       5.000    9.05%       4.000      4.000
+     T3_OVERALL_HEAL       3.415      -0.087       1.000    1.05%       3.000      3.000      3.000
+            4280.000       0.663       0.005       5.000    8.29%       4.000      4.000
+     T4_OVERALL_HEAL       3.353      -0.043       1.000    1.59%       3.000      3.000      3.000
+            4032.000       0.699       0.100       5.000    8.36%       4.000      4.000
+     T5_OVERALL_HEAL       3.287      -0.015       1.000    1.89%       3.000      3.000      3.000
+            3695.000       0.729       0.050       5.000    7.82%       3.000      4.000
+     T12_SUPP_POS          3.243       0.451       1.000   12.88%       2.000      3.000      3.000
+            4922.000       2.354      -0.649       7.000    1.50%       3.000      5.000
+     T12_SUPP_NEG          4.418      -0.438       1.000    3.82%       3.000      5.000      5.000
+            4922.000       2.325      -0.759       7.000    4.37%       5.000      6.000
+     T12_REAP_COMP         5.102      -1.031       1.000    0.57%       4.333      5.000      5.000
+            4922.000       1.054       1.805       7.000    2.72%       5.333      6.000
+     T12_AGE              42.662       0.869      26.000    1.93%      30.000     33.000     34.000
+            4922.000     223.250      -0.674      78.000    0.02%      40.000     59.000
+     T12_SES_SALARY_       4.286       1.458       0.000   26.43%       0.000      4.000      5.000
+            4922.000      13.773       5.051      23.000    0.57%       5.000      7.000
+     T12_GENDER            0.526      -0.104       0.000   47.40%       0.000      0.000      1.000
+            4922.000       0.249      -1.989       1.000   52.60%       1.000      1.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       21
+
+Loglikelihood
+
+          H0 Value                      -23289.169
+          H0 Scaling Correction Factor      1.1287
+            for MLR
+          H1 Value                      -23219.994
+          H1 Scaling Correction Factor      1.1029
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   46620.339
+          Bayesian (BIC)                 46756.869
+          Sample-Size Adjusted BIC       46690.139
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                            127.595*
+          Degrees of Freedom                    29
+          P-Value                           0.0000
+          Scaling Correction Factor         1.0843
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.026
+          90 Percent C.I.                    0.022  0.031
+          Probability RMSEA <= .05           1.000
+
+CFI/TLI
+
+          CFI                                0.983
+          TLI                                0.977
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           5864.695
+          Degrees of Freedom                    40
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.032
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_OVERALL         1.000      0.000    999.000    999.000
+    T2_OVERALL         1.000      0.000    999.000    999.000
+    T3_OVERALL         1.000      0.000    999.000    999.000
+    T4_OVERALL         1.000      0.000    999.000    999.000
+    T5_OVERALL         1.000      0.000    999.000    999.000
+
+ WY1      BY
+    T1_OVERALL         1.000      0.000    999.000    999.000
+
+ WY2      BY
+    T2_OVERALL         1.000      0.000    999.000    999.000
+
+ WY3      BY
+    T3_OVERALL         1.000      0.000    999.000    999.000
+
+ WY4      BY
+    T4_OVERALL         1.000      0.000    999.000    999.000
+
+ WY5      BY
+    T5_OVERALL         1.000      0.000    999.000    999.000
+
+ WY2      ON
+    WY1                0.121      0.022      5.554      0.000
+
+ WY3      ON
+    WY2                0.086      0.024      3.590      0.000
+
+ WY4      ON
+    WY3                0.064      0.027      2.376      0.018
+
+ WY5      ON
+    WY4                0.142      0.025      5.704      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.019      0.006     -2.997      0.003
+    T12_SUPP_N        -0.009      0.007     -1.426      0.154
+    T12_REAP_C         0.083      0.010      8.383      0.000
+    T12_AGE           -0.010      0.001    -14.236      0.000
+    T12_SES_SA         0.026      0.003     10.210      0.000
+    T12_GENDER         0.079      0.019      4.183      0.000
+
+ Intercepts
+    T1_OVERALL         3.384      0.065     52.371      0.000
+    T2_OVERALL         3.342      0.065     51.762      0.000
+    T3_OVERALL         3.343      0.064     51.837      0.000
+    T4_OVERALL         3.271      0.065     50.566      0.000
+    T5_OVERALL         3.194      0.065     49.299      0.000
+
+ Variances
+    WY1                0.398      0.011     36.908      0.000
+
+ Residual Variances
+    T1_OVERALL         0.000      0.000    999.000    999.000
+    T2_OVERALL         0.000      0.000    999.000    999.000
+    T3_OVERALL         0.000      0.000    999.000    999.000
+    T4_OVERALL         0.000      0.000    999.000    999.000
+    T5_OVERALL         0.000      0.000    999.000    999.000
+    RIY                0.256      0.009     29.763      0.000
+    WY2                0.359      0.011     34.192      0.000
+    WY3                0.338      0.011     31.385      0.000
+    WY4                0.417      0.013     32.043      0.000
+    WY5                0.462      0.014     33.606      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_OVERALL         0.664      0.008     78.320      0.000
+    T2_OVERALL         0.680      0.009     74.890      0.000
+    T3_OVERALL         0.693      0.009     75.073      0.000
+    T4_OVERALL         0.655      0.009     74.038      0.000
+    T5_OVERALL         0.633      0.009     73.945      0.000
+
+ WY1      BY
+    T1_OVERALL         0.747      0.008     99.088      0.000
+
+ WY2      BY
+    T2_OVERALL         0.733      0.008     86.832      0.000
+
+ WY3      BY
+    T3_OVERALL         0.721      0.009     81.306      0.000
+
+ WY4      BY
+    T4_OVERALL         0.755      0.008     98.382      0.000
+
+ WY5      BY
+    T5_OVERALL         0.774      0.007    110.345      0.000
+
+ WY2      ON
+    WY1                0.126      0.022      5.636      0.000
+
+ WY3      ON
+    WY2                0.089      0.025      3.604      0.000
+
+ WY4      ON
+    WY3                0.057      0.024      2.372      0.018
+
+ WY5      ON
+    WY4                0.134      0.024      5.694      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.052      0.017     -2.997      0.003
+    T12_SUPP_N        -0.025      0.018     -1.426      0.154
+    T12_REAP_C         0.152      0.018      8.382      0.000
+    T12_AGE           -0.255      0.017    -14.846      0.000
+    T12_SES_SA         0.172      0.017     10.247      0.000
+    T12_GENDER         0.070      0.017      4.186      0.000
+
+ Intercepts
+    T1_OVERALL         4.007      0.084     47.570      0.000
+    T2_OVERALL         4.053      0.087     46.505      0.000
+    T3_OVERALL         4.127      0.089     46.248      0.000
+    T4_OVERALL         3.819      0.085     45.155      0.000
+    T5_OVERALL         3.606      0.082     44.079      0.000
+
+ Variances
+    WY1                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_OVERALL         0.000    999.000    999.000    999.000
+    T2_OVERALL         0.000    999.000    999.000    999.000
+    T3_OVERALL         0.000    999.000    999.000    999.000
+    T4_OVERALL         0.000    999.000    999.000    999.000
+    T5_OVERALL         0.000    999.000    999.000    999.000
+    RIY                0.813      0.013     61.303      0.000
+    WY2                0.984      0.006    173.555      0.000
+    WY3                0.992      0.004    223.539      0.000
+    WY4                0.997      0.003    359.270      0.000
+    WY5                0.982      0.006    156.155      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_OVERA           1.000    999.000    999.000    999.000
+    T2_OVERA           1.000    999.000    999.000    999.000
+    T3_OVERA           1.000    999.000    999.000    999.000
+    T4_OVERA           1.000    999.000    999.000    999.000
+    T5_OVERA           1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    RIY                0.187      0.013     14.097      0.000
+    WY2                0.016      0.006      2.818      0.005
+    WY3                0.008      0.004      1.802      0.072
+    WY4                0.003      0.003      1.186      0.236
+    WY5                0.018      0.006      2.847      0.004
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.527E-05
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T2_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T3_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T4_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T5_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY1      BY
+    T1_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      BY
+    T2_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY3      BY
+    T3_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY4      BY
+    T4_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY5      BY
+    T5_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      ON
+    WY1              0.065       0.078       0.085       0.121       0.157       0.164       0.177
+
+ WY3      ON
+    WY2              0.024       0.039       0.047       0.086       0.126       0.134       0.148
+
+ WY4      ON
+    WY3             -0.005       0.011       0.020       0.064       0.108       0.116       0.132
+
+ WY5      ON
+    WY4              0.078       0.093       0.101       0.142       0.183       0.191       0.206
+
+ RIY      ON
+    T12_SUPP_P      -0.035      -0.031      -0.029      -0.019      -0.009      -0.007      -0.003
+    T12_SUPP_N      -0.026      -0.022      -0.020      -0.009       0.001       0.004       0.008
+    T12_REAP_C       0.057       0.064       0.067       0.083       0.099       0.102       0.108
+    T12_AGE         -0.011      -0.011      -0.011      -0.010      -0.008      -0.008      -0.008
+    T12_SES_SA       0.019       0.021       0.022       0.026       0.030       0.031       0.033
+    T12_GENDER       0.030       0.042       0.048       0.079       0.110       0.116       0.127
+
+ Intercepts
+    T1_OVERA         3.218       3.258       3.278       3.384       3.491       3.511       3.551
+    T2_OVERA         3.176       3.216       3.236       3.342       3.448       3.469       3.509
+    T3_OVERA         3.177       3.216       3.237       3.343       3.449       3.469       3.509
+    T4_OVERA         3.104       3.144       3.165       3.271       3.377       3.398       3.438
+    T5_OVERA         3.027       3.067       3.088       3.194       3.301       3.321       3.361
+
+ Variances
+    WY1              0.371       0.377       0.381       0.398       0.416       0.420       0.426
+
+ Residual Variances
+    T1_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T2_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T3_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T4_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T5_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    RIY              0.234       0.239       0.242       0.256       0.270       0.273       0.278
+    WY2              0.332       0.339       0.342       0.359       0.377       0.380       0.386
+    WY3              0.311       0.317       0.321       0.338       0.356       0.359       0.366
+    WY4              0.384       0.392       0.396       0.417       0.439       0.443       0.451
+    WY5              0.426       0.435       0.439       0.462       0.484       0.488       0.497
+
+
+CONFIDENCE INTERVALS OF STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_OVERALL       0.643       0.648       0.650       0.664       0.678       0.681       0.686
+    T2_OVERALL       0.657       0.663       0.666       0.680       0.695       0.698       0.704
+    T3_OVERALL       0.669       0.675       0.678       0.693       0.708       0.711       0.717
+    T4_OVERALL       0.632       0.638       0.641       0.655       0.670       0.673       0.678
+    T5_OVERALL       0.611       0.617       0.619       0.633       0.648       0.650       0.656
+
+ WY1      BY
+    T1_OVERALL       0.728       0.733       0.735       0.747       0.760       0.762       0.767
+
+ WY2      BY
+    T2_OVERALL       0.711       0.716       0.719       0.733       0.747       0.749       0.754
+
+ WY3      BY
+    T3_OVERALL       0.698       0.704       0.706       0.721       0.736       0.738       0.744
+
+ WY4      BY
+    T4_OVERALL       0.736       0.740       0.743       0.755       0.768       0.770       0.775
+
+ WY5      BY
+    T5_OVERALL       0.756       0.760       0.762       0.774       0.785       0.788       0.792
+
+ WY2      ON
+    WY1              0.069       0.082       0.090       0.126       0.163       0.170       0.184
+
+ WY3      ON
+    WY2              0.026       0.041       0.049       0.089       0.130       0.138       0.153
+
+ WY4      ON
+    WY3             -0.005       0.010       0.018       0.057       0.097       0.105       0.120
+
+ WY5      ON
+    WY4              0.073       0.088       0.095       0.134       0.172       0.180       0.194
+
+ RIY      ON
+    T12_SUPP_P      -0.096      -0.085      -0.080      -0.052      -0.023      -0.018      -0.007
+    T12_SUPP_N      -0.072      -0.061      -0.055      -0.025       0.004       0.010       0.021
+    T12_REAP_C       0.105       0.116       0.122       0.152       0.181       0.187       0.198
+    T12_AGE         -0.299      -0.289      -0.283      -0.255      -0.227      -0.221      -0.211
+    T12_SES_SA       0.129       0.139       0.145       0.172       0.200       0.205       0.215
+    T12_GENDER       0.027       0.037       0.043       0.070       0.098       0.103       0.113
+
+ Intercepts
+    T1_OVERA         3.790       3.842       3.868       4.007       4.145       4.172       4.224
+    T2_OVERA         3.828       3.882       3.909       4.053       4.196       4.224       4.277
+    T3_OVERA         3.897       3.952       3.980       4.127       4.274       4.302       4.357
+    T4_OVERA         3.602       3.654       3.680       3.819       3.959       3.985       4.037
+    T5_OVERA         3.395       3.445       3.471       3.606       3.740       3.766       3.816
+
+ Variances
+    WY1              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ Residual Variances
+    T1_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T2_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T3_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T4_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T5_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    RIY              0.779       0.787       0.791       0.813       0.835       0.839       0.847
+    WY2              0.969       0.973       0.975       0.984       0.993       0.995       0.999
+    WY3              0.981       0.983       0.985       0.992       0.999       1.001       1.003
+    WY4              0.990       0.991       0.992       0.997       1.001       1.002       1.004
+    WY5              0.966       0.970       0.972       0.982       0.992       0.994       0.998
+
+
+     Beginning Time:  21:35:43
+        Ending Time:  21:35:43
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

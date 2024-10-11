@@ -17,11 +17,8 @@ data =
       select(-starts_with("t22")) 
 colnames(data)[1:5] = str_remove(colnames(data)[1:5], "t[1-2][0-8]") %>% str_c(str_c("t", c(1:5)), .)
 colnames(data)
-#z_data = data %>% transmute(across(everything(), \(x) scale(x, scale = T) %>% as.numeric()))
+
 # Model ---- 
-prepareMplusData(data, "analysis/sp9-ricpm_obs/src/mplus/ricpm_health_obs.dat")
-
-lgm_fit = runModels("analysis/sp9-ricpm_obs/src/mplus/ricpm_health_obs.inp")
-mod_out = readModels("analysis/sp9-ricpm_obs/src/mplus/ricpm_health.out") 
-
-#z_lgm_fit = runModels("analysis/sp7-lgm/src/mplus/z_life_eval_ER_age_mod.inp")
+source("analysis/func/F_RICPM.R")
+F_RICMP(data, c(var_x1, var_x2, var_x3), var_y, y_waves = 5, 
+        path = "sp9-ricpm_obs", mod_type = "obs", dv_short = "health")

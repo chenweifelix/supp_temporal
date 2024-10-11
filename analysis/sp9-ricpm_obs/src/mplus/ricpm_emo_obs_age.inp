@@ -1,0 +1,54 @@
+TITLE: ricpm_LE
+DATA: FILE = "analysis/sp9-ricpm_obs/src/mplus/ricpm_emo_obs_age.dat";
+
+VARIABLE: 
+NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+     t12_reap_comp id_house id_ind t12_age; 
+USEV = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+     t12_reap_comp id_house id_ind t12_age
+     SupPos_age SupNeg_age Reap_age;
+
+MISSING=.;
+IDVARIABLE = id_ind; 
+CLUSTER = id_house;
+
+DEFINE:
+SupPos_age = t12_supp_pos*t12_age;
+SupNeg_age = t12_supp_neg*t12_age;
+Reap_age = t12_reap_comp*t12_age;
+
+ANALYSIS:
+ESTIMATOR = MLR;
+MODEL = NOCOV; ! Sets all default covariances to zero;
+Type = Complex;
+
+MODEL:
+! https://jeroendmulder.github.io/RI-CLPM/mplus.html
+
+! Create between components (random intercepts)
+RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+! Create within-person centered variables
+wy1 BY t1_emo_wb_comp@1; 
+wy2 BY t2_emo_wb_comp@1;
+wy3 BY t3_emo_wb_comp@1; 
+
+! Constrain measurement error variances to 0
+t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+! Estimate lagged effects between within-person centered variables
+wy2 ON wy1;
+wy3 ON wy2;
+
+
+! Estimate the effects of time-invariant predictors on random intercepts
+! Including this results in model misspecification error
+! Also, this should be treated as individual fixed effects 
+!RIy ON t12_supp_pos t12_supp_neg t12_reap_comp;
+
+! Estimate the effects of time-invariant predictors on within-person components 
+t1_emo_wb_comp-t3_emo_wb_comp ON t12_supp_pos t12_supp_neg t12_reap_comp;
+t1_emo_wb_comp-t3_emo_wb_comp ON t12_age SupPos_age SupNeg_age Reap_age;
+
+OUTPUT:
+stdyx CINTERVAL
