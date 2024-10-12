@@ -1,0 +1,31 @@
+TITLE:
+resid_emo
+DATA:
+FILE = "analysis/sp9-ricpm_change/src/mplus/resid_emo.dat";
+ 
+VARIABLE:
+NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+     t12_reap_comp id_house id_ind; 
+ MISSING=.;
+ IDVARIABLE = id_ind; CLUSTER = id_house;
+ANALYSIS:
+ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+MODEL:
+RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+wy1 BY t1_emo_wb_comp@1;
+wy2 BY t2_emo_wb_comp@1;
+wy3 BY t3_emo_wb_comp@1;
+
+t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+wy2 ON wy1;
+wy3 ON wy2;
+
+wy1-wy3 ON t12_supp_pos t12_supp_neg t12_reap_comp;
+
+
+t12_supp_pos with t12_supp_neg t12_reap_comp ; t12_supp_neg with t12_reap_comp ;
+t12_reap_comp with ;
+OUTPUT:
+stdyx CINTERVAL

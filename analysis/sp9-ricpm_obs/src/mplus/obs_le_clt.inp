@@ -33,5 +33,10 @@ t12_reap_comp;
 
 t1_overall_life_eval-t5_overall_life_eval ON t12_age t12_ses_salary_range
 t12_gender;
+t12_supp_pos with t12_supp_neg t12_reap_comp t12_age t12_ses_salary_range
+t12_gender; t12_supp_neg with t12_reap_comp t12_age t12_ses_salary_range
+t12_gender; t12_reap_comp with t12_age t12_ses_salary_range t12_gender; with
+t12_age t12_ses_salary_range t12_gender; t12_age with t12_ses_salary_range
+t12_gender; t12_ses_salary_range with t12_gender;
 OUTPUT:
 stdyx CINTERVAL

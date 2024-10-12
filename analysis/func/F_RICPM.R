@@ -1,4 +1,4 @@
-F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod_type = NULL, dv_short = NULL, modx = NULL, standardize = T){
+F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod_type = NULL, dv_short = NULL, modx = NA_character_, standardize = T){
 
     if (standardize){
         data = data %>% mutate(across(c(everything(), -id_house, -id_ind), \(x) scale(x, scale = T) %>% as.numeric())) 
@@ -44,7 +44,7 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
     }
 
     ####################
-    mod_combine = c(mod_ri, " ", mod_within_waves, " ", mod_measurment_error, " ", mod_lagged, " ", mod_effects, " ")
+    mod_combine = c(mod_ri, " ", mod_within_waves, " ", mod_measurment_error, " ", mod_lagged, " ", mod_effects, " ", mod_cov)
     mod_combine = mod_combine %>% str_wrap(width = 80)
     str_mod = str_c(mod_combine, collapse = "\n")
     # Title 
@@ -69,6 +69,9 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
         str_mod = str_c(str_mod, "\n", mod_modx, "\n", mod_interaction)
         str_title = str_c(str_title, "_", str_remove(modx, "t12_"))
     }
+    else {
+        str_int_all = " "
+    }
 
     # Paths
     str_inp_path = str_c("analysis/", path, "/src/mplus/", str_title, ".inp")
@@ -87,10 +90,11 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
         str_var_para_define = str_wrap(str_var_para_define, width = 80)
     } else {
         str_var_para_define = " "
+        modx = NULL
     }
 
     str_corr = ""
-    vars = c(var_xs, modx, str_int_pos, str_int_neg, str_int_reap, cov)
+    vars = c(var_xs, modx, str_int_all, cov)
     for (i in 1:(length(vars) - 1)) {
         current <- vars[i]
         rest <- vars[(i+1):length(vars)]
