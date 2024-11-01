@@ -16,9 +16,10 @@ data =
       select(-contains("z_")) %>% 
       select(-starts_with("t22")) 
 colnames(data)[1:5] = str_remove(colnames(data)[1:5], "t[1-2][0-8]") %>% str_c(str_c("t", c(1:5)), .)
-colnames(data)
+colnames(data)[11] = "age"
+
 # Model ---- 
 source("analysis/func/F_RICPM.R")
 
-F_RICMP(data, c(var_x1, var_x2, var_x3), var_y, y_waves = 5, modx = "t12_age",
+F_RICMP(data, c(var_x1, var_x2, var_x3), var_y, y_waves = 5, modx = "age",
         path = "sp9-ricpm_change", mod_type = "resid", dv_short = "health", standardize = T)

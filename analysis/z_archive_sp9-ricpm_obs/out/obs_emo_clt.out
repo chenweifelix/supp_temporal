@@ -1,0 +1,61 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/30/2024  10:38 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  obs_emo_clt
+  DATA:
+  FILE = "analysis/sp9-ricpm_obs/out/obs_emo_clt.dat";
+
+  VARIABLE:
+  NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+       t12_reap_comp id_house id_ind t12_age t12_ses_salary_range t12_gender;
+   MISSING=.;
+   IDVARIABLE = id_ind; CLUSTER = id_house;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+  wy1 BY t1_emo_wb_comp@1;
+  wy2 BY t2_emo_wb_comp@1;
+  wy3 BY t3_emo_wb_comp@1;
+
+  t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+
+  t1_emo_wb_comp-t3_emo_wb_comp ON t12_supp_pos t12_supp_neg t12_reap_comp
+  (b1-b3);
+
+  t1_emo_wb_comp-t3_emo_wb_comp ON t12_age t12_ses_salary_range t12_gender;
+  t12_supp_pos with t12_supp_neg t12_reap_comp t12_age t12_ses_salary_range
+  t12_gender; t12_supp_neg with t12_reap_comp t12_age t12_ses_salary_range
+  t12_gender; t12_reap_comp with t12_age t12_ses_salary_range t12_gender; with
+  t12_age t12_ses_salary_range t12_gender; t12_age with t12_ses_salary_range
+  t12_gender; t12_ses_salary_range with t12_gender;
+  OUTPUT:
+  stdyx CINTERVAL
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+*** ERROR in MODEL command
+  There are more equality/parameter labels in the following statement than
+  there are parameters.  Problem found in the statement:
+  T1_EMO_WB_COMP-T3_EMO_WB_COMP ON (B1-B3)
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

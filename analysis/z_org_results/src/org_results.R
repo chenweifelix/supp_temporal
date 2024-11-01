@@ -6,49 +6,71 @@ library(sjPlot)
 library(latex2exp)
 library(ggsci)
 # Read in model -----
-ricpm_le_resid = readModels("analysis/sp9-ricpm_change/src/mplus/resid_le.out") 
-ricpm_health_resid = readModels("analysis/sp9-ricpm_change/src/mplus/resid_health.out")
-ricpm_emo_resid = readModels("analysis/sp9-ricpm_change/src/mplus/resid_emo.out")
+## Base model -----
+ricpm_le_base = readModels("analysis/sp9-ricpm_base/out/base_le.out")
+ricpm_health_base = readModels("analysis/sp9-ricpm_base/out/base_health.out")
+ricpm_emo_base = readModels("analysis/sp9-ricpm_base/out/base_emo.out")
 
-ricpm_le_obs = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_le.out") 
-ricpm_health_obs = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_health.out")
-ricpm_emo_obs = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_emo.out")
+## Within-person -----
+ricpm_le_resid = readModels("analysis/sp9-ricpm_change/out/resid_le.out") 
+ricpm_le_resid$errors
+ricpm_health_resid = readModels("analysis/sp9-ricpm_change/out/resid_health.out")
+ricpm_health_resid$errors
+ricpm_emo_resid = readModels("analysis/sp9-ricpm_change/out/resid_emo.out")
+ricpm_emo_resid$errors
 
-ricpm_le_ri = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_le.out")
-ricpm_health_ri = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_health.out")
-ricpm_emo_ri = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_emo.out")
+# Model specification errors with gender -----
+# Can ignore because gender is not the focal variable
+ricpm_le_resid_clt = readModels("analysis/sp9-ricpm_change/out/resid_le_clt.out")
+ricpm_le_resid_clt$errors
+ricpm_health_resid_clt = readModels("analysis/sp9-ricpm_change/out/resid_health_clt.out")
+ricpm_health_resid_clt$errors
+ricpm_emo_resid_clt = readModels("analysis/sp9-ricpm_change/out/resid_emo_clt.out")
+ricpm_emo_resid_clt$errors
 
-ricpm_le_resid_clt = readModels("analysis/sp9-ricpm_change/src/mplus/resid_le_clt.out")
-ricpm_health_resid_clt = readModels("analysis/sp9-ricpm_change/src/mplus/resid_health_clt.out")
-ricpm_emo_resid_clt = readModels("analysis/sp9-ricpm_change/src/mplus/resid_emo_clt.out")
+ricpm_le_resid_ageMod = readModels("analysis/sp9-ricpm_change/out/resid_le_age.out")
+ricpm_le_resid_ageMod$errors 
+ricpm_health_resid_ageMod = readModels("analysis/sp9-ricpm_change/out/resid_health_age.out")
+ricpm_health_resid_ageMod$errors
+ricpm_emo_resid_ageMod = readModels("analysis/sp9-ricpm_change/out/resid_emo_age.out")
+ricpm_emo_resid_ageMod$errors # Model specification errors with the interaction between reap and age, particualrly at W3
 
-ricpm_le_obs_clt = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_le_clt.out")
-ricpm_health_obs_clt = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_health_clt.out")
-ricpm_emo_obs_clt = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_emo_clt.out")
+ricpm_le_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_le_income.out")
+ricpm_le_resid_incMod$errors
+ricpm_health_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_health_income.out")
+ricpm_health_resid_incMod$errors
+ricpm_emo_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_emo_income.out")
+ricpm_emo_resid_incMod$errors
 
-ricpm_le_ri_clt = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_le_clt.out")
-ricpm_health_ri_clt = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_le_clt.out")
-ricpm_emo_ri_clt = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_emo_clt.out")
+ricpm_le_resid_genMod = readModels("analysis/sp9-ricpm_change/out/resid_le_gender.out")
+ricpm_health_resid_genMod = readModels("analysis/sp9-ricpm_change/out/resid_health_gender.out")
+ricpm_emo_resid_genMod = readModels("analysis/sp9-ricpm_change/out/resid_emo_gender.out")
 
-ricpm_le_resid_ageMod = readModels("analysis/sp9-ricpm_change/src/mplus/resid_le_age.out")
-ricpm_health_resid_ageMod = readModels("analysis/sp9-ricpm_change/src/mplus/resid_health_age.out")
-ricpm_emo_resid_ageMod = readModels("analysis/sp9-ricpm_change/src/mplus/resid_emo_age.out")
+## Between-person -----
+ricpm_le_ri = readModels("analysis/sp9-ricpm_ri/out/ri_le.out")
+ricpm_health_ri = readModels("analysis/sp9-ricpm_ri/out/ri_health.out")
+ricpm_emo_ri = readModels("analysis/sp9-ricpm_ri/out/ri_emo.out")
 
-ricpm_le_obs_ageMod = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_le_age.out")
-ricpm_health_obs_ageMod = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_health_age.out")
-ricpm_emo_obs_ageMod = readModels("analysis/sp9-ricpm_obs/src/mplus/obs_emo_age.out")
+ricpm_le_ri_clt = readModels("analysis/sp9-ricpm_ri/out/ri_le_clt.out")
+ricpm_health_ri_clt = readModels("analysis/sp9-ricpm_ri/out/ri_le_clt.out")
+ricpm_emo_ri_clt = readModels("analysis/sp9-ricpm_ri/out/ri_emo_clt.out")
 
-ricpm_le_ri_ageMod = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_le_age.out")
-ricpm_health_ri_ageMod = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_health_age.out")
-ricpm_emo_ri_ageMod = readModels("analysis/sp9-ricpm_ri/src/mplus/ri_emo_age.out")
+ricpm_le_ri_ageMod = readModels("analysis/sp9-ricpm_ri/out/ri_le_age.out")
+ricpm_health_ri_ageMod = readModels("analysis/sp9-ricpm_ri/out/ri_health_age.out")
+ricpm_emo_ri_ageMod = readModels("analysis/sp9-ricpm_ri/out/ri_emo_age.out")
+
+ricpm_le_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_le_income.out")
+ricpm_health_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_health_income.out")
+ricpm_emo_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_emo_income.out")
+
+ricpm_le_ri_genMod = readModels("analysis/sp9-ricpm_ri/out/ri_le_gender.out")
+ricpm_health_ri_genMod = readModels("analysis/sp9-ricpm_ri/out/ri_health_gender.out")
+ricpm_emo_ri_genMod = readModels("analysis/sp9-ricpm_ri/out/ri_emo_gender.out")
 
 
-# Extract results -----
-func_extract_para = function(mod_out){    
-    tab_para = mod_out$parameters
-    tab_para_p = 
-        #tab_para[[1]] %>% # unstandardized
-        tab_para[[4]] %>% # standardized
+# Function Extracting results -----
+func_mark_p = function(tab){
+    out = tab %>%
         mutate(across(everything(), \(x) ifelse(check.numeric(x), as.numeric(x), x)))%>% 
         mutate(sig = 
             ifelse(pval >= .10, " ", 
@@ -56,440 +78,224 @@ func_extract_para = function(mod_out){
             ifelse(pval < .05 & pval >= .01, "*", 
             ifelse(pval < .01 & pval >= .001, "**", 
             ifelse(pval < .001, "***", "NA")))))) 
+    return(out)
+}
+
+func_extract_para = function(mod_out, standardize = T){    
+    tab_para = mod_out$parameters
+    if (standardize){
+        tab_para_p = tab_para$stdyx.standardized
+    }else{
+        tab_para_p = tab_para$unstandardized
+    }
+    tab_para_p = func_mark_p(tab_para_p)
     return(tab_para_p)
 }
 
-tab_ricpm_le_resid_p = func_extract_para(ricpm_le_resid) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_resid_p = func_extract_para(ricpm_health_resid) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_resid_p = func_extract_para(ricpm_emo_resid) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
 
-tab_ricpm_le_obs_p = func_extract_para(ricpm_le_obs) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_obs_p = func_extract_para(ricpm_health_obs) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_obs_p = func_extract_para(ricpm_emo_obs) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+# Cognitive WB -----
+## Base model -----
+ricpm_le_base$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+ricpm_le_base$parameters$unstandardized %>% filter(str_detect(param,"WY[1-5]"))
+ricpm_le_base %>% func_extract_para() %>% filter(str_detect(paramHeader, "ON"))
+## Including ER -----
+### Between-person -----
+ricpm_le_ri$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+ricpm_le_ri %>% func_extract_para() %>% filter(str_detect(paramHeader, "ON"), str_detect(param, "T12"))
 
-tab_ricpm_le_ri_p = func_extract_para(ricpm_le_ri) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_ri_p = func_extract_para(ricpm_health_ri) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_ri_p = func_extract_para(ricpm_emo_ri) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+#### Including cov -----
+ricpm_le_ri_clt %>% func_extract_para() %>% filter(str_detect(paramHeader, "ON"), str_detect(param, "T12"))
 
-tab_ricpm_le_resid_ci = ricpm_le_resid$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_resid_ci = ricpm_health_resid$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_resid_ci = ricpm_emo_resid$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+#### Age moderation -----
+ricpm_le_ri_ageMod %>% func_extract_para() %>% filter(str_detect(paramHeader, "ON"), str_detect(param, "_AGE"))
 
-tab_ricpm_le_obs_ci = ricpm_le_obs$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_obs_ci = ricpm_health_obs$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_obs_ci = ricpm_emo_obs$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+#### Income moderation -----
+ricpm_le_ri_incMod %>% func_extract_para() %>% filter(str_detect(paramHeader, "ON"), str_detect(param, "_INC"))
 
-tab_ricpm_le_ri = ricpm_le_ri$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_ri = ricpm_health_ri$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_ri = ricpm_emo_ri$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+#### Gender moderation -----
+ricpm_le_ri_genMod %>% func_extract_para(., standardize = F) %>% filter(str_detect(param, "DIFF"))
+sim_slopes = ricpm_le_ri_genMod %>% func_extract_para(., standardize = F) %>% filter(str_detect(paramHeader, "ON"), str_detect(param, "T12_REAP_C"))
+sdy = ricpm_le_ri_genMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "RIX") %>% pull(est)
+sim_slopes %>% mutate(std_est = ifelse(Group == "G1", est/sdy[1], est/sdy[2]), .before = pval) %>% mutate(std_est = round(std_est, 2))
 
-tab_ricpm_le_resid_clt_p = func_extract_para(ricpm_le_resid_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_resid_clt_p = func_extract_para(ricpm_health_resid_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_resid_clt_p = func_extract_para(ricpm_emo_resid_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+### Within-person -----
+ricpm_le_resid$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+std = ricpm_le_resid$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+std %>% filter(str_detect(param, "SUPP_P")) %>% pull(est) %>% range %>% round(2)
+std %>% filter(str_detect(param, "REAP")) %>% pull(est) %>% range %>% round(2)
+std %>% filter(str_detect(param, "SUPP_N")) %>% pull(est) %>% range %>% round(2)
 
-tab_ricpm_le_obs_clt_p = func_extract_para(ricpm_le_obs_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_obs_clt_p = func_extract_para(ricpm_health_obs_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_obs_clt_p = func_extract_para(ricpm_emo_obs_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+#### Including cov -----
+std = ricpm_le_resid_clt$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+std %>% filter(str_detect(param, "SUPP_P")) %>% pull(est) %>% range %>% round(2)
+std %>% filter(str_detect(param, "REAP")) %>% pull(est) %>% range %>% round(2)
+std %>% filter(str_detect(param, "SUPP_N")) %>% pull(est) %>% range %>% round(2)
 
-tab_ricpm_le_ri_clt_p = func_extract_para(ricpm_le_ri_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_ri_clt_p = func_extract_para(ricpm_health_ri_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_ri_clt_p = func_extract_para(ricpm_emo_ri_clt) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+#### Age moderation -----
+ricpm_le_resid_ageMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"), str_detect(param, "_AGE"))
+sim_slopes = ricpm_le_resid_ageMod$parameters$unstandardized %>% filter(str_detect(param, "REAPW1")) 
+adj_p = p.adjust(sim_slopes$pval, method = "BH", n = nrow(sim_slopes)) %>% round(4)
+sdy = ricpm_le_resid_ageMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "WY1") %>% pull(est)
+sim_slopes %>% mutate(std_est = est/sdy, adj_p = adj_p) %>% mutate(std_est = round(std_est, 2))
 
-tab_ricpm_le_resid_clt_ci = ricpm_le_resid_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_resid_clt_ci = ricpm_health_resid_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_resid_clt_ci = ricpm_emo_resid_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+#### Income moderation ----- 
+ricpm_le_resid_incMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+std = ricpm_le_resid_incMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+mod_est = std %>% filter(str_detect(param, "_INC"))
+mod_est$est %>% range
+#### Gender moderation -----
+diff = ricpm_le_resid_genMod$parameters$unstandardized %>% filter(str_detect(param, "DIFF"))
+diff$adj_p = p.adjust(diff$pval, method = "BH", n = nrow(diff)) %>% round(4)
+diff$est %>% range
 
-tab_ricpm_le_obs_clt_ci = ricpm_le_obs_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_obs_clt_ci = ricpm_health_obs_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_obs_clt_ci = ricpm_emo_obs_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
 
-tab_ricpm_le_ri_clt_ci = ricpm_le_ri_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_ri_clt_ci = ricpm_health_ri_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_ri_clt_ci = ricpm_emo_ri_clt$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+# Affective WB -----
+## Base model -----
+ricpm_emo_base$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+ricpm_emo_base$parameters$unstandardized %>% filter(str_detect(param,"WY[1-5]"))
+ricpm_emo_base$parameters$stdyx.standardized %>% func_mark_p()
 
-tab_ricpm_le_resid_ageMod_p = func_extract_para(ricpm_le_resid_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_resid_ageMod_p = func_extract_para(ricpm_health_resid_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_resid_ageMod_p = func_extract_para(ricpm_emo_resid_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+## Between-person -----
+### Including ER -----
+ricpm_emo_ri$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+ricpm_emo_ri$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
 
-tab_ricpm_le_obs_ageMod_p = func_extract_para(ricpm_le_obs_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_obs_ageMod_p = func_extract_para(ricpm_health_obs_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_obs_ageMod_p = func_extract_para(ricpm_emo_obs_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+### Including cov -----
+ricpm_emo_ri_clt$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
 
-tab_ricpm_le_ri_ageMod_p = func_extract_para(ricpm_le_ri_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_ri_ageMod_p = func_extract_para(ricpm_health_ri_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_ri_ageMod_p = func_extract_para(ricpm_emo_ri_ageMod) %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+### Age moderation -----
+ricpm_emo_ri_ageMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
 
-tab_ricpm_le_resid_ageMod_ci = ricpm_le_resid_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_resid_ageMod_ci = ricpm_health_resid_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_resid_ageMod_ci = ricpm_emo_resid_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+### Income moderation -----
+ricpm_emo_ri_incMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
 
-tab_ricpm_le_obs_ageMod_ci = ricpm_le_obs_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_obs_ageMod_ci = ricpm_health_obs_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_obs_ageMod_ci = ricpm_emo_obs_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+### Gender moderation -----
+para = ricpm_emo_ri_genMod$parameters$unstandardized %>% func_mark_p() 
+diff = para %>% filter(str_detect(param, "DIFF"))
+ricpm_emo_ri_genMod$parameters$stdyx.standardized %>% filter(str_detect(paramHeader,"ON"), str_detect(param, "REAP")) 
 
-tab_ricpm_le_ri_ageMod_ci = ricpm_le_ri_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_health_ri_ageMod_ci = ricpm_health_ri_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
-tab_ricpm_emo_ri_ageMod_ci = ricpm_emo_ri_ageMod$parameters[[5]] %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+## Within-person -----
+### Including ER -----
+ricpm_emo_resid$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+std = ricpm_emo_resid$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+spe = std %>% filter(str_detect(param, "SUPP_P")) 
+spe
+spe %>% pull(est) %>% range %>% round(2)
+sne = std %>% filter(str_detect(param, "SUPP_N"))
+sne
+sne %>% pull(est) %>% range %>% round(2)
+reap = std %>% filter(str_detect(param, "REAP"))
+reap
+reap %>% pull(est) %>% range %>% round(2)
+
+### Including cov -----
+std = ricpm_emo_resid_clt$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+std %>% filter(str_detect(param, "SUPP_P")) %>% pull(est) %>% range %>% round(2)
+std %>% filter(str_detect(param, "REAP")) %>% pull(est) %>% range %>% round(2)
+std %>% filter(str_detect(param, "SUPP_N")) %>% pull(est) %>% range %>% round(2)
+
+### Age moderation ----- 
+std = ricpm_emo_resid_ageMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON")) %>% filter(str_detect(param, "_AGE")) 
+adj_p = p.adjust(std$pval, method = "BH", n = nrow(std)) %>% round(4)
+std$adj_p = adj_p
+std
+
+### Income moderation -----
+std = ricpm_emo_resid_incMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON")) %>% filter(str_detect(param, "_INC")) 
+range(std$est)
+
+### Gender -----
+diff = ricpm_emo_resid_genMod$parameters$unstandardized %>% filter(str_detect(param, "DIFF")) %>% func_mark_p() 
+diff$adj_p = p.adjust(diff$pval, method = "BH", n = nrow(diff)) %>% round(4)
+diff
+std = ricpm_emo_resid_genMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+std %>% filter(str_detect(param, "REAP"))
+
+# Physical health -----
+## Base model -----
+ricpm_health_base$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+ricpm_health_base$parameters$unstandardized %>% filter(str_detect(param,"WY[1-5]"))
+ricpm_health_base$parameters$stdyx.standardized %>% func_mark_p()
+## Between-person -----
+### Including ER -----
+ricpm_health_ri$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+ricpm_health_ri$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+
+### Including cov -----
+ricpm_health_ri_clt$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_starts(param, "T12")) %>% filter(str_detect(paramHeader, "ON"))
+
+### Age moderation -----
+ricpm_health_ri_ageMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+sim_slopes = ricpm_health_ri_ageMod$parameters$unstandardized %>% filter(str_detect(param, "SPE"))
+sdy = ricpm_health_ri_ageMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "RIY") %>% pull(est)
+sim_slopes$adj_p = p.adjust(sim_slopes$pval, method = "BH", n = nrow(sim_slopes)) %>% round(4)
+sim_slopes %>% mutate(std_est = (est/sdy) %>% round(2), .before = pval) 
+
+### Income moderation -----
+ricpm_health_ri_incMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+sim_slopes = ricpm_health_ri_incMod$parameters$unstandardized %>% filter(str_detect(param, "SPE"))
+sdy = ricpm_health_ri_incMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "RIY") %>% pull(est)
+sim_slopes %>% mutate(std_est = (est/sdy) %>% round(2), .before = pval) 
+
+### Gender moderation -----
+para = ricpm_health_ri_genMod$parameters$unstandardized %>% func_mark_p()
+diff = para %>% filter(str_detect(param, "DIFF"))
+diff
+sdy = ricpm_health_ri_genMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "RIX") %>% pull(est)
+sim_slopes = para %>% filter(paramHeader == "RIX.ON", str_detect(param, "SUPP_P")) %>% mutate(std_est = ifelse(Group == "G1", est/sdy[1], est/sdy[2]) %>% round(2), .before = pval)
+sim_slopes$adj_p = p.adjust(sim_slopes$pval, method = "BH", n = nrow(sim_slopes)) %>% round(4)
+sim_slopes
+## Within-person -----
+### Including ER -----
+ricpm_health_resid$summaries[c("RMSEA_Estimate", "SRMR", "CFI")]
+std = ricpm_health_resid$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+spe = std %>% filter(str_detect(param, "SUPP_P")); spe
+spe %>% pull(est) %>% range %>% round(2)
+sne = std %>% filter(str_detect(param, "SUPP_N")); sne
+sne %>% pull(est) %>% range %>% round(2)
+reap = std %>% filter(str_detect(param, "REAP")); reap
+reap %>% pull(est) %>% range %>% round(2)
+
+### Including cov -----
+std = ricpm_health_resid_clt$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON"))
+std %>% filter(str_detect(param, "SUPP_P")) %>% pull(est) %>% range %>% round(2)
+std %>% filter(str_detect(param, "REAP")) %>% pull(est) %>% range %>% round(2)
+std %>% filter(str_detect(param, "SUPP_N")) %>% pull(est) %>% range %>% round(2)
+
+### Age moderation -----
+ricpm_health_resid_ageMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON")) %>% filter(str_detect(param, "_AGE"))
+sim_slopes_age = ricpm_health_resid_ageMod$parameters$unstandardized %>% filter(str_detect(param, "SPEW1"))
+sdy = ricpm_health_resid_ageMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "WY1") %>% pull(est)
+sim_slopes_age$adj_p = p.adjust(sim_slopes_age$pval, method = "BH", n = nrow(sim_slopes_age)) %>% round(4)
+sim_slopes_age %>% mutate(std_est = (est/sdy) %>% round(2), .before = pval)
+
+### Income moderation -----
+mod_effects = ricpm_health_resid_incMod$parameters$stdyx.standardized %>% func_mark_p() %>% filter(str_detect(paramHeader, "ON")) %>% filter(str_detect(param, "_INC")); mod_effects
+mod_effects %>% filter(str_detect(sig, "\\*"))
+
+sim_slopes_reap = ricpm_health_resid_incMod$parameters$unstandardized %>% filter(str_detect(param, "REAPW1"))
+sdy_w1 = ricpm_health_resid_incMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "WY1") %>% pull(est)
+sim_slopes_reap$adj_p = p.adjust(sim_slopes_reap$pval, method = "BH", n = nrow(sim_slopes_reap)) %>% round(4)
+sim_slopes_reap %>% mutate(std_est = (est/sdy_w1) %>% round(2), .before = adj_p)
+
+sim_slopes_spe = ricpm_health_resid_incMod$parameters$unstandardized %>% filter(str_detect(param, "SPEW2"))
+sdy_w2 = ricpm_health_resid_incMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "WY2") %>% pull(est)
+sim_slopes_spe$adj_p = p.adjust(sim_slopes_spe$pval, method = "BH", n = nrow(sim_slopes_spe)) %>% round(4)
+sim_slopes_spe %>% mutate(std_est = (est/sdy_w2) %>% round(2), .before = adj_p)
+
+sim_slopes_sne = ricpm_health_resid_incMod$parameters$unstandardized %>% filter(str_detect(param, "SNEW2"))
+sim_slopes_sne$adj_p = p.adjust(sim_slopes_sne$pval, method = "BH", n = nrow(sim_slopes_sne)) %>% round(4)
+sim_slopes_sne %>% mutate(std_est = (est/sdy_w2) %>% round(2), .before = adj_p)
+
+### Gender moderation -----
+para = ricpm_health_resid_genMod$parameters$unstandardized %>% func_mark_p()
+diff = ricpm_health_resid_genMod$parameters$unstandardized %>% filter(str_detect(param, "DIFF")) %>% func_mark_p()
+sdy_w1 = ricpm_health_resid_genMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "WX1") %>% pull(est)
+sdy_w2 = ricpm_health_resid_genMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "WX2") %>% pull(est)
+sdy_w3 = ricpm_health_resid_genMod$parameters$stdyx.standardized %>% filter(paramHeader == "Residual.Variances" & param == "WX3") %>% pull(est)
+sim_slopes_gender = para %>% filter(str_detect(param, "SUPP_P"), str_detect(paramHeader, "WX[1-3]")) 
+sim_slopes_gender$adj_p = p.adjust(sim_slopes_gender$pval, method = "BH", n = nrow(sim_slopes_gender)) %>% round(4)
+sim_slopes_gender$sdy = c(sdy_w1, sdy_w2, sdy_w3)
+sim_slopes_gender %>% mutate(std_est = (est/sdy) %>% round(2), .before = adj_p) 
 
 # Save -----
-
-# Plot -----
-## Original model -----
-### Obs -----
-df_plt_obs = 
-    bind_rows(
-        tab_ricpm_le_obs_ci %>% mutate(dv = "Life evaluation (cognitive WB)", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_health_obs_ci %>% mutate(dv = "Physical health", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_emo_obs_ci %>% mutate(dv = "Affective WB", wave = rep(c("2012", "2016", "2020"), each = 3))
-    ) %>% 
-    mutate(term = factor(param, levels = c("T12_REAP_C", "T12_SUPP_P", "T12_SUPP_N"))) %>%
-    mutate(dv = factor(dv, levels = c("Life evaluation (cognitive WB)", "Physical health", "Affective WB")))
-
-plt_obs = 
-    df_plt_obs %>% filter(wave != "2012") %>%
-    ggplot(aes(x=wave, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.2, .25, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5, 3.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical"
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .25, .05), limits = c(-.2, .25), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("2014 (observed values)", "2016 (observed values)", "2018 (observed values)", "2020 (observed values)")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
-    labs(shape = "WB indicies") + 
-    guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
-plt_obs
-
-### Resid -----
-df_plt_resid = 
-    bind_rows(
-        tab_ricpm_le_resid_ci %>% mutate(dv = "Life evaluation (cognitive WB)", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_health_resid_ci %>% mutate(dv = "Physical health", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_emo_resid_ci %>% mutate(dv = "Affective WB", wave = rep(c("2012", "2016", "2020"), each = 3))
-    ) %>% 
-    mutate(term = factor(param, levels = c("T12_REAP_C", "T12_SUPP_P", "T12_SUPP_N"))) %>% 
-    mutate(dv = factor(dv, levels = c("Life evaluation (cognitive WB)", "Physical health", "Affective WB"))) 
-
-df_plt_resid %>% filter(param %>% str_detect("REAP") & str_detect(paramHeader, "WY1", negate = T)) %>% select(est) %>% range
-df_plt_resid %>% filter(param %>% str_detect("SUPP_P") & str_detect(paramHeader, "WY1", negate = T)) %>% select(est) %>% range
-df_plt_resid %>% filter(param %>% str_detect("SUPP_N") & str_detect(paramHeader, "WY1", negate = T)) %>% select(est) %>% range
-
-plt_resid = 
-    df_plt_resid %>% filter(wave != "2012") %>%
-    ggplot(aes(x=wave, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.2, .3, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5, 3.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical"
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .3, .05), limits = c(-.2, .3), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("2014 (controlled for DV at t-1)", "2016 (controlled for DV at t-1)", "2018 (controlled for DV at t-1)", "2020 (controlled for DV at t-1)")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
-    labs(shape = "WB indicies") + 
-    guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
-plt_resid
-
-### RI -----
-df_plt_ri = 
-    bind_rows(
-        tab_ricpm_le_ri %>% mutate(dv = "Life evaluation (cognitive WB)"),
-        tab_ricpm_health_ri %>% mutate(dv = "Physical health"),
-        tab_ricpm_emo_ri %>% mutate(dv = "Affective WB")
-    ) %>% 
-    mutate(term = factor(param, levels = c("T12_REAP_C", "T12_SUPP_P", "T12_SUPP_N"))) %>% 
-    mutate(dv = factor(dv, levels = c("Life evaluation (cognitive WB)", "Physical health", "Affective WB")))
-
-df_plt_ri %>% filter(param %>% str_detect("REAP") & str_detect(paramHeader, "WY1", negate = T)) %>% select(est) %>% range
-df_plt_ri %>% filter(param %>% str_detect("SUPP_P") & str_detect(paramHeader, "WY1", negate = T)) %>% select(est) %>% range
-df_plt_ri %>% filter(param %>% str_detect("SUPP_N") & str_detect(paramHeader, "WY1", negate = T)) %>% select(est) %>% range
-
-plt_ri =
-    df_plt_ri %>% 
-    ggplot(aes(x=term, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.15, .30, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical"
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .30, .05), limits = c(-.17, .30), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "bottom", labels = c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) +
-    scale_color_manual(guide = "none", values = c("#DF8F44FF", "#7601bee7", "#80796BFF")) + 
-    labs(shape = "WB indicies") + 
-    guides(shape = guide_legend(order = 2))
-
-plt_ri
-
-plt_combine = ggpubr::ggarrange(plt_obs, plt_resid, ncol = 1, nrow = 2, common.legend = T, legend = "bottom")
-ggsave(plt_combine, filename = "./SAS_2025/plt_combine_ricpm.pdf", width = 23, height = 14, dpi = 1200)
-ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ricpm.pdf", width = 23, height = 14, dpi = 1200)
-ggsave(plt_ri, filename = "./analysis/z_org_results/out/plt_ri_ricpm.pdf", width = 23, height = 14, dpi = 1200)
-
-
-## Including cov -----
-### Obs -----
-df_plt_obs_clt = 
-    bind_rows(
-        tab_ricpm_le_obs_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Life evaluation (cognitive WB)", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)) ,
-        tab_ricpm_health_obs_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Physical health", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_emo_obs_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Affective WB", wave = rep(c("2012", "2016", "2020"), each = 3))
-    ) %>% 
-    mutate(term = factor(param, levels = c("T12_REAP_C", "T12_SUPP_P", "T12_SUPP_N"))) %>%
-    mutate(dv = factor(dv, levels = c("Life evaluation (cognitive WB)", "Physical health", "Affective WB")))
-
-plt_obs_clt = 
-    df_plt_obs_clt %>% filter(wave != "2012") %>%
-    ggplot(aes(x=wave, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.2, .3, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5, 3.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical"
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .3, .05), limits = c(-.2, .3), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("2014 (observed values)", "2016 (observed values)", "2018 (observed values)", "2020 (observed values)")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
-    labs(shape = "WB indicies") + 
-    guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
-
-### Resid -----
-df_plt_resid_clt = 
-    bind_rows(
-        tab_ricpm_le_resid_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Life evaluation (cognitive WB)", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_health_resid_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Physical health", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_emo_resid_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Affective WB", wave = rep(c("2012", "2016", "2020"), each = 3))
-    ) %>% 
-    mutate(term = factor(param, levels = c("T12_REAP_C", "T12_SUPP_P", "T12_SUPP_N")))%>% 
-    mutate(dv = factor(dv, levels = c("Life evaluation (cognitive WB)", "Physical health", "Affective WB")))
-
-plt_resid_clt =
-    df_plt_resid_clt %>% filter(wave != "2012") %>%
-    ggplot(aes(x=wave, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.25, .3, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5, 3.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical"
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.25, .3, .05), limits = c(-.25, .3), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("2014 (controlled for DV at t-1)", "2016 (controlled for DV at t-1)", "2018 (controlled for DV at t-1)", "2020 (controlled for DV at t-1)")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
-    labs(shape = "WB indicies") + 
-    guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
-
-### RI -----
-df_plt_ri_clt = 
-    bind_rows(
-        tab_ricpm_le_ri_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Life evaluation (cognitive WB)"),
-        tab_ricpm_health_ri_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Physical health"),
-        tab_ricpm_emo_ri_clt_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Affective WB")
-    ) %>% 
-    mutate(term = factor(param, levels = c("T12_REAP_C", "T12_SUPP_P", "T12_SUPP_N")))%>% 
-    mutate(dv = factor(dv, levels = c("Life evaluation (cognitive WB)", "Physical health", "Affective WB")))
-
-plt_ri_clt =
-    df_plt_ri_clt %>% 
-    ggplot(aes(x=term, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.20, .3, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical"
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.20, .3, .05), limits = c(-.20, .3), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "bottom", labels = c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) +
-    scale_color_manual(guide = "none", values = c("#DF8F44FF", "#7601bee7", "#80796BFF")) + 
-    labs(shape = "WB indicies") + 
-    guides(shape = guide_legend(order = 2))
-plt_ri_clt
-
-plt_clt_combine = ggpubr::ggarrange(plt_obs_clt, plt_resid_clt, ncol = 1, nrow = 2, common.legend = T, legend = "bottom")
-ggsave(plt_clt_combine, filename = "./analysis/z_org_results/out/plt_clt_combine_ricpm.pdf", width = 23, height = 14, dpi = 1200)
-ggsave(plt_ri_clt, filename = "./analysis/z_org_results/out/plt_ri_clt_ricpm.pdf", width = 23, height = 14, dpi = 1200)
-
-## Age moderation -----
-### Obs -----
-df_plt_obs_ageMod = 
-    bind_rows(
-        tab_ricpm_le_obs_ageMod_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Life evaluation (cognitive WB)", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_health_obs_ageMod_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Physical health", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_emo_obs_ageMod_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Affective WB", wave = rep(c("2012", "2016", "2020"), each = 3))
-    ) %>% 
-    mutate(term = factor(param, levels = c("T12_REAP_C", "T12_SUPP_P", "T12_SUPP_N"))) %>%
-    mutate(dv = factor(dv, levels = c("Life evaluation (cognitive WB)", "Physical health", "Affective WB")))
-
-plt_obs_ageMod = 
-    df_plt_obs_ageMod %>% filter(wave != "2012") %>%
-    ggplot(aes(x=wave, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.2, .3, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5, 3.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical"
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .3, .05), limits = c(-.2, .3), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("2014 (observed values)", "2016 (observed values)", "2018 (observed values)", "2020 (observed values)")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
-    labs(shape = "WB indicies") + 
-    guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
-
-### Resid -----
-df_plt_resid_ageMod = 
-    bind_rows(
-        tab_ricpm_le_resid_ageMod_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Life evaluation (cognitive WB)", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_health_resid_ageMod_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Physical health", wave = rep(c("2012", "2014", "2016", "2018", "2020"), each = 3)),
-        tab_ricpm_emo_resid_ageMod_ci %>% filter(str_detect(param, "(SUPP)|(REAP)")) %>% mutate(dv = "Affective WB", wave = rep(c("2012", "2016", "2020"), each = 3))
-    ) %>% 
-    mutate(term = factor(param, levels = c("T12_REAP_C", "T12_SUPP_P", "T12_SUPP_N")))%>% 
-    mutate(dv = factor(dv, levels = c("Life evaluation (cognitive WB)", "Physical health", "Affective WB")))
-
-plt_resid_ageMod =
-    df_plt_resid_ageMod %>% filter(wave != "2012") %>%
-    ggplot(aes(x=wave, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.25, .3, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5, 3.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical"
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.25, .3, .05), limits = c(-.25, .3), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("2014 (controlled for DV at t-1)", "2016 (controlled for DV at t-1)", "2018 (controlled for DV at t-1)", "2020 (controlled for DV at t-1)")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) +
-    labs(shape = "WB indicies") +
-    guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
-
-
-# SAS ----
-plt_resid_SAS = 
-    df_plt_resid %>% filter(wave != "2012") %>%
-    ggplot(aes(x=wave, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.2, .3, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5, 3.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) + ggtitle("Within-person changes of well-being") +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "bottom", legend.box = "vertical",
-        plot.title = element_text(size = 24, color = "black", face = "bold", hjust = .5, vjust = -2)
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .3, .05), limits = c(-.2, .3), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("2014 (controlled for DV at t-1)", "2016 (controlled for DV at t-1)", "2018 (controlled for DV at t-1)", "2020 (controlled for DV at t-1)")) +
-    scale_color_manual(name = "Emotion regulation measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
-    scale_shape_discrete(name = "Well-being aspects", labels = c("Cognitive", "Affective", "Physical")) + 
-    guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
-plt_resid_SAS
-
-plt_ri_SAS =
-    df_plt_ri %>% 
-    ggplot(aes(x=term, y=est, color=term, shape = dv)) + 
-    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
-    geom_hline(yintercept = seq(-.15, .30, .05), color = "gray90", alpha = .8) +
-    geom_vline(xintercept = c(1.5, 2.5), color = "gray70", linetype = "longdash") +
-    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
-    theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) +
-    ggtitle("Between-person stability of well-being") +
-    theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
-        legend.position = "top", legend.box = "vertical", 
-        plot.title = element_text(size = 24, color = "black", face = "bold", hjust = .5, vjust = -2)
-    ) +
-    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .30, .05), limits = c(-.17, .30), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "top", labels = c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) +
-    scale_color_manual(guide = "none", values = c("#DF8F44FF", "#7601bee7", "#80796BFF")) + 
-    scale_shape_discrete(name = "Well-being aspects", labels = c("Cognitive", "Affective", "Physical")) + 
-    guides(shape = guide_legend(order = 2))
-plt_ri_SAS
-
-plt_sas_combine = ggpubr::ggarrange(
-    plt_resid_SAS, plt_ri_SAS, 
-    ncol = 1, nrow = 2,
-    common.legend = T, legend = "bottom")
-
-ggsave(plt_sas_combine, filename = "./analysis/z_org_results/out/plt_sas_combine_ricpm.pdf", width = 23, height = 14, dpi = 1200)

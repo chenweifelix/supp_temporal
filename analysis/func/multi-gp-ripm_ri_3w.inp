@@ -1,0 +1,57 @@
+TITLE: TEST;
+                
+DATA:
+FILE = "analysis/func/exp_lab1_data_2.dat";
+
+VARIABLE:   
+NAMES = x1-x3 t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind GENDER;
+GROUPING = GENDER (1=G1 2=G2);
+       
+MISSING=.;
+IDVARIABLE = id_ind; CLUSTER = id_house;
+ANALYSIS:   
+ESTIMATOR = MLR;
+Type = Complex;
+MODEL = NOCOV; ! Sets all default covariances to zero
+        
+MODEL:      ! Create between components (random intercepts)
+RIx BY x1@1 x2@1 x3@1;
+
+! Create within-person centered variables
+wx1 BY x1@1; 
+wx2 BY x2@1;
+wx3 BY x3@1; 
+
+! Constrain measurement error variances to 0
+x1-x3@0;
+
+! Estimate lagged effects between within-person centered variables
+wx2 ON wx1;
+wx3 ON wx2;
+
+RIx ON t12_supp_pos t12_supp_neg t12_reap_comp (a1-a3); 
+
+t12_supp_pos with t12_supp_neg t12_reap_comp;
+t12_supp_neg with t12_reap_comp;
+
+MODEL G2:   
+! Overrule multiple group factor analysis default of equal intercepts 
+! across groups
+[x1-x3];
+    
+! Overrule multiple group factor analysis default of free latent means 
+! in second group
+[wx1-wx3@0];
+[RIx@0];
+
+RIx ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+t12_supp_pos with t12_supp_neg t12_reap_comp;
+t12_supp_neg with t12_reap_comp;
+
+MODEL CONSTRAINT:
+NEW(diff1-diff3);
+diff1 = a1-b1;
+diff2 = a2-b2;
+diff3 = a3-b3;
+
+OUTPUT: STDYX;

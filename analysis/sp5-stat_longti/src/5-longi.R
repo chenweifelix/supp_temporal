@@ -47,6 +47,9 @@ df_sub_psfd_wide =
 
 df_sub_psfd_wide %>% select(contains("overall_life_eval")) %>% cor_mat() %>% cor_mark_significant()
 
+df_sub_psfd_wide %>% select(contains("emo_wb")) %>% cor_mat() %>% cor_mark_significant()
+df_sub_psfd_wide %>% select(t18_soc_emo_support_num, t18_soc_ins_support_num) %>% cor_test()
+
 df_sub_psfd_wide = df_sub_psfd_wide %>% mutate(across(3:last_col(), ~ scale(.x, scale = T) %>% as.numeric(), .names = "z_{.col}")) 
 
 df_sub_psfd_wide %>% write_csv("./analysis/sp5-stat_longti/out/psdf_sub_merge_2012_2020_wide.csv")
@@ -59,6 +62,30 @@ df_sub_merge_long = bind_rows(df_sub_merge_long_1, df_sub_merge_long_2)
 vec_id_2012 = df_sub_merge_long %>% filter(wave == "2012") %>% pull(id_ind)
 df_sub_merge_long = df_sub_merge_long %>% filter(id_ind %in% vec_id_2012) # only keep those who were collected in 2012
 
+
+# Sample characteristics ------
+desc_stat = 
+    df_sub_merge_long %>% 
+    group_by(wave) %>% 
+    summarize(n_id_house = n_distinct(id_house), n_id_ind = n_distinct(id_ind), 
+              mean_age = mean(age, na.rm = T), sd_age = sd(age, na.rm = T), min_age = min(age, na.rm = T), max_age = max(age, na.rm = T))
+
+df_sub_merge_long %>% filter(wave == 2012) %>% pull(gender) %>% table %>% prop.table()
+
+att_rate_ind_2014 = round(1 - (desc_stat[[2, "n_id_ind"]] / desc_stat[[1, "n_id_ind"]]), 4)
+att_rate_house_2014 = round(1 - (desc_stat[[2, "n_id_house"]] / desc_stat[[1, "n_id_house"]]), 4)
+
+att_rate_ind_2016 = round(1 - (desc_stat[[3, "n_id_ind"]] / desc_stat[[2, "n_id_ind"]]), 4)
+att_rate_house_2016 = round(1 - (desc_stat[[3, "n_id_house"]] / desc_stat[[2, "n_id_house"]]), 4)
+
+att_rate_ind_2018 = round(1 - (desc_stat[[4, "n_id_ind"]] / desc_stat[[3, "n_id_ind"]]), 4)
+att_rate_house_2018 = round(1 - (desc_stat[[4, "n_id_house"]] / desc_stat[[3, "n_id_house"]]), 4)
+
+att_rate_ind_2020 = round(1 - (desc_stat[[5, "n_id_ind"]] / desc_stat[[4, "n_id_ind"]]), 4)
+att_rate_house_2020 = round(1 - (desc_stat[[5, "n_id_house"]] / desc_stat[[4, "n_id_house"]]), 4)
+
+mean(att_rate_ind_2014, att_rate_ind_2016, att_rate_ind_2018, att_rate_ind_2020)
+mean(att_rate_house_2014, att_rate_house_2016, att_rate_house_2018, att_rate_house_2020)
 
 # Models -----
 ## Life evaluation -----
@@ -97,6 +124,16 @@ summaryh(mod_resid_life_eval_18)
 mod_resid_life_eval_20 = lmer(z_t20_overall_life_eval ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t18_overall_life_eval + (1|id_house), data = df_sub_psfd_wide)
 summaryh(mod_resid_life_eval_20)
 
+### Residuals controlling for t1 -----
+mod_resid_life_eval_14_12 = lmer(z_t14_overall_life_eval ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_overall_life_eval + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_life_eval_14_12)
+mod_resid_life_eval_16_12 = lmer(z_t16_overall_life_eval ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_overall_life_eval + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_life_eval_16_12)
+mod_resid_life_eval_18_12 = lmer(z_t18_overall_life_eval ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_overall_life_eval + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_life_eval_18_12)
+mod_resid_life_eval_20_12 = lmer(z_t20_overall_life_eval ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_overall_life_eval + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_life_eval_20_12)
+
 ## Health -----
 ### Simple multiple regression -----
 mod_health_t12 = lmer(z_t12_overall_health ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + (1|id_house), data = df_sub_psfd_wide)
@@ -133,6 +170,15 @@ summaryh(mod_resid_health_18)
 mod_resid_health_20 = lmer(z_t20_overall_health ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t18_overall_health + (1|id_house), data = df_sub_psfd_wide)
 summaryh(mod_resid_health_20)
 
+### Residuals controlling for t1 -----
+mod_resid_health_14_12 = lmer(z_t14_overall_health ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_overall_health + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_health_14_12)
+mod_resid_health_16_12 = lmer(z_t16_overall_health ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_overall_health + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_health_16_12)
+mod_resid_health_18_12 = lmer(z_t18_overall_health ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_overall_health + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_health_18_12)
+mod_resid_health_20_12 = lmer(z_t20_overall_health ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_overall_health + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_health_20_12)
 
 ## Emo_wb -----
 ### Simple multiple regression -----
@@ -161,6 +207,12 @@ mod_resid_emo_wb_16 = lmer(z_t16_emo_wb_comp ~ z_t12_supp_pos + z_t12_supp_neg +
 summaryh(mod_resid_emo_wb_16)
 mod_resid_emo_wb_20 = lmer(z_t20_emo_wb_comp ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t16_emo_wb_comp + (1|id_house), data = df_sub_psfd_wide)
 summaryh(mod_resid_emo_wb_20)
+
+### Residuals controlling for t1 -----
+mod_resid_emo_wb_16_12 = lmer(z_t16_emo_wb_comp ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_emo_wb_comp + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_emo_wb_16_12)
+mod_resid_emo_wb_20_12 = lmer(z_t20_emo_wb_comp ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_emo_wb_comp + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_emo_wb_20_12)
 
 ## Emotional Support -----
 ### Simple multiple regression -----
@@ -191,6 +243,12 @@ df_sub_psfd_2014 %>% summarise(mean_life_eval = mean(t14_overall_life_eval, na.r
 df_sub_psfd_2016 %>% summarise(mean_life_eval = mean(t16_overall_life_eval, na.rm = T), sd_life_eval = sd(t16_overall_life_eval, na.rm = T))
 df_sub_psfd_2018 %>% summarise(mean_life_eval = mean(t18_overall_life_eval, na.rm = T), sd_life_eval = sd(t18_overall_life_eval, na.rm = T))
 df_sub_psfd_2020 %>% summarise(mean_life_eval = mean(overall_life_eval, na.rm = T), sd_life_eval = sd(overall_life_eval, na.rm = T))
+
+# Organize results (controlling for t1) --------
+tab_model(mod_resid_life_eval_14_12, mod_resid_life_eval_16_12, mod_resid_life_eval_18_12, mod_resid_life_eval_20_12)
+tab_model(mod_resid_health_14_12, mod_resid_health_16_12, mod_resid_health_18_12, mod_resid_health_20_12)
+tab_model(mod_resid_emo_wb_16_12, mod_resid_emo_wb_20_12)
+tab_model(mod_resid_emo_supp_18, mod_resid_ins_supp_18)
 
 # Organize resid ----
 tab_resid_life_eval = 

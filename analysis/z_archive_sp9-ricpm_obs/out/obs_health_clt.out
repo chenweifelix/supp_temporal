@@ -1,0 +1,67 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/30/2024  10:38 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  obs_health_clt
+  DATA:
+  FILE = "analysis/sp9-ricpm_obs/out/obs_health_clt.dat";
+
+  VARIABLE:
+  NAMES = t1_overall_health t2_overall_health t3_overall_health t4_overall_health
+       t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind
+       t12_age t12_ses_salary_range t12_gender;
+   MISSING=.;
+   IDVARIABLE = id_ind; CLUSTER = id_house;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_overall_health@1 t2_overall_health@1 t3_overall_health@1
+  t4_overall_health@1 t5_overall_health@1;
+
+  wy1 BY t1_overall_health@1;
+  wy2 BY t2_overall_health@1;
+  wy3 BY t3_overall_health@1;
+  wy4 BY t4_overall_health@1;
+  wy5 BY t5_overall_health@1;
+
+  t1_overall_health-t5_overall_health@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+  wy4 ON wy3;
+  wy5 ON wy4;
+
+  t1_overall_health-t5_overall_health ON t12_supp_pos t12_supp_neg t12_reap_comp
+  (b1-b3);
+
+  t1_overall_health-t5_overall_health ON t12_age t12_ses_salary_range t12_gender;
+  t12_supp_pos with t12_supp_neg t12_reap_comp t12_age t12_ses_salary_range
+  t12_gender; t12_supp_neg with t12_reap_comp t12_age t12_ses_salary_range
+  t12_gender; t12_reap_comp with t12_age t12_ses_salary_range t12_gender; with
+  t12_age t12_ses_salary_range t12_gender; t12_age with t12_ses_salary_range
+  t12_gender; t12_ses_salary_range with t12_gender;
+  OUTPUT:
+  stdyx CINTERVAL
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+*** ERROR in MODEL command
+  There are more equality/parameter labels in the following statement than
+  there are parameters.  Problem found in the statement:
+  T1_OVERALL_HEALTH-T5_OVERALL_HEALTH ON (B1-B3)
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

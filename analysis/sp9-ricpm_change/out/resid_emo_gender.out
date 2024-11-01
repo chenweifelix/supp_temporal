@@ -1,0 +1,661 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/31/2024  10:25 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: TEST;
+
+  DATA:
+  FILE = analysis/sp9-ricpm_change/out/resid_emo_gender.dat;
+
+  VARIABLE:
+  NAMES = x1-x3 t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind GENDER;
+  GROUPING = GENDER (1=G1 2=G2);
+
+  MISSING=.;
+  IDVARIABLE = id_ind; CLUSTER = id_house;
+  ANALYSIS:
+  ESTIMATOR = MLR;
+  Type = Complex;
+  MODEL = NOCOV; ! Sets all default covariances to zero
+
+  MODEL:      ! Create between components (random intercepts)
+  RIx BY x1@1 x2@1 x3@1;
+
+  ! Create within-person centered variables
+  wx1 BY x1@1;
+  wx2 BY x2@1;
+  wx3 BY x3@1;
+
+  ! Constrain measurement error variances to 0
+  x1-x3@0;
+
+  ! Estimate lagged effects between within-person centered variables
+  wx2 ON wx1;
+  wx3 ON wx2;
+
+  wx1-wx3 ON t12_supp_pos t12_supp_neg t12_reap_comp (a1-a9);
+  t12_supp_pos with t12_supp_neg t12_reap_comp;
+  t12_supp_neg with t12_reap_comp;
+
+  MODEL G2:
+  ! Overrule multiple group factor analysis default of equal intercepts
+  ! across groups
+  [x1-x3];
+
+  ! Overrule multiple group factor analysis default of free latent means
+  ! in second group
+  [wx1-wx3@0];
+  [RIx@0];
+
+  wx1-wx3 ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b9);
+
+  t12_supp_pos with t12_supp_neg t12_reap_comp;
+  t12_supp_neg with t12_reap_comp;
+
+  MODEL CONSTRAINT:
+  NEW(diff1-diff9);
+  diff1 = a1-b1;
+  diff2 = a2-b2;
+  diff3 = a3-b3;
+  diff4 = a4-b4;
+  diff5 = a5-b5;
+  diff6 = a6-b6;
+  diff7 = a7-b7;
+  diff8 = a8-b8;
+  diff9 = a9-b9;
+
+  OUTPUT: STDYX;
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+TEST;
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 2
+Number of observations
+   Group G1                                                   2370
+   Group G2                                                   2620
+   Total sample size                                          4990
+
+Number of dependent variables                                    3
+Number of independent variables                                  3
+Number of continuous latent variables                            4
+
+Observed dependent variables
+
+  Continuous
+   X1          X2          X3
+
+Observed independent variables
+   T12_SUPP    T12_SUPP    T12_REAP
+
+Continuous latent variables
+   RIX         WX1         WX2         WX3
+
+Variables with special functions
+
+  Grouping variable     GENDER
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  analysis/sp9-ricpm_change/out/resid_emo_gender.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+   Group G1
+     Number of missing data patterns            17
+     Number of clusters                       2112
+
+
+   Group G2
+     Number of missing data patterns            11
+     Number of clusters                       2317
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT FOR G1
+
+
+           Covariance Coverage
+              X1            X2            X3            T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ X1             1.000
+ X2             0.871         0.871
+ X3             0.756         0.746         0.756
+ T12_SUPP       0.995         0.868         0.754         0.995
+ T12_SUPP       0.994         0.866         0.754         0.992         0.994
+ T12_REAP       0.992         0.866         0.754         0.990         0.992
+
+
+           Covariance Coverage
+              T12_REAP
+              ________
+ T12_REAP       0.992
+
+
+     PROPORTION OF DATA PRESENT FOR G2
+
+
+           Covariance Coverage
+              X1            X2            X3            T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ X1             1.000
+ X2             0.864         0.864
+ X3             0.735         0.726         0.735
+ T12_SUPP       0.998         0.864         0.735         0.998
+ T12_SUPP       0.997         0.863         0.734         0.997         0.997
+ T12_REAP       0.998         0.863         0.734         0.998         0.997
+
+
+           Covariance Coverage
+              T12_REAP
+              ________
+ T12_REAP       0.998
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS FOR G1
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     X1                    2.957      -0.254       1.067    0.04%       2.533      2.867      3.000
+            2370.000       0.255      -0.066       4.000    1.10%       3.067      3.400
+     X2                    4.566      -0.343       1.929    0.05%       4.000      4.429      4.643
+            2064.000       0.468       0.012       6.000    1.07%       4.786      5.143
+     X3                    2.923      -0.154       1.000    0.06%       2.500      2.769      2.933
+            1792.000       0.287      -0.076       4.000    1.79%       3.067      3.400
+     T12_SUPP_POS          2.962       0.684       1.000   16.84%       2.000      3.000      3.000
+            2358.000       2.176      -0.143       7.000    1.31%       3.000      4.000
+     T12_SUPP_NEG          4.136      -0.204       1.000    5.14%       3.000      3.000      5.000
+            2355.000       2.468      -1.002       7.000    3.40%       5.000      6.000
+     T12_REAP_COMP         5.124      -1.072       1.000    0.60%       4.333      5.000      5.000
+            2352.000       1.047       2.003       7.000    2.72%       5.333      6.000
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS FOR G2
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     X1                    3.026      -0.192       1.133    0.04%       2.600      2.867      3.000
+            2620.000       0.232      -0.004       4.000    1.87%       3.133      3.467
+     X2                    4.640      -0.326       1.571    0.09%       4.071      4.500      4.643
+            2263.000       0.438       0.299       6.000    1.24%       4.857      5.214
+     X3                    2.983      -0.066       1.000    0.05%       2.533      2.833      2.933
+            1925.000       0.250      -0.010       4.000    2.44%       3.067      3.429
+     T12_SUPP_POS          3.494       0.256       1.000    9.44%       2.000      3.000      3.000
+            2616.000       2.375      -0.882       7.000    1.64%       3.000      5.000
+     T12_SUPP_NEG          4.666      -0.647       1.000    2.64%       3.000      5.000      5.000
+            2613.000       2.064      -0.332       7.000    5.24%       5.000      6.000
+     T12_REAP_COMP         5.075      -0.989       1.000    0.54%       4.333      5.000      5.000
+            2615.000       1.067       1.594       7.000    2.72%       5.333      6.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       54
+
+Loglikelihood
+
+          H0 Value                      -33890.919
+          H0 Scaling Correction Factor      1.1716
+            for MLR
+          H1 Value                      -33890.919
+          H1 Scaling Correction Factor      1.1716
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   67889.839
+          Bayesian (BIC)                 68241.659
+          Sample-Size Adjusted BIC       68070.066
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                              0.000*
+          Degrees of Freedom                     0
+          P-Value                           0.0000
+          Scaling Correction Factor         1.0000
+            for MLR
+
+Chi-Square Contribution From Each Group
+
+          G1                                 0.000
+          G2                                 0.000
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.000
+          90 Percent C.I.                    0.000  0.000
+          Probability RMSEA <= .05           0.000
+
+CFI/TLI
+
+          CFI                                1.000
+          TLI                                1.000
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           3019.778
+          Degrees of Freedom                    24
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.000
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Group G1
+
+ RIX      BY
+    X1                 1.000      0.000    999.000    999.000
+    X2                 1.000      0.000    999.000    999.000
+    X3                 1.000      0.000    999.000    999.000
+
+ WX1      BY
+    X1                 1.000      0.000    999.000    999.000
+
+ WX2      BY
+    X2                 1.000      0.000    999.000    999.000
+
+ WX3      BY
+    X3                 1.000      0.000    999.000    999.000
+
+ WX2      ON
+    WX1                0.254      0.081      3.155      0.002
+
+ WX3      ON
+    WX2                0.185      0.026      7.001      0.000
+
+ WX1      ON
+    T12_SUPP_P        -0.036      0.008     -4.641      0.000
+    T12_SUPP_N        -0.004      0.008     -0.528      0.598
+    T12_REAP_C         0.134      0.012     11.264      0.000
+
+ WX2      ON
+    T12_SUPP_P        -0.038      0.010     -3.648      0.000
+    T12_SUPP_N        -0.002      0.009     -0.195      0.845
+    T12_REAP_C         0.096      0.019      5.045      0.000
+
+ WX3      ON
+    T12_SUPP_P        -0.007      0.008     -0.892      0.372
+    T12_SUPP_N         0.002      0.007      0.277      0.782
+    T12_REAP_C         0.068      0.012      5.526      0.000
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.649      0.052     12.485      0.000
+    T12_REAP_C        -0.101      0.035     -2.874      0.004
+
+ T12_SUPP WITH
+    T12_REAP_C         0.363      0.041      8.932      0.000
+
+ Means
+    T12_SUPP_P         2.963      0.031     96.759      0.000
+    T12_SUPP_N         4.137      0.032    128.462      0.000
+    T12_REAP_C         5.124      0.021    243.601      0.000
+    RIX                0.000      0.000    999.000    999.000
+
+ Intercepts
+    X1                 2.390      0.066     35.976      0.000
+    X2                 4.050      0.093     43.535      0.000
+    X3                 2.493      0.075     33.053      0.000
+    WX1                0.000      0.000    999.000    999.000
+    WX2                0.000      0.000    999.000    999.000
+    WX3                0.000      0.000    999.000    999.000
+
+ Variances
+    T12_SUPP_P         2.176      0.062     35.279      0.000
+    T12_SUPP_N         2.468      0.052     47.347      0.000
+    T12_REAP_C         1.048      0.044     23.901      0.000
+    RIX                0.138      0.007     19.083      0.000
+
+ Residual Variances
+    X1                 0.000      0.000    999.000    999.000
+    X2                 0.000      0.000    999.000    999.000
+    X3                 0.000      0.000    999.000    999.000
+    WX1                0.095      0.007     14.216      0.000
+    WX2                0.303      0.013     23.731      0.000
+    WX3                0.132      0.007     19.963      0.000
+
+Group G2
+
+ RIX      BY
+    X1                 1.000      0.000    999.000    999.000
+    X2                 1.000      0.000    999.000    999.000
+    X3                 1.000      0.000    999.000    999.000
+
+ WX1      BY
+    X1                 1.000      0.000    999.000    999.000
+
+ WX2      BY
+    X2                 1.000      0.000    999.000    999.000
+
+ WX3      BY
+    X3                 1.000      0.000    999.000    999.000
+
+ WX2      ON
+    WX1                0.320      0.073      4.401      0.000
+
+ WX3      ON
+    WX2                0.199      0.023      8.601      0.000
+
+ WX1      ON
+    T12_SUPP_P        -0.029      0.007     -4.380      0.000
+    T12_SUPP_N         0.001      0.008      0.168      0.866
+    T12_REAP_C         0.080      0.011      7.007      0.000
+
+ WX2      ON
+    T12_SUPP_P        -0.027      0.009     -2.914      0.004
+    T12_SUPP_N        -0.005      0.010     -0.479      0.632
+    T12_REAP_C         0.023      0.014      1.637      0.102
+
+ WX3      ON
+    T12_SUPP_P        -0.019      0.007     -2.681      0.007
+    T12_SUPP_N         0.007      0.008      0.837      0.402
+    T12_REAP_C         0.027      0.011      2.345      0.019
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.612      0.048     12.656      0.000
+    T12_REAP_C         0.015      0.036      0.403      0.687
+
+ T12_SUPP WITH
+    T12_REAP_C         0.404      0.038     10.625      0.000
+
+ Means
+    T12_SUPP_P         3.494      0.030    114.645      0.000
+    T12_SUPP_N         4.666      0.028    164.283      0.000
+    T12_REAP_C         5.075      0.020    248.129      0.000
+    RIX                0.000      0.000    999.000    999.000
+
+ Intercepts
+    X1                 2.713      0.065     41.974      0.000
+    X2                 4.533      0.084     53.911      0.000
+    X3                 2.854      0.070     40.749      0.000
+    WX1                0.000      0.000    999.000    999.000
+    WX2                0.000      0.000    999.000    999.000
+    WX3                0.000      0.000    999.000    999.000
+
+ Variances
+    T12_SUPP_P         2.375      0.050     47.889      0.000
+    T12_SUPP_N         2.064      0.052     39.657      0.000
+    T12_REAP_C         1.067      0.040     26.987      0.000
+    RIX                0.125      0.007     18.808      0.000
+
+ Residual Variances
+    X1                 0.000      0.000    999.000    999.000
+    X2                 0.000      0.000    999.000    999.000
+    X3                 0.000      0.000    999.000    999.000
+    WX1                0.098      0.007     14.867      0.000
+    WX2                0.300      0.012     24.942      0.000
+    WX3                0.111      0.006     19.900      0.000
+
+New/Additional Parameters
+    DIFF1             -0.007      0.010     -0.673      0.501
+    DIFF2             -0.005      0.011     -0.487      0.626
+    DIFF3              0.054      0.017      3.277      0.001
+    DIFF4             -0.012      0.014     -0.836      0.403
+    DIFF5              0.003      0.014      0.216      0.829
+    DIFF6              0.072      0.024      3.059      0.002
+    DIFF7              0.012      0.010      1.113      0.266
+    DIFF8             -0.005      0.011     -0.425      0.671
+    DIFF9              0.041      0.017      2.476      0.013
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Group G1
+
+ RIX      BY
+    X1                 0.734      0.017     42.322      0.000
+    X2                 0.540      0.016     34.822      0.000
+    X3                 0.689      0.016     44.011      0.000
+
+ WX1      BY
+    X1                 0.679      0.019     36.242      0.000
+
+ WX2      BY
+    X2                 0.841      0.010     84.376      0.000
+
+ WX3      BY
+    X3                 0.725      0.015     48.682      0.000
+
+ WX2      ON
+    WX1                0.151      0.048      3.145      0.002
+
+ WX3      ON
+    WX2                0.274      0.038      7.147      0.000
+
+ WX1      ON
+    T12_SUPP_P        -0.153      0.033     -4.682      0.000
+    T12_SUPP_N        -0.018      0.034     -0.528      0.598
+    T12_REAP_C         0.401      0.032     12.400      0.000
+
+ WX2      ON
+    T12_SUPP_P        -0.097      0.027     -3.619      0.000
+    T12_SUPP_N        -0.005      0.026     -0.195      0.845
+    T12_REAP_C         0.169      0.035      4.908      0.000
+
+ WX3      ON
+    T12_SUPP_P        -0.026      0.030     -0.890      0.373
+    T12_SUPP_N         0.008      0.030      0.277      0.782
+    T12_REAP_C         0.178      0.032      5.549      0.000
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.280      0.021     13.365      0.000
+    T12_REAP_C        -0.067      0.023     -2.858      0.004
+
+ T12_SUPP WITH
+    T12_REAP_C         0.226      0.024      9.369      0.000
+
+ Means
+    T12_SUPP_P         2.008      0.026     78.305      0.000
+    T12_SUPP_N         2.634      0.038     69.373      0.000
+    T12_REAP_C         5.006      0.117     42.842      0.000
+    RIX                0.000      0.000    999.000    999.000
+
+ Intercepts
+    X1                 4.730      0.164     28.881      0.000
+    X2                 5.904      0.179     32.931      0.000
+    X3                 4.632      0.171     27.144      0.000
+    WX1                0.000      0.000    999.000    999.000
+    WX2                0.000      0.000    999.000    999.000
+    WX3                0.000      0.000    999.000    999.000
+
+ Variances
+    T12_SUPP_P         1.000      0.000    999.000    999.000
+    T12_SUPP_N         1.000      0.000    999.000    999.000
+    T12_REAP_C         1.000      0.000    999.000    999.000
+    RIX                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    X1                 0.000    999.000    999.000    999.000
+    X2                 0.000    999.000    999.000    999.000
+    X3                 0.000    999.000    999.000    999.000
+    WX1                0.809      0.026     31.485      0.000
+    WX2                0.911      0.017     53.445      0.000
+    WX3                0.866      0.024     35.823      0.000
+
+Group G2
+
+ RIX      BY
+    X1                 0.734      0.018     41.572      0.000
+    X2                 0.533      0.015     34.431      0.000
+    X3                 0.705      0.016     44.146      0.000
+
+ WX1      BY
+    X1                 0.679      0.019     35.511      0.000
+
+ WX2      BY
+    X2                 0.846      0.010     86.702      0.000
+
+ WX3      BY
+    X3                 0.709      0.016     44.590      0.000
+
+ WX2      ON
+    WX1                0.186      0.042      4.386      0.000
+
+ WX3      ON
+    WX2                0.315      0.035      8.961      0.000
+
+ WX1      ON
+    T12_SUPP_P        -0.136      0.031     -4.381      0.000
+    T12_SUPP_N         0.006      0.034      0.168      0.866
+    T12_REAP_C         0.254      0.034      7.398      0.000
+
+ WX2      ON
+    T12_SUPP_P        -0.073      0.025     -2.902      0.004
+    T12_SUPP_N        -0.012      0.026     -0.479      0.632
+    T12_REAP_C         0.043      0.026      1.634      0.102
+
+ WX3      ON
+    T12_SUPP_P        -0.081      0.030     -2.679      0.007
+    T12_SUPP_N         0.027      0.032      0.840      0.401
+    T12_REAP_C         0.077      0.033      2.365      0.018
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.276      0.020     13.608      0.000
+    T12_REAP_C         0.009      0.023      0.403      0.687
+
+ T12_SUPP WITH
+    T12_REAP_C         0.272      0.024     11.544      0.000
+
+ Means
+    T12_SUPP_P         2.267      0.027     84.386      0.000
+    T12_SUPP_N         3.247      0.054     60.584      0.000
+    T12_REAP_C         4.913      0.103     47.874      0.000
+    RIX                0.000      0.000    999.000    999.000
+
+ Intercepts
+    X1                 5.632      0.170     33.038      0.000
+    X2                 6.831      0.179     38.103      0.000
+    X3                 5.689      0.178     32.042      0.000
+    WX1                0.000      0.000    999.000    999.000
+    WX2                0.000      0.000    999.000    999.000
+    WX3                0.000      0.000    999.000    999.000
+
+ Variances
+    T12_SUPP_P         1.000      0.000    999.000    999.000
+    T12_SUPP_N         1.000      0.000    999.000    999.000
+    T12_REAP_C         1.000      0.000    999.000    999.000
+    RIX                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    X1                 0.000    999.000    999.000    999.000
+    X2                 0.000    999.000    999.000    999.000
+    X3                 0.000    999.000    999.000    999.000
+    WX1                0.917      0.018     50.581      0.000
+    WX2                0.950      0.016     60.303      0.000
+    WX3                0.879      0.023     38.080      0.000
+
+
+R-SQUARE
+
+Group G1
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    X1                 1.000    999.000    999.000    999.000
+    X2                 1.000    999.000    999.000    999.000
+    X3                 1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    WX1                0.191      0.026      7.428      0.000
+    WX2                0.089      0.017      5.249      0.000
+    WX3                0.134      0.024      5.520      0.000
+
+Group G2
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    X1                 1.000    999.000    999.000    999.000
+    X2                 1.000    999.000    999.000    999.000
+    X3                 1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    WX1                0.083      0.018      4.549      0.000
+    WX2                0.050      0.016      3.149      0.002
+    WX3                0.121      0.023      5.255      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.788E-06
+       (ratio of smallest to largest eigenvalue)
+
+
+     Beginning Time:  22:25:04
+        Ending Time:  22:25:05
+       Elapsed Time:  00:00:01
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

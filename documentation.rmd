@@ -31,11 +31,18 @@ body {
 
 # TODO: 
 
-- Run power analysis for each model's interaction term, if significant 
+
+# 2024-10-29: Latent change scores model
+On second thought, I think ricpm is sufficient. 
+- See latent change score model:
+    - https://www.statmodel.com/download/Latent%20change%20score%20modeling%20scripts.pdf
+    - https://thechangelab.stanford.edu/tutorials/growth-modeling/into-latent-change-score-modeling-mplus/
+- Also see papers from JCP on ER 
+
 
 # Think: 
 
-- Only consider suppression?
+- Only consider suppression? No 
 
 # 2024-09-26: Longitudinal 
 

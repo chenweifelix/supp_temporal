@@ -1,0 +1,491 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/31/2024  10:24 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  base_le
+  DATA:
+  FILE = "analysis/sp9-ricpm_base/out/base_le.dat";
+
+  VARIABLE:
+  NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+       t4_overall_life_eval t5_overall_life_eval id_house id_ind;
+   MISSING=.;
+   IDVARIABLE = id_ind; CLUSTER = id_house;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_overall_life_eval@1 t2_overall_life_eval@1 t3_overall_life_eval@1
+  t4_overall_life_eval@1 t5_overall_life_eval@1;
+
+  wy1 BY t1_overall_life_eval@1;
+  wy2 BY t2_overall_life_eval@1;
+  wy3 BY t3_overall_life_eval@1;
+  wy4 BY t4_overall_life_eval@1;
+  wy5 BY t5_overall_life_eval@1;
+
+  t1_overall_life_eval-t5_overall_life_eval@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+  wy4 ON wy3;
+  wy5 ON wy4;
+
+
+
+
+  with ;
+  OUTPUT:
+  stdyx CINTERVAL
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+base_le
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                    5
+Number of independent variables                                  0
+Number of continuous latent variables                            6
+
+Observed dependent variables
+
+  Continuous
+   T1_OVERALL  T2_OVERALL  T3_OVERALL  T4_OVERALL  T5_OVERALL
+
+Continuous latent variables
+   RIY         WY1         WY2         WY3         WY4         WY5
+
+Variables with special functions
+
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  analysis/sp9-ricpm_base/out/base_le.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            17
+     Number of clusters                       4072
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_OVERA      T2_OVERA      T3_OVERA      T4_OVERA      T5_OVERA
+              ________      ________      ________      ________      ________
+ T1_OVERA       1.000
+ T2_OVERA       0.908         0.909
+ T3_OVERA       0.867         0.856         0.868
+ T4_OVERA       0.816         0.803         0.807         0.816
+ T5_OVERA       0.746         0.734         0.737         0.736         0.746
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_OVERALL_LIFE       0.000      -0.559      -3.228    1.30%      -0.773      0.046      0.046
+            4989.000       1.000       0.603       1.682    8.14%       0.046      0.864
+     T2_OVERALL_LIFE       0.000      -0.432      -3.191    0.99%      -0.739      0.079      0.079
+            4534.000       1.000       0.322       1.713    8.38%       0.079      0.896
+     T3_OVERALL_LIFE       0.000      -0.482      -3.308    0.85%      -0.822      0.007      0.007
+            4329.000       1.000       0.410       1.665    9.19%       0.007      0.836
+     T4_OVERALL_LIFE       0.000      -0.568      -3.332    1.01%      -0.838     -0.006     -0.006
+            4071.000       1.000       0.601       1.656    8.72%      -0.006      0.825
+     T5_OVERALL_LIFE       0.000      -0.505      -3.014    1.26%      -0.717      0.048      0.048
+            3723.000       1.000       0.139       1.580    9.62%       0.431      0.814
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       15
+
+Loglikelihood
+
+          H0 Value                      -27688.222
+          H0 Scaling Correction Factor      1.3541
+            for MLR
+          H1 Value                      -27680.569
+          H1 Scaling Correction Factor      1.3428
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   55406.444
+          Bayesian (BIC)                 55504.172
+          Sample-Size Adjusted BIC       55456.507
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                             11.695*
+          Degrees of Freedom                     5
+          P-Value                           0.0392
+          Scaling Correction Factor         1.3088
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.016
+          90 Percent C.I.                    0.003  0.029
+          Probability RMSEA <= .05           1.000
+
+CFI/TLI
+
+          CFI                                0.998
+          TLI                                0.997
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           3983.352
+          Degrees of Freedom                    10
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.012
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_OVERALL         1.000      0.000    999.000    999.000
+    T2_OVERALL         1.000      0.000    999.000    999.000
+    T3_OVERALL         1.000      0.000    999.000    999.000
+    T4_OVERALL         1.000      0.000    999.000    999.000
+    T5_OVERALL         1.000      0.000    999.000    999.000
+
+ WY1      BY
+    T1_OVERALL         1.000      0.000    999.000    999.000
+
+ WY2      BY
+    T2_OVERALL         1.000      0.000    999.000    999.000
+
+ WY3      BY
+    T3_OVERALL         1.000      0.000    999.000    999.000
+
+ WY4      BY
+    T4_OVERALL         1.000      0.000    999.000    999.000
+
+ WY5      BY
+    T5_OVERALL         1.000      0.000    999.000    999.000
+
+ WY2      ON
+    WY1                0.161      0.024      6.609      0.000
+
+ WY3      ON
+    WY2                0.108      0.027      4.078      0.000
+
+ WY4      ON
+    WY3                0.116      0.027      4.343      0.000
+
+ WY5      ON
+    WY4                0.213      0.025      8.372      0.000
+
+ Intercepts
+    T1_OVERALL         0.000      0.015      0.003      0.997
+    T2_OVERALL        -0.013      0.016     -0.824      0.410
+    T3_OVERALL        -0.013      0.016     -0.799      0.424
+    T4_OVERALL        -0.018      0.016     -1.139      0.255
+    T5_OVERALL        -0.026      0.016     -1.600      0.110
+
+ Variances
+    RIY                0.437      0.015     29.276      0.000
+    WY1                0.584      0.020     29.300      0.000
+
+ Residual Variances
+    T1_OVERALL         0.000      0.000    999.000    999.000
+    T2_OVERALL         0.000      0.000    999.000    999.000
+    T3_OVERALL         0.000      0.000    999.000    999.000
+    T4_OVERALL         0.000      0.000    999.000    999.000
+    T5_OVERALL         0.000      0.000    999.000    999.000
+    WY2                0.541      0.018     29.590      0.000
+    WY3                0.552      0.020     27.619      0.000
+    WY4                0.572      0.021     27.421      0.000
+    WY5                0.572      0.019     29.436      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_OVERALL         0.654      0.010     66.719      0.000
+    T2_OVERALL         0.663      0.011     62.734      0.000
+    T3_OVERALL         0.662      0.011     62.473      0.000
+    T4_OVERALL         0.655      0.010     64.197      0.000
+    T5_OVERALL         0.650      0.010     66.279      0.000
+
+ WY1      BY
+    T1_OVERALL         0.756      0.008     89.207      0.000
+
+ WY2      BY
+    T2_OVERALL         0.748      0.009     79.880      0.000
+
+ WY3      BY
+    T3_OVERALL         0.749      0.009     79.877      0.000
+
+ WY4      BY
+    T4_OVERALL         0.755      0.009     85.235      0.000
+
+ WY5      BY
+    T5_OVERALL         0.760      0.008     90.836      0.000
+
+ WY2      ON
+    WY1                0.165      0.024      6.748      0.000
+
+ WY3      ON
+    WY2                0.108      0.026      4.107      0.000
+
+ WY4      ON
+    WY3                0.114      0.026      4.350      0.000
+
+ WY5      ON
+    WY4                0.210      0.025      8.417      0.000
+
+ Intercepts
+    T1_OVERALL         0.000      0.015      0.003      0.997
+    T2_OVERALL        -0.013      0.016     -0.825      0.409
+    T3_OVERALL        -0.013      0.016     -0.801      0.423
+    T4_OVERALL        -0.018      0.016     -1.145      0.252
+    T5_OVERALL        -0.026      0.016     -1.610      0.107
+
+ Variances
+    RIY                1.000      0.000    999.000    999.000
+    WY1                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_OVERALL         0.000    999.000    999.000    999.000
+    T2_OVERALL         0.000    999.000    999.000    999.000
+    T3_OVERALL         0.000    999.000    999.000    999.000
+    T4_OVERALL         0.000    999.000    999.000    999.000
+    T5_OVERALL         0.000    999.000    999.000    999.000
+    WY2                0.973      0.008    120.983      0.000
+    WY3                0.988      0.006    173.144      0.000
+    WY4                0.987      0.006    166.650      0.000
+    WY5                0.956      0.010     91.630      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_OVERA           1.000    999.000    999.000    999.000
+    T2_OVERA           1.000    999.000    999.000    999.000
+    T3_OVERA           1.000    999.000    999.000    999.000
+    T4_OVERA           1.000    999.000    999.000    999.000
+    T5_OVERA           1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    WY2                0.027      0.008      3.374      0.001
+    WY3                0.012      0.006      2.053      0.040
+    WY4                0.013      0.006      2.175      0.030
+    WY5                0.044      0.010      4.209      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.120E+00
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T2_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T3_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T4_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T5_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY1      BY
+    T1_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      BY
+    T2_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY3      BY
+    T3_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY4      BY
+    T4_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY5      BY
+    T5_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      ON
+    WY1              0.098       0.113       0.121       0.161       0.201       0.208       0.223
+
+ WY3      ON
+    WY2              0.040       0.056       0.065       0.108       0.152       0.161       0.177
+
+ WY4      ON
+    WY3              0.047       0.063       0.072       0.116       0.159       0.168       0.184
+
+ WY5      ON
+    WY4              0.147       0.163       0.171       0.213       0.255       0.263       0.278
+
+ Intercepts
+    T1_OVERA        -0.038      -0.029      -0.024       0.000       0.024       0.029       0.038
+    T2_OVERA        -0.053      -0.043      -0.038      -0.013       0.013       0.018       0.027
+    T3_OVERA        -0.053      -0.044      -0.039      -0.013       0.013       0.018       0.028
+    T4_OVERA        -0.060      -0.050      -0.045      -0.018       0.008       0.013       0.023
+    T5_OVERA        -0.069      -0.059      -0.053      -0.026       0.001       0.006       0.016
+
+ Variances
+    RIY              0.398       0.407       0.412       0.437       0.461       0.466       0.475
+    WY1              0.532       0.545       0.551       0.584       0.617       0.623       0.635
+
+ Residual Variances
+    T1_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T2_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T3_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T4_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T5_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    WY2              0.494       0.505       0.511       0.541       0.571       0.577       0.588
+    WY3              0.500       0.513       0.519       0.552       0.585       0.591       0.603
+    WY4              0.518       0.531       0.538       0.572       0.607       0.613       0.626
+    WY5              0.522       0.534       0.540       0.572       0.604       0.610       0.622
+
+
+CONFIDENCE INTERVALS OF STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_OVERALL       0.629       0.635       0.638       0.654       0.670       0.673       0.679
+    T2_OVERALL       0.636       0.643       0.646       0.663       0.681       0.684       0.690
+    T3_OVERALL       0.635       0.642       0.645       0.662       0.680       0.683       0.690
+    T4_OVERALL       0.629       0.635       0.639       0.655       0.672       0.675       0.682
+    T5_OVERALL       0.624       0.630       0.633       0.650       0.666       0.669       0.675
+
+ WY1      BY
+    T1_OVERALL       0.735       0.740       0.742       0.756       0.770       0.773       0.778
+
+ WY2      BY
+    T2_OVERALL       0.724       0.730       0.733       0.748       0.764       0.767       0.773
+
+ WY3      BY
+    T3_OVERALL       0.725       0.731       0.734       0.749       0.765       0.767       0.773
+
+ WY4      BY
+    T4_OVERALL       0.732       0.738       0.741       0.755       0.770       0.773       0.778
+
+ WY5      BY
+    T5_OVERALL       0.739       0.744       0.747       0.760       0.774       0.777       0.782
+
+ WY2      ON
+    WY1              0.102       0.117       0.125       0.165       0.205       0.213       0.228
+
+ WY3      ON
+    WY2              0.040       0.057       0.065       0.108       0.152       0.160       0.176
+
+ WY4      ON
+    WY3              0.046       0.062       0.071       0.114       0.156       0.165       0.181
+
+ WY5      ON
+    WY4              0.145       0.161       0.169       0.210       0.251       0.258       0.274
+
+ Intercepts
+    T1_OVERA        -0.038      -0.029      -0.024       0.000       0.024       0.029       0.038
+    T2_OVERA        -0.053      -0.043      -0.038      -0.013       0.013       0.018       0.027
+    T3_OVERA        -0.053      -0.044      -0.039      -0.013       0.013       0.018       0.028
+    T4_OVERA        -0.059      -0.049      -0.044      -0.018       0.008       0.013       0.023
+    T5_OVERA        -0.067      -0.057      -0.052      -0.026       0.001       0.006       0.016
+
+ Variances
+    RIY              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    WY1              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ Residual Variances
+    T1_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T2_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T3_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T4_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T5_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    WY2              0.952       0.957       0.960       0.973       0.986       0.989       0.994
+    WY3              0.974       0.977       0.979       0.988       0.998       0.999       1.003
+    WY4              0.972       0.976       0.977       0.987       0.997       0.999       1.002
+    WY5              0.929       0.936       0.939       0.956       0.973       0.977       0.983
+
+
+     Beginning Time:  22:24:49
+        Ending Time:  22:24:49
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

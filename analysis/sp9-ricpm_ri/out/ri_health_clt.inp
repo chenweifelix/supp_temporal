@@ -1,0 +1,40 @@
+TITLE:
+ri_health_clt
+DATA:
+FILE = "analysis/sp9-ricpm_ri/out/ri_health_clt.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_health t2_overall_health t3_overall_health t4_overall_health
+     t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind
+     t12_age t12_ses_salary_range t12_gender; 
+ MISSING=.;
+ IDVARIABLE = id_ind; CLUSTER = id_house;
+ANALYSIS:
+ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+MODEL:
+RIy BY t1_overall_health@1 t2_overall_health@1 t3_overall_health@1
+t4_overall_health@1 t5_overall_health@1;
+
+wy1 BY t1_overall_health@1;
+wy2 BY t2_overall_health@1;
+wy3 BY t3_overall_health@1;
+wy4 BY t4_overall_health@1;
+wy5 BY t5_overall_health@1;
+
+t1_overall_health-t5_overall_health@0;
+
+wy2 ON wy1;
+wy3 ON wy2;
+wy4 ON wy3;
+wy5 ON wy4;
+
+RIy ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+
+RIy ON t12_age t12_ses_salary_range t12_gender;
+t12_supp_pos with t12_supp_neg t12_reap_comp t12_age t12_ses_salary_range
+t12_gender; t12_supp_neg with t12_reap_comp t12_age t12_ses_salary_range
+t12_gender; t12_reap_comp with t12_age t12_ses_salary_range t12_gender; with
+t12_age t12_ses_salary_range t12_gender; t12_age with t12_ses_salary_range
+t12_gender; t12_ses_salary_range with t12_gender;
+OUTPUT:
+stdyx CINTERVAL

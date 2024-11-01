@@ -1,0 +1,59 @@
+TITLE:
+LSCM
+DATA:
+FILE = "analysis/func/LSCM_test.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+     t4_overall_life_eval t5_overall_life_eval id_house id_ind; 
+ MISSING=.;
+ 
+USEVARIABLES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+t4_overall_life_eval t5_overall_life_eval id_house id_ind;
+IDVARIABLE = id_ind; CLUSTER = id_house;
+ANALYSIS:
+ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+MODEL:
+!Latent True Scores
+ly1 BY t1_overall_life_eval@1;
+ly2 BY t2_overall_life_eval@1;
+ly3 BY t3_overall_life_eval@1;
+ly4 BY t4_overall_life_eval@1;
+ly5 BY t5_overall_life_eval@1;
+
+[ly1*];
+ly1;
+[ly2-ly5@0];
+ly2-ly5@0;
+
+[t1_overall_life_eval-t5_overall_life_eval@0];
+t1_overall_life_eval-t5_overall_life_eval (sigma2_u);
+
+!Autoregressions
+ly2 ON ly1@1;
+ly3 ON ly2@1;
+ly4 ON ly3@1;
+ly5 ON ly4@1;
+
+!Latent Change Scores
+dy2 BY ly2@1;
+dy3 BY ly3@1;
+dy4 BY ly4@1;
+dy5 BY ly5@1;
+
+[dy2-dy5@0];
+dy2-dy5@0;
+
+!Constant Change Component
+g2 BY dy2-dy5@1;
+g2;
+[g2];
+ly1 WITH g2;
+
+!Proportional Effects
+dy2 ON ly1 (pi);
+dy3 ON ly2 (pi);
+dy4 ON ly3 (pi);
+dy5 ON ly4 (pi);
+OUTPUT:
+STANDARDIZED

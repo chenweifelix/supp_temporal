@@ -32,6 +32,7 @@ tib_soc_emo_support_bin = df_sub_psfd_2012 %>% summarize(soc_emo_support_bin_pro
 tib_soc_emo_support_num = func_desc(df_sub_psfd_2012, "soc_emo_support_num")
 tib_soc_ins_support_bin = df_sub_psfd_2012 %>% summarize(soc_ins_support_bin_prop = mean(soc_ins_support_bin, na.rm = T), yes = sum(soc_ins_support_bin, na.rm = T), valid_n = sum(!is.na(soc_ins_support_bin)))
 tib_soc_ins_support_num = func_desc(df_sub_psfd_2012, "soc_ins_support_num")
+df_sub_psfd_2012 %>% select(soc_emo_support_num, soc_ins_support_num) %>% cor_test()
 
 tib_trust_taken_advan = df_sub_psfd_2012 %>% func_desc("trust_taken_advan")
 tib_trust_no_care = df_sub_psfd_2012 %>% func_desc("trust_no_care")

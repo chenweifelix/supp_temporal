@@ -1,0 +1,47 @@
+TITLE:
+ri_emo_age
+DATA:
+FILE = "analysis/sp9-ricpm_ri/out/ri_emo_age.dat";
+ 
+VARIABLE:
+NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+     t12_reap_comp id_house id_ind age; 
+ MISSING=.;
+ 
+USEVARIABLES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos
+t12_supp_neg t12_reap_comp id_house id_ind age SupPos_age SupNeg_age Reap_age;
+IDVARIABLE = id_ind; CLUSTER = id_house;
+DEFINE:
+SupPos_age= t12_supp_pos*age;SupNeg_age= t12_supp_neg*age;Reap_age=
+t12_reap_comp*age;
+ANALYSIS:
+ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+MODEL:
+RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+wy1 BY t1_emo_wb_comp@1;
+wy2 BY t2_emo_wb_comp@1;
+wy3 BY t3_emo_wb_comp@1;
+
+t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+wy2 ON wy1;
+wy3 ON wy2;
+
+RIy ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+
+
+RIy ON age;
+RIy ON SupPos_age SupNeg_age Reap_age (m1-m3);
+t12_supp_pos with t12_supp_neg t12_reap_comp age SupPos_age SupNeg_age
+Reap_age; t12_supp_neg with t12_reap_comp age SupPos_age SupNeg_age Reap_age;
+t12_reap_comp with age SupPos_age SupNeg_age Reap_age; age with SupPos_age
+SupNeg_age Reap_age;
+MODEL CONSTRAINT:
+NEW(LOW_M MED_M HIGH_M LO_SPE MED_SPE HI_SPE LO_SNE MED_SNE HI_SNE LO_REAP
+MED_REAP HI_REAP);LOW_M = -1; MED_M = 0; HIGH_M = 1;LO_SPE = b1 + m1*LOW_M;
+MED_SPE = b1 + m1*MED_M; HI_SPE = b1 + m1*HIGH_M;LO_SNE = b2 + m2*LOW_M; MED_SNE
+= b2 + m2*MED_M; HI_SNE = b2 + m2*HIGH_M;LO_REAP = b3 + m3*LOW_M; MED_REAP = b3
++ m3*MED_M; HI_REAP = b3 + m3*HIGH_M;
+OUTPUT:
+stdyx CINTERVAL

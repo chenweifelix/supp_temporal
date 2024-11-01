@@ -1,5 +1,4 @@
-rm(list = ls())
-
+#rm(list = ls())
 library(tidyverse)
 library(huxtable)
 library(MplusAutomation)
@@ -19,9 +18,10 @@ data =
       select(-starts_with("t22")) 
 colnames(data)[1:3] = str_remove(colnames(data)[1:3], "t[1-2][0-8]") %>% str_c(str_c("t", c(1:3)), .)
 colnames(data)
+data = data %>% mutate(t12_gender = t12_gender + 1)
 #z_data = data %>% transmute(across(everything(), \(x) scale(x, scale = T) %>% as.numeric()))
 # Model ---- 
 source("analysis/func/F_RICPM.R")
 
 F_RICMP(data, c(var_x1, var_x2, var_x3), var_y, y_waves = 3, cov = cov,
-        path = "sp9-ricpm_change", mod_type = "resid", dv_short = "emo_clt", standardize = T)
+        path = "sp9-ricpm_change", mod_type = "resid", dv_short = "emo_clt", standardize = F)

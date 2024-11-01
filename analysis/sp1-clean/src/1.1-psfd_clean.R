@@ -329,6 +329,9 @@ df_sub_merge_long %>% filter(wave == "2012") %>% select(overall_happy, overall_g
 df_sub_merge_long %>% filter(wave == "2020") %>% select(overall_happy, overall_goodlife) %>% cor_test()
 df_sub_merge_long = df_sub_merge_long %>% mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T))
 
+df_sub_merge_long %>% filter(wave == "2012") %>% select(supp_neg, supp_pos) %>% cor_test()
+
+
 df_sub_merge_long %>% filter(wave == "2012") %>% select(reap_upreg_pos, reap_downreg_neg, reap_gen) %>% psych::alpha()
 df_sub_merge_long %>% filter(wave == "2020") %>% select(reap_upreg_pos, reap_downreg_neg, reap_gen) %>% psych::alpha()
 df_sub_merge_long = df_sub_merge_long %>% mutate(reap_comp = rowMeans(select(., contains("reap")), na.rm = T))

@@ -1,0 +1,54 @@
+TITLE:
+ri_le_income
+DATA:
+FILE = "analysis/sp9-ricpm_ri/out/ri_le_income.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+     t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+     t12_reap_comp id_house id_ind income; 
+ MISSING=.;
+ 
+USEVARIABLES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+t12_reap_comp id_house id_ind income SupPos_income SupNeg_income Reap_income;
+IDVARIABLE = id_ind; CLUSTER = id_house;
+DEFINE:
+SupPos_income= t12_supp_pos*income;SupNeg_income=
+t12_supp_neg*income;Reap_income= t12_reap_comp*income;
+ANALYSIS:
+ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+MODEL:
+RIy BY t1_overall_life_eval@1 t2_overall_life_eval@1 t3_overall_life_eval@1
+t4_overall_life_eval@1 t5_overall_life_eval@1;
+
+wy1 BY t1_overall_life_eval@1;
+wy2 BY t2_overall_life_eval@1;
+wy3 BY t3_overall_life_eval@1;
+wy4 BY t4_overall_life_eval@1;
+wy5 BY t5_overall_life_eval@1;
+
+t1_overall_life_eval-t5_overall_life_eval@0;
+
+wy2 ON wy1;
+wy3 ON wy2;
+wy4 ON wy3;
+wy5 ON wy4;
+
+RIy ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+
+
+RIy ON income;
+RIy ON SupPos_income SupNeg_income Reap_income (m1-m3);
+t12_supp_pos with t12_supp_neg t12_reap_comp income SupPos_income SupNeg_income
+Reap_income; t12_supp_neg with t12_reap_comp income SupPos_income SupNeg_income
+Reap_income; t12_reap_comp with income SupPos_income SupNeg_income Reap_income;
+income with SupPos_income SupNeg_income Reap_income;
+MODEL CONSTRAINT:
+NEW(LOW_M MED_M HIGH_M LO_SPE MED_SPE HI_SPE LO_SNE MED_SNE HI_SNE LO_REAP
+MED_REAP HI_REAP);LOW_M = -1; MED_M = 0; HIGH_M = 1;LO_SPE = b1 + m1*LOW_M;
+MED_SPE = b1 + m1*MED_M; HI_SPE = b1 + m1*HIGH_M;LO_SNE = b2 + m2*LOW_M; MED_SNE
+= b2 + m2*MED_M; HI_SNE = b2 + m2*HIGH_M;LO_REAP = b3 + m3*LOW_M; MED_REAP = b3
++ m3*MED_M; HI_REAP = b3 + m3*HIGH_M;
+OUTPUT:
+stdyx CINTERVAL

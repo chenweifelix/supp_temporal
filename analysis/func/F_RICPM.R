@@ -1,4 +1,4 @@
-F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod_type = NULL, dv_short = NULL, modx = NA_character_, standardize = T){
+F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod_type = NULL, dv_short = NULL, modx = NA_character_, standardize = T, base = F){
 
     if (standardize){
         data = data %>% mutate(across(c(everything(), -id_house, -id_ind), \(x) scale(x, scale = T) %>% as.numeric())) 
@@ -35,7 +35,22 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
         }else if (mod_type == "ri"){
         dv = "RIy"}
 
-    mod_effects = str_c(dv, " ON ", str_c(var_xs, collapse = " ") , ";")
+    if (base == F){ # Not a base model (including predictors)
+        mod_effects = str_c(dv, " ON ", str_c(var_xs, collapse = " "))
+        if (mod_type == "resid"){ # label effects 
+            if (y_waves == 5){
+                mod_effects = str_c(mod_effects, " (b1-b15)") 
+            }else if (y_waves == 3){
+                mod_effects = str_c(mod_effects, " (b1-b9)") 
+            }
+        }else{
+            mod_effects = str_c(mod_effects, " (b1-b3)") 
+        }
+
+        mod_effects = str_c(mod_effects , ";")
+    }else{
+        mod_effects = " "
+    }
 
     if (length(cov) > 0){
         mod_cov = str_c(dv, " ON ", str_c(cov, collapse = " ") , ";")
@@ -48,8 +63,11 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
     mod_combine = mod_combine %>% str_wrap(width = 80)
     str_mod = str_c(mod_combine, collapse = "\n")
     # Title 
-    str_title = str_c(mod_type, "_", dv_short)
-
+    if (base){
+        str_title = str_c("base_", dv_short)
+    }else{
+        str_title = str_c(mod_type, "_", dv_short)
+    }
     # Output parameters 
     str_output = "stdyx CINTERVAL"
 
@@ -65,16 +83,21 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
                 str_int_reap = str_c("Reap_", str_remove(modx, "t12_"))
             }}
         str_int_all = str_c(str_int_pos, str_int_neg, str_int_reap, sep = " ")
-        mod_interaction = str_c(dv, " ON ", str_int_all , ";")
+        if (mod_type == "resid" & y_waves == 5){
+            mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m15);")
+        }else if (mod_type == "resid" & y_waves == 3){
+            mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m9);")
+        }else{
+            mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m3);")
+        }
         str_mod = str_c(str_mod, "\n", mod_modx, "\n", mod_interaction)
         str_title = str_c(str_title, "_", str_remove(modx, "t12_"))
-    }
-    else {
+    }else {
         str_int_all = " "
     }
 
     # Paths
-    str_inp_path = str_c("analysis/", path, "/src/mplus/", str_title, ".inp")
+    str_inp_path = str_c("analysis/", path, "/out/", str_title, ".inp")
     str_out_path = str_replace(str_inp_path, ".inp", ".out")
 
     str_var_para = "IDVARIABLE = id_ind; CLUSTER = id_house;"
@@ -83,14 +106,49 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
         str_var_para = str_c("\n", str_var_para_usev, "\n", str_var_para)
     } 
     if (!is.na(modx)){
-        str_var_para_define_pos_age = str_c("SupPos_age = ", str_c(str_subset(var_xs, "pos"), "*", modx),";")
-        str_var_para_define_neg_age = str_c("SupNeg_age = ", str_c(str_subset(var_xs, "neg"), "*", modx),";")
-        str_var_para_define_reap_age = str_c("Reap_age = ", str_c(str_subset(var_xs, "reap"), "*", modx),";")
-        str_var_para_define = str_c(str_var_para_define_pos_age, " ", str_var_para_define_neg_age, " ", str_var_para_define_reap_age)
+        str_var_para_define_pos_modx = str_c(str_c("SupPos_", modx), "= ", str_c(str_subset(var_xs, "pos"), "*", modx),";")
+        str_var_para_define_neg_modx = str_c(str_c("SupNeg_", modx), "= ", str_c(str_subset(var_xs, "neg"), "*", modx),";")
+        str_var_para_define_reap_modx = str_c(str_c("Reap_", modx), "= ", str_c(str_subset(var_xs, "reap"), "*", modx),";")
+        str_var_para_define = str_c(str_var_para_define_pos_modx, str_var_para_define_neg_modx, str_var_para_define_reap_modx)
         str_var_para_define = str_wrap(str_var_para_define, width = 80)
+        
+        # Simple slopes
+        str_model_constraint_new_m = "NEW(LOW_M MED_M HIGH_M " 
+        if (mod_type == "ri"){
+            str_model_constraint_new_sim_slopes  = "LO_SPE MED_SPE HI_SPE LO_SNE MED_SNE HI_SNE LO_REAP MED_REAP HI_REAP);"
+
+            str_model_constraint_spe = "LO_SPE = b1 + m1*LOW_M; MED_SPE = b1 + m1*MED_M; HI_SPE = b1 + m1*HIGH_M;"
+            str_model_constraint_sne = "LO_SNE = b2 + m2*LOW_M; MED_SNE = b2 + m2*MED_M; HI_SNE = b2 + m2*HIGH_M;"
+            str_model_constraint_reap = "LO_REAP = b3 + m3*LOW_M; MED_REAP = b3 + m3*MED_M; HI_REAP = b3 + m3*HIGH_M;"
+            str_model_constraint_all_er = str_c(str_model_constraint_spe, str_model_constraint_sne, str_model_constraint_reap)
+
+        }else if (mod_type == "resid") {
+            SPE = str_c(c("L", "M", "H"), "SPE", sep = "_") %>% rep(each = y_waves) %>% str_c(str_c("W", rep(1:y_waves, 3)))
+            SPE_L = SPE %>% str_subset("L_") %>% str_c(str_c(" = b", seq(1, y_waves*3, 3), " + m", seq(1, y_waves*3, 3), "*LOW_M;"))
+            SPE_M = SPE %>% str_subset("M_") %>% str_c(str_c(" = b", seq(1, y_waves*3, 3), " + m", seq(1, y_waves*3, 3), "*MED_M;"))
+            SPE_H = SPE %>% str_subset("H_") %>% str_c(str_c(" = b", seq(1, y_waves*3, 3), " + m", seq(1, y_waves*3, 3), "*HIGH_M;"))
+            SNE = str_c(c("L", "M", "H"), "SNE", sep = "_") %>% rep(each = y_waves) %>% str_c(str_c("W", rep(1:y_waves, 3)))
+            SNE_L = SNE %>% str_subset("L_") %>% str_c(str_c(" = b", seq(2, y_waves*3, 3), " + m", seq(2, y_waves*3, 3), "*LOW_M;"))
+            SNE_M = SNE %>% str_subset("M_") %>% str_c(str_c(" = b", seq(2, y_waves*3, 3), " + m", seq(2, y_waves*3, 3), "*MED_M;"))
+            SNE_H = SNE %>% str_subset("H_") %>% str_c(str_c(" = b", seq(2, y_waves*3, 3), " + m", seq(2, y_waves*3, 3), "*HIGH_M;"))
+            REAP = str_c(c("L", "M", "H"), "REAP", sep = "_") %>% rep(each = y_waves) %>% str_c(str_c("W", rep(1:y_waves, 3)))
+            REAP_L = REAP %>% str_subset("L_") %>% str_c(str_c(" = b", seq(3, y_waves*3, 3), " + m", seq(3, y_waves*3, 3), "*LOW_M;"))
+            REAP_M = REAP %>% str_subset("M_") %>% str_c(str_c(" = b", seq(3, y_waves*3, 3), " + m", seq(3, y_waves*3, 3), "*MED_M;"))
+            REAP_H = REAP %>% str_subset("H_") %>% str_c(str_c(" = b", seq(3, y_waves*3, 3), " + m", seq(3, y_waves*3, 3), "*HIGH_M;"))
+            str_model_constraint_new_sim_slopes = str_c(str_c(SPE, collapse = " "), str_c(SNE, collapse = " "), str_c(REAP, collapse = " "), sep = " ") %>% str_c(");") 
+            str_model_constraint_all_er = str_c(SPE_L, SPE_M, SPE_H, SNE_L, SNE_M, SNE_H, REAP_L, REAP_M, REAP_H, collapse = " ") 
+            
+        }
+        str_model_constraint_new = str_c(str_model_constraint_new_m, str_model_constraint_new_sim_slopes)
+        
+        str_model_constraint_m_levels = "LOW_M = -1; MED_M = 0; HIGH_M = 1;"
+                
+        str_model_constraint = str_c(str_model_constraint_new, str_model_constraint_m_levels, str_model_constraint_all_er)
+        str_model_constraint = str_wrap(str_model_constraint, width = 80)
     } else {
         str_var_para_define = " "
         modx = NULL
+        str_model_constraint = " "
     }
 
     str_corr = ""
@@ -112,6 +170,7 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
             VARIABLE = str_var_para, 
             ANALYSIS = "ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;", 
             DEFINE = str_var_para_define,
+            MODELCONSTRAINT = str_model_constraint,
             OUTPUT = str_output)
 
     mod_fit = mplusModeler(mod_obj,
@@ -126,7 +185,7 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
     return(mod_out)
 }
 
-# # Test 
+# Test 
 # path = "sp9-ricpm_change"
 # mod_type = "resid"
 # dv_short = "LE"
@@ -135,5 +194,7 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
 # modx = "t12_age"
 # y_waves = 5
 # cov = c()
-# cat(str_mod)
+# base = F
+# standardize = T
+#cat(str_mod)
 

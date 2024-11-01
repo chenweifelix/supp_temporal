@@ -1,0 +1,41 @@
+!Latent True Scores
+    ly1 BY y_obs1@1;
+    ly2 BY y_obs2@1;
+    ly3 BY y_obs3@1;
+    ly4 BY y_obs4@1;
+    ly5 BY y_obs5@1;
+
+    [ly1*];
+    ly1;
+    [ly2-ly5@0];
+    ly2-ly5@0; 
+       
+    [y_obs1-y_obs5@0];
+    y_obs1-y_obs5 (sigma2_u);
+
+!Autoregressions
+    ly2 ON ly1@1;
+    ly3 ON ly2@1;
+    ly4 ON ly3@1;
+    ly5 ON ly4@1;
+
+!Latent Change Scores
+    dy2 BY ly2@1;
+    dy3 BY ly3@1;
+    dy4 BY ly4@1;
+    dy5 BY ly5@1;
+
+    [dy2-dy5@0];
+    dy2-dy5@0; 
+       
+!Constant Change Component
+    g2 BY dy2-dy5@1; 
+    g2;
+    [g2];
+    ly1 WITH g2;
+
+!Proportional Effects
+    dy2 ON ly1 (pi);
+    dy3 ON ly2 (pi);
+    dy4 ON ly3 (pi);
+    dy5 ON ly4 (pi);
