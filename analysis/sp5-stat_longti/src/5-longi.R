@@ -224,6 +224,19 @@ summaryh(mod_emo_supp_t18)
 ### Residuals -----
 mod_resid_emo_supp_18 = lmer(z_t18_soc_emo_support_num ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_soc_emo_support_num + (1|id_house), data = df_sub_psfd_wide)
 summaryh(mod_resid_emo_supp_18)
+#### Cov indcluded 
+mod_resid_emo_supp_18_cov = lmer(z_t18_soc_emo_support_num ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_soc_emo_support_num + t12_gender + z_t12_age + z_t12_ses_salary_range + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_emo_supp_18_cov)
+#### Moderation 
+mod_resid_emo_supp_18_gender = lmer(z_t18_soc_emo_support_num ~ z_t12_supp_pos*t12_gender + z_t12_supp_neg*t12_gender + z_t12_reap_comp*t12_gender + z_t12_soc_emo_support_num + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_emo_supp_18_gender)
+mod_resid_emo_supp_18_age = lmer(z_t18_soc_emo_support_num ~ z_t12_supp_pos*z_t12_age + z_t12_supp_neg*z_t12_age + z_t12_reap_comp*z_t12_age + z_t12_soc_emo_support_num + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_emo_supp_18_age)
+test(emtrends(mod_resid_emo_supp_18_age, ~z_t12_age, var = "z_t12_reap_comp", at = list(z_t12_age = c(-1, 0, 1)), pbkrtest.limit = 4000))
+
+mod_resid_emo_supp_18_inc = lmer(z_t18_soc_emo_support_num ~ z_t12_supp_pos*z_t12_ses_salary_range + z_t12_supp_neg*z_t12_ses_salary_range + z_t12_reap_comp*z_t12_ses_salary_range + z_t12_soc_emo_support_num + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_emo_supp_18_inc)
+
 
 ## Instrumental Support -----
 ### Simple multiple regression -----
@@ -235,6 +248,16 @@ summaryh(mod_ins_supp_t18)
 ### Residuals -----
 mod_resid_ins_supp_18 = lmer(z_t18_soc_ins_support_num ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_soc_ins_support_num + (1|id_house), data = df_sub_psfd_wide)
 summaryh(mod_resid_ins_supp_18)
+#### Cov indcluded
+mod_resid_ins_supp_18_cov = lmer(z_t18_soc_ins_support_num ~ z_t12_supp_pos + z_t12_supp_neg + z_t12_reap_comp + z_t12_soc_ins_support_num + t12_gender + z_t12_age + z_t12_ses_salary_range + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_ins_supp_18_cov)
+#### Moderation
+mod_resid_ins_supp_18_gender = lmer(z_t18_soc_ins_support_num ~ z_t12_supp_pos*t12_gender + z_t12_supp_neg*t12_gender + z_t12_reap_comp*t12_gender + z_t12_soc_ins_support_num + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_ins_supp_18_gender)
+mod_resid_ins_supp_18_age = lmer(z_t18_soc_ins_support_num ~ z_t12_supp_pos*z_t12_age + z_t12_supp_neg*z_t12_age + z_t12_reap_comp*z_t12_age + z_t12_soc_ins_support_num + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_ins_supp_18_age)
+mod_resid_ins_supp_18_inc = lmer(z_t18_soc_ins_support_num ~ z_t12_supp_pos*z_t12_ses_salary_range + z_t12_supp_neg*z_t12_ses_salary_range + z_t12_reap_comp*z_t12_ses_salary_range + z_t12_soc_ins_support_num + (1|id_house), data = df_sub_psfd_wide)
+summaryh(mod_resid_ins_supp_18_inc)
 
 # Desc stats -----
 

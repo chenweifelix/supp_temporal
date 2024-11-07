@@ -18,6 +18,7 @@ func_desc = function(df, var){
 tib_age = func_desc(df_sub_psfd_2012, "age")
 tib_ses_sub = func_desc(df_sub_psfd_2012, "ses_sub")
 tib_ses_salary_range = func_desc(df_sub_psfd_2012, "ses_salary_range")
+df_sub_psfd_2012$ses_salary_range %>% median(na.rm = T)
 tib_ses_edu = func_desc(df_sub_psfd_2012, "ses_edu")
 
 tib_supp_pos = func_desc(df_sub_psfd_2012, "supp_pos")
