@@ -103,7 +103,7 @@ plt_resid =
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
     scale_y_continuous(breaks = seq(-.2, .35, .05), limits = c(-.2, .368), labels = function(x) round(x, 2) %>% as.character()) + 
     scale_x_discrete(position = "top", labels = c("2012", "2014", "2016", "2018", "2020")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
+    scale_color_manual(name = "ER measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
     labs(shape = "WB indicies") + 
     guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
 plt_resid
@@ -143,7 +143,7 @@ plt_ri =
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
     scale_y_continuous(breaks = seq(-.2, .30, .05), limits = c(-.17, .30), labels = function(x) round(x, 2) %>% as.character()) + 
     scale_x_discrete(position = "bottom", labels = c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
+    scale_color_manual(name = "ER measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
     labs(shape = "WB indicies") + 
     guides(shape = guide_legend(order = 2))
 
@@ -156,7 +156,61 @@ ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ripm.pd
 #ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ricpm.pdf", width = 23, height = 14, dpi = 1200)
 #ggsave(plt_ri, filename = "./analysis/z_org_results/out/plt_ri_ricpm.pdf", width = 23, height = 14, dpi = 1200)
 
+# Social well-being 
+library(lme4)
+mod_soc_supp_emo = read_rds("./analysis/sp5-stat_longti/out/mod_resid_emo_supp_18.rds")
+summary_tab = summary(mod_soc_supp_emo)
+tab_soc_supp_emo_ci = confint(mod_soc_supp_emo)
+tab_soc_supp_emo_ci = tab_soc_supp_emo_ci %>% 
+    as_tibble(rownames = "rowname") %>% 
+    slice(-c(1:3, 7)) %>% 
+    rename(low2.5 = 2, up2.5 = 3, term = "rowname") %>%
+    mutate(est = summary_tab$coefficients[2:4, 1], dv = "Emotional support")
 
+mod_soc_supp_ins = read_rds("./analysis/sp5-stat_longti/out/mod_resid_ins_supp_18.rds")
+summary_tab = summary(mod_soc_supp_ins)
+tab_soc_supp_ins_ci = confint(mod_soc_supp_ins)
+tab_soc_supp_ins_ci = tab_soc_supp_ins_ci %>% 
+    as_tibble(rownames = "rowname") %>% 
+    slice(-c(1:3, 7)) %>% 
+    rename(low2.5 = 2, up2.5 = 3, term = "rowname") %>%
+    mutate(est = summary_tab$coefficients[2:4, 1], dv = "Instrumental support")
+
+df_plt_resid_reg = 
+    bind_rows(tab_soc_supp_emo_ci, tab_soc_supp_ins_ci) %>% 
+    mutate(term = factor(term, levels = c("z_t12_reap_comp", "z_t12_supp_pos", "z_t12_supp_neg"))) %>% 
+    mutate(dv = factor(dv, levels = c("Emotional support", "Instrumental support")))
+
+
+plt_resid_reg =
+    df_plt_resid_reg %>% 
+    ggplot(aes(x=term, y=est, color=term, shape = dv)) + 
+    geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
+    geom_hline(yintercept = seq(-.15, .30, .05), color = "gray90", alpha = .8) +
+    geom_vline(xintercept = c(1.5, 2.5), color = "gray70", linetype = "longdash") +
+    geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
+    theme_blank() +
+    xlab("") + ylab(TeX("$\\beta$")) + ggtitle("Changes in social well-being") +
+    theme(
+        axis.title = element_text(size = 22, color = "black"),
+        axis.text.y = element_text(size = 18, color = "black"), 
+        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
+        legend.text = element_text(size = 18),
+        legend.title = element_text(size = 18, face = "bold"),
+        legend.position = "top", legend.box = "vertical", 
+        plot.title = element_text(size = 24, color = "black", face = "bold", hjust = .5, vjust = .5)
+    ) +
+    scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
+    scale_y_continuous(breaks = seq(-.2, .30, .05), limits = c(-.17, .30), labels = function(x) round(x, 2) %>% as.character()) + 
+    scale_x_discrete(position = "bottom", labels = c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) +
+    scale_shape_manual(values = c(21, 22)) +
+    scale_color_manual(name = "ER measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
+    labs(shape = "Social WB facets") + 
+    guides(shape = guide_legend(order = 2))
+plt_resid_reg
+ggsave(plt_resid_reg, filename = "./analysis/z_org_results/out/plt_resid_reg.pdf", width = 18, height = 10, dpi = 1200)
+# Archive ----
+# Other plots 
 ## Including cov -----
 ### Obs -----
 df_plt_obs_clt = 
@@ -188,7 +242,7 @@ plt_obs_clt =
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
     scale_y_continuous(breaks = seq(-.2, .3, .05), limits = c(-.2, .3), labels = function(x) round(x, 2) %>% as.character()) + 
     scale_x_discrete(position = "top", labels = c("2014 (observed values)", "2016 (observed values)", "2018 (observed values)", "2020 (observed values)")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
+    scale_color_manual(name = "ER measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
     labs(shape = "WB indicies") + 
     guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
 
@@ -222,7 +276,7 @@ plt_resid_clt =
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
     scale_y_continuous(breaks = seq(-.25, .3, .05), limits = c(-.25, .3), labels = function(x) round(x, 2) %>% as.character()) + 
     scale_x_discrete(position = "top", labels = c("2014 (controlled for DV at t-1)", "2016 (controlled for DV at t-1)", "2018 (controlled for DV at t-1)", "2020 (controlled for DV at t-1)")) +
-    scale_color_manual(name = "ER measured at 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
+    scale_color_manual(name = "ER measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Pro-hedonic reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
     labs(shape = "WB indicies") + 
     guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
 
