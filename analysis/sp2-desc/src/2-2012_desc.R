@@ -1,5 +1,6 @@
 # load libraries
 library(tidyverse)
+library(rstatix)
 # load data
 df_sub_psfd_2012 = read_csv("./analysis/sp1-clean/out/psdf_sub_2012.csv")
 vec_colnames = colnames(df_sub_psfd_2012)
@@ -54,3 +55,95 @@ list_desc = mget(c("tib_gender", "tib_age",
 list_desc %>% write_rds("./analysis/sp2-desc/out/1.2-2012_desc.rds")
 df_sub_psfd_2012 = write_csv(df_sub_psfd_2012, "./analysis/sp2-desc/out/1.2-2012_desc.csv")
 
+# Plot 
+library(gghalves)
+library(ggpubr)
+# Gender 
+df_plt_gender = 
+    df_sub_psfd_2012 %>% 
+    select(gender, reap_comp, supp_pos, supp_neg) %>% 
+    pivot_longer(cols = c(reap_comp, supp_pos, supp_neg), names_to = "strategy", values_to = "value") %>% 
+    mutate(gender = factor(gender, levels = c(0, 1)), 
+          strategy = factor(strategy, levels = c("reap_comp", "supp_pos", "supp_neg"))) %>% 
+    mutate(gender = plyr::mapvalues(gender, from = c(0, 1), to = c("Female", "Male")), 
+          strategy = plyr::mapvalues(strategy, from = c("reap_comp", "supp_pos", "supp_neg"), to = c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")))
+
+plt_gender = 
+    df_plt_gender %>% 
+    ggplot(aes(x = strategy, y = value, fill = strategy, shape = gender)) + 
+    geom_half_violin(data = subset(df_plt_gender, gender == "Male"), aes(fill = strategy), position = position_nudge(x = 0.1), side = "r", alpha = 0.4, bw = 0.5) + 
+    geom_half_violin(data = subset(df_plt_gender, gender == "Female"),aes(fill = strategy), position = position_nudge(x = -0.1), side = "l", alpha = 0.4, bw = 0.5) + 
+    stat_summary(aes(group = gender), fun = "mean", geom = "point", position = position_dodge(width = .2), size = 6.5) +
+    theme_minimal() +
+    xlab("") + ylab("Value") +
+    theme(
+        axis.title = element_text(size = 22, color = "black"),
+        axis.text.y = element_text(size = 18, color = "black"), 
+        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
+        legend.text = element_text(size = 18),
+        legend.title = element_text(size = 18, face = "bold"),
+        legend.position = "top", legend.box = "vertical"
+    ) + 
+    scale_y_continuous(n.breaks = 7, limits = c(1, 7)) +
+    scale_shape(name = " ", breaks = c("Female", "Male")) + 
+    scale_fill_manual(name = " ", values = c("#DF8F44FF", "#7601bee7", "#80796BFF")) +
+    guides(fill = "none")
+plt_gender
+# Age 
+df_plt_age = 
+    df_sub_psfd_2012 %>% 
+    select(age, reap_comp, supp_pos, supp_neg) %>% 
+    pivot_longer(cols = c(reap_comp, supp_pos, supp_neg), names_to = "strategy", values_to = "value") %>% 
+    mutate(strategy = factor(strategy, levels = c("reap_comp", "supp_pos", "supp_neg"))) %>% 
+    mutate(strategy = plyr::mapvalues(strategy, from = c("reap_comp", "supp_pos", "supp_neg"), to = c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")))
+
+plt_age = 
+    df_plt_age %>% 
+    ggplot(aes(x = age, y = value, color = strategy)) +
+    geom_smooth(method = "lm", se = T, size = 1.2) + 
+    xlab("Age") + ylab("Value") +
+    theme_minimal() +
+    theme(
+        axis.title = element_text(size = 22, color = "black"),
+        axis.text.y = element_text(size = 18, color = "black"), 
+        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
+        legend.text = element_text(size = 18),
+        legend.title = element_text(size = 18, face = "bold"),
+        legend.position = "top", legend.box = "vertical"
+    ) + 
+    scale_y_continuous(n.breaks = 7, limits = c(1, 7)) +
+    scale_x_continuous(breaks = seq(25, 75, 10), limits = c(25, 76)) +
+    scale_color_manual(name = " ", values = c("#DF8F44FF", "#7601bee7", "#80796BFF")) 
+
+# Income 
+df_plt_income = 
+    df_sub_psfd_2012 %>% 
+    select(ses_salary_range, reap_comp, supp_pos, supp_neg) %>% 
+    pivot_longer(cols = c(reap_comp, supp_pos, supp_neg), names_to = "strategy", values_to = "value") %>% 
+    mutate(strategy = factor(strategy, levels = c("reap_comp", "supp_pos", "supp_neg"))) %>% 
+    mutate(strategy = plyr::mapvalues(strategy, from = c("reap_comp", "supp_pos", "supp_neg"), to = c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")))
+
+plt_income =
+    df_plt_income %>% 
+    ggplot(aes(x = ses_salary_range, y = value, color = strategy)) +
+    geom_smooth(method = "lm", se = T, size = 1.2) + 
+    xlab("Income") + ylab("Value") +
+    theme_minimal() +
+    theme(
+        axis.title.x = element_text(size = 22, color = "black"),
+        axis.title.y = element_blank(),
+        axis.text.y = element_text(size = 18, color = "black"), 
+        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
+        legend.text = element_text(size = 18),
+        legend.title = element_text(size = 18, face = "bold"),
+        legend.position = "top", legend.box = "vertical"
+    ) + 
+    scale_y_continuous(n.breaks = 7, limits = c(1, 7)) +
+    scale_x_continuous(breaks = seq(0, 25, 5), limits = c(0, 23)) +
+    scale_color_manual(name = " ", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"))
+plt_income
+
+
+plt_combine_reg = ggarrange(plt_age, plt_income, ncol = 2, common.legend = T)
+plt_combine_all = ggarrange(plt_gender, plt_combine_reg, nrow = 2)
+ggsave(plt_combine_all, filename = "./analysis/sp2-desc/out/plt_demographics_er.pdf", width = 20, height = 14, dpi = 1200)
