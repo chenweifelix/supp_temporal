@@ -1,0 +1,45 @@
+TITLE:
+LSCM-constant_change
+DATA:
+FILE = "analysis/func/LSCM_basic.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+     t4_overall_life_eval t5_overall_life_eval id_house id_ind; 
+ MISSING=.;
+ 
+USEVARIABLES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+t4_overall_life_eval t5_overall_life_eval id_house id_ind;
+IDVARIABLE = id_ind; CLUSTER = id_house;
+ANALYSIS:
+ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+MODEL:
+y1 BY t1_overall_life_eval@1;
+y2 BY t2_overall_life_eval@1;
+y3 BY t3_overall_life_eval@1;
+y4 BY t4_overall_life_eval@1;
+y5 BY t5_overall_life_eval@1;
+[t1_overall_life_eval-t5_overall_life_eval@0];
+t1_overall_life_eval-t5_overall_life_eval;
+y1-y5@0;
+[y1-y5@0];
+yd2 BY y2@1;
+yd3 BY y3@1;
+yd4 BY y4@1;
+yd5 BY y5@1;
+[yd2-yd5@0];
+yd2-yd5@0;
+y2 ON y1@1;
+y3 ON y2@1;
+y4 ON y3@1;
+y5 ON y4@1;
+yd2 ON y1(b);
+yd3 ON y2(b);
+yd4 ON y3(b);
+yd5 ON y4(b);
+gy BY yd2-yd5@1;
+[gy]; gy;
+ix BY y1@1;
+[ix]; ix;
+OUTPUT:
+STANDARDIZED
