@@ -67,6 +67,21 @@ tab_ricpm_emo_resid_ci = ricpm_emo_resid$parameters[[5]] %>% filter(str_starts(p
 
 # Plot -----
 ## Original model -----
+## original plot size parameters 
+axis_title = 22
+axis_text_x = 20
+axis_text_y = 18
+legend_text = 18
+legend_title = 18
+plot_title = 24 
+## plot font size parameters for SAS -
+sas_axis_title = 35
+sas_axis_text_x = 33
+sas_axis_text_y = 30
+sas_legend_text = 30
+sas_legend_title = 30
+sas_plot_title = 38
+
 ### Resid -----
 df_plt_resid = 
     bind_rows(
@@ -92,19 +107,19 @@ plt_resid =
     theme_blank() +
     xlab("") + ylab(TeX("$\\beta$")) + ggtitle("Within-person changes of well-being") +
     theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
+        axis.title = element_text(size = sas_axis_title, color = "black"),
+        axis.text.y = element_text(size = sas_axis_text_y, color = "black"), 
+        axis.text.x = element_text(size = sas_axis_text_x, face = "bold", color = "black"),
+        legend.text = element_text(size = sas_legend_text),
+        legend.title = element_text(size = sas_legend_title, face = "bold"),
         legend.position = "top", legend.box = "vertical", 
-        plot.title = element_text(size = 24, color = "black", face = "bold", hjust = .5, vjust = -2)
+        plot.title = element_text(size = sas_plot_title, color = "black", face = "bold", hjust = .5, vjust = -2)
     ) +
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
     scale_y_continuous(breaks = seq(-.2, .35, .05), limits = c(-.2, .368), labels = function(x) round(x, 2) %>% as.character()) + 
     scale_x_discrete(position = "top", labels = c("2012", "2014", "2016", "2018", "2020")) +
-    scale_color_manual(name = "ER measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
-    labs(shape = "WB indicies") + 
+    scale_color_manual(name = "Emotion regulation measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
+    labs(shape = "Well-being indices") + 
     guides(color = guide_legend(order = 1), shape = guide_legend(order = 2))
 plt_resid
 
@@ -132,27 +147,27 @@ plt_ri =
     theme_blank() +
     xlab("") + ylab(TeX("$\\beta$")) + ggtitle("Between-person stability of well-being") +
     theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
+        axis.title = element_text(size = sas_axis_title, color = "black"),
+        axis.text.y = element_text(size = sas_axis_text_y, color = "black"), 
+        axis.text.x = element_text(size = sas_axis_text_x, face = "bold", color = "black"),
+        legend.text = element_text(size = sas_legend_text),
+        legend.title = element_text(size = sas_legend_title, face = "bold"),
         legend.position = "top", legend.box = "vertical", 
-        plot.title = element_text(size = 24, color = "black", face = "bold", hjust = .5, vjust = .5)
+        plot.title = element_text(size = sas_plot_title, color = "black", face = "bold", hjust = .5, vjust = .5)
     ) +
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
     scale_y_continuous(breaks = seq(-.2, .30, .05), limits = c(-.17, .30), labels = function(x) round(x, 2) %>% as.character()) + 
-    scale_x_discrete(position = "bottom", labels = c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) +
-    scale_color_manual(name = "ER measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
-    labs(shape = "WB indicies") + 
+    scale_x_discrete(position = "bottom", labels = c("Reappraisal", "Suppression of \npositive emotions", "Suppression of \nnegative emotions")) +
+    scale_color_manual(name = "Emotion regulation measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
+    labs(shape = "Well-being indices") + 
     guides(shape = guide_legend(order = 2))
 
 plt_ri
 
 plt_combine = ggpubr::ggarrange(plt_resid, plt_ri, ncol = 1, nrow = 2, common.legend = T, legend = "top")
 plt_combine
-ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ripm.pdf", width = 23, height = 14, dpi = 1200)
-#ggsave(plt_combine, filename = "./SAS_2025/plt_combine_ricpm.pdf", width = 23, height = 14, dpi = 1200)
+# ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ripm.pdf", width = 23, height = 14, dpi = 1200)
+ggsave(plt_combine, filename = "./SAS_2025/poster_plt_combine_ricpm.pdf", width = 25, height = 22, dpi = 1200)
 #ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ricpm.pdf", width = 23, height = 14, dpi = 1200)
 #ggsave(plt_ri, filename = "./analysis/z_org_results/out/plt_ri_ricpm.pdf", width = 23, height = 14, dpi = 1200)
 

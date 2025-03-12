@@ -59,6 +59,8 @@ df_sub_merge_long_1 = read_csv("./analysis/sp1-clean/out/psdf_sub_merge_2012_202
 df_sub_merge_long_2 = read_csv("./analysis/sp1-clean/out/psdf_sub_merge_other_years_long.csv")
 df_sub_merge_long_2 = df_sub_merge_long_2 %>% filter(wave != "2022")
 df_sub_merge_long = bind_rows(df_sub_merge_long_1, df_sub_merge_long_2)
+#unique(df_sub_merge_long$wave) 
+#write_csv(df_sub_merge_long, "./analysis/sp5-stat_longti/out/psdf_sub_merge_2012_2020_long.csv")
 vec_id_2012 = df_sub_merge_long %>% filter(wave == "2012") %>% pull(id_ind)
 df_sub_merge_long = df_sub_merge_long %>% filter(id_ind %in% vec_id_2012) # only keep those who were collected in 2012
 

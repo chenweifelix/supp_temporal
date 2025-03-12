@@ -22,6 +22,7 @@ list_var_replace_2012 =
     x01b = "age_cohort",
     x01d = "id_house",
     x01e = "id_child",
+    x05 = "residence",
     a01 = "gender",
     a02a01 = "birth_year",
     a02a02 = "age",   
@@ -123,6 +124,7 @@ list_var_replace_2020 =
     a01 = "gender",
     x02 = "interview_year", 
     x03z01 = "interview_month",
+    x05 = "residence",
     a02a = "birth_year",   
     a02b = "birth_month",
     w03 = "have_job",
@@ -246,11 +248,12 @@ df_sub_psfd_2020 =
 df_sub_psfd_2020$sample_src = as.factor(df_sub_psfd_2020$sample_src)
 df_sub_psfd_2020$age_cohort = as.factor(df_sub_psfd_2020$age_cohort)
 df_sub_psfd_2020$gender = as.factor(df_sub_psfd_2020$gender)
-vec_num_var = unname(unlist(list_var_replace_2012))[-c(1:6)]
+pos_gender = match("gender", unname(unlist(list_var_replace_2012)))
+vec_num_var = unname(unlist(list_var_replace_2012))[-c(1:pos_gender)]
 
 df_sub_psfd_2012 = 
     df_sub_psfd_2012 %>% 
-    mutate(across(vec_num_var, \(x) as.numeric(as.character(x))))
+    mutate(across(c(vec_num_var, residence), \(x) as.numeric(as.character(x))))
 
 
 ## Long ---- 
@@ -316,7 +319,7 @@ df_sub_merge_long =
 
 # Taking care of invalid values
 vec_cols = df_sub_merge_long %>% colnames()
-vec_vars = vec_cols[!vec_cols %>% str_detect("^id|age|sample|gender|ses_salary_value|year|soc_")]
+vec_vars = vec_cols[!vec_cols %>% str_detect("^id|age|sample|gender|ses_salary_value|year|soc_|residence")]
  df_sub_merge_long$ses_sub = abs(df_sub_merge_long$ses_sub)
 df_sub_merge_long = 
     df_sub_merge_long %>% 

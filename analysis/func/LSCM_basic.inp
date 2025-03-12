@@ -5,11 +5,13 @@ FILE = "analysis/func/LSCM_basic.dat";
  
 VARIABLE:
 NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
-     t4_overall_life_eval t5_overall_life_eval id_house id_ind; 
+     t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+     t12_reap_comp id_house id_ind; 
  MISSING=.;
  
 USEVARIABLES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
-t4_overall_life_eval t5_overall_life_eval id_house id_ind;
+t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+t12_reap_comp id_house id_ind;
 IDVARIABLE = id_ind; CLUSTER = id_house;
 ANALYSIS:
 ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
@@ -39,7 +41,8 @@ yd4 ON y3(b);
 yd5 ON y4(b);
 gy BY yd2-yd5@1;
 [gy]; gy;
-ix BY y1@1;
-[ix]; ix;
+iy BY y1@1;
+[iy]; iy;
+yd2-yd5 on t12_supp_pos t12_supp_neg t12_reap_comp;
 OUTPUT:
 STANDARDIZED

@@ -55,9 +55,22 @@ list_desc = mget(c("tib_gender", "tib_age",
 list_desc %>% write_rds("./analysis/sp2-desc/out/1.2-2012_desc.rds")
 df_sub_psfd_2012 = write_csv(df_sub_psfd_2012, "./analysis/sp2-desc/out/1.2-2012_desc.csv")
 
-# Plot 
+# Plot --------
 library(gghalves)
 library(ggpubr)
+## original plot size parameters 
+axis_title = 22
+axis_text_x = 20
+axis_text_y = 18
+legend_text = 18
+legend_title = 18 
+## plot font size parameters for SAS -
+sas_axis_title = 35
+sas_axis_text_x = 33
+sas_axis_text_y = 30
+sas_legend_text = 30
+sas_legend_title = 30
+
 # Gender 
 df_plt_gender = 
     df_sub_psfd_2012 %>% 
@@ -77,11 +90,11 @@ plt_gender =
     theme_minimal() +
     xlab("") + ylab("Value") +
     theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
+        axis.title = element_text(size = sas_axis_title, color = "black"),
+        axis.text.y = element_text(size = sas_axis_text_y, color = "black"), 
+        axis.text.x = element_text(size = sas_axis_text_x, face = "bold", color = "black"),
+        legend.text = element_text(size = sas_legend_text),
+        legend.title = element_text(size = sas_legend_title, face = "bold"),
         legend.position = "top", legend.box = "vertical"
     ) + 
     scale_y_continuous(n.breaks = 7, limits = c(1, 7)) +
@@ -104,11 +117,11 @@ plt_age =
     xlab("Age") + ylab("Value") +
     theme_minimal() +
     theme(
-        axis.title = element_text(size = 22, color = "black"),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
+        axis.title = element_text(size = sas_axis_title, color = "black"),
+        axis.text.y = element_text(size = sas_axis_text_y, color = "black"), 
+        axis.text.x = element_text(size = sas_axis_text_x, face = "bold", color = "black"),
+        legend.text = element_text(size = sas_legend_text),
+        legend.title = element_text(size = sas_legend_title, face = "bold"),
         legend.position = "top", legend.box = "vertical"
     ) + 
     scale_y_continuous(n.breaks = 7, limits = c(1, 7)) +
@@ -130,12 +143,12 @@ plt_income =
     xlab("Income") + ylab("Value") +
     theme_minimal() +
     theme(
-        axis.title.x = element_text(size = 22, color = "black"),
+        axis.title.x = element_text(size = sas_axis_title, color = "black"),
         axis.title.y = element_blank(),
-        axis.text.y = element_text(size = 18, color = "black"), 
-        axis.text.x = element_text(size = 20, face = "bold", color = "black"),
-        legend.text = element_text(size = 18),
-        legend.title = element_text(size = 18, face = "bold"),
+        axis.text.y = element_text(size = sas_axis_text_y, color = "black"), 
+        axis.text.x = element_text(size = sas_axis_text_x, face = "bold", color = "black"),
+        legend.text = element_text(size = sas_legend_text),
+        legend.title = element_text(size = sas_legend_title, face = "bold"),
         legend.position = "top", legend.box = "vertical"
     ) + 
     scale_y_continuous(n.breaks = 7, limits = c(1, 7)) +
@@ -146,4 +159,5 @@ plt_income
 
 plt_combine_reg = ggarrange(plt_age, plt_income, ncol = 2, common.legend = T)
 plt_combine_all = ggarrange(plt_gender, plt_combine_reg, nrow = 2)
-ggsave(plt_combine_all, filename = "./analysis/sp2-desc/out/plt_demographics_er.pdf", width = 20, height = 14, dpi = 1200)
+# ggsave(plt_combine_all, filename = "./analysis/sp2-desc/out/plt_demographics_er.pdf", width = 20, height = 14, dpi = 1200)
+ggsave(plt_combine_all, filename = "./SAS_2025/poster_plt_demo.pdf", width = 28, height = 16, dpi = 1200)

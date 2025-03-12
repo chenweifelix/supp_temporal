@@ -25,6 +25,7 @@ list_var_replace_2014 =
     # Basic info   
     x01 = "id_ind", 
     x01d = "id_house",
+    x05 = "residence",
 
     # Life evaluation 
     a03a = "overall_happy",
@@ -62,7 +63,7 @@ list_var_replace_2016 =
     # Basic info   
     x01 = "id_ind", 
     x01d = "id_house",
-
+    x05 = "residence",
     # Life evaluation 
     a03a = "overall_happy",
     a03b = "overall_goodlife",
@@ -115,6 +116,7 @@ list_var_replace_2018 =
     # Basic info   
     x01 = "id_ind", 
     x01d = "id_house",
+    x05 = "residence",
 
     # Life evaluation 
     a03c = "overall_happy",
@@ -158,7 +160,7 @@ list_var_replace_2022 =
     # Basic info   
     x01 = "id_ind", 
     x01d = "id_house",
-
+    x05 = "residence",
     # Life evaluation 
     a06 = "overall_happy",
     a09 = "overall_goodlife",
@@ -249,7 +251,6 @@ df_sub_psfd_2018 %>% write_csv("./analysis/sp1-clean/out/psdf_sub_2018.csv")
 df_sub_psfd_2022 %>% write_csv("./analysis/sp1-clean/out/psdf_sub_2022.csv")
 
 
-
 # Archive -----------
 
 # Merge format -----
@@ -264,3 +265,4 @@ df_sub_merge_long =
 
 ## Save long -----
 df_sub_merge_long %>% write_csv("./analysis/sp1-clean/out/psdf_sub_merge_other_years_long.csv")
+
