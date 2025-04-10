@@ -1,4 +1,4 @@
-F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod_type = NULL, dv_short = NULL, modx = NA_character_, standardize = T, base = F){
+F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), cov_ER = FALSE , path = NULL, mod_type = NULL, dv_short = NULL, modx = NA_character_, standardize = T, base = F){
 
     if (standardize){
         data = data %>% mutate(across(c(everything(), -id_house, -id_ind), \(x) scale(x, scale = T) %>% as.numeric())) 
@@ -53,7 +53,13 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), path = NULL, mod
     }
 
     if (length(cov) > 0){
-        mod_cov = str_c(dv, " ON ", str_c(cov, collapse = " ") , ";")
+        if (cov_ER == TRUE){
+            dv_last_w = dv %>% str_remove("wy1-")
+            mod_cov = str_c(dv_last_w, " ON ", str_c(cov, collapse = " ") , ";")
+        }else{
+            mod_cov = str_c(dv, " ON ", str_c(cov, collapse = " ") , ";")
+        }
+        
     }else {
        mod_cov = " "
     }

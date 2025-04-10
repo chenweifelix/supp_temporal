@@ -50,6 +50,15 @@ df_sub_psfd_wide %>% select(contains("overall_life_eval")) %>% cor_mat() %>% cor
 df_sub_psfd_wide %>% select(contains("emo_wb")) %>% cor_mat() %>% cor_mark_significant()
 df_sub_psfd_wide %>% select(t18_soc_emo_support_num, t18_soc_ins_support_num) %>% cor_test()
 
+df_sub_psfd_wide %>% 
+    select(t12_reap_comp, t12_supp_pos, t12_supp_neg,
+            t20_reap_comp, t20_supp_pos, t20_supp_neg) %>% 
+    cor_mat() %>% 
+    cor_mark_significant()
+
+df_sub_psfd_wide %>% select(t20_reap_comp, t20_supp_pos, t20_supp_neg) %>% 
+    summarize(across(everything(), \(x) sum(!is.na(x)))) 
+
 df_sub_psfd_wide = df_sub_psfd_wide %>% mutate(across(3:last_col(), ~ scale(.x, scale = T) %>% as.numeric(), .names = "z_{.col}")) 
 
 df_sub_psfd_wide %>% write_csv("./analysis/sp5-stat_longti/out/psdf_sub_merge_2012_2020_wide.csv")

@@ -1,0 +1,618 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+04/04/2025   3:14 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  ri_emo_cov_ER2020
+  DATA:
+  FILE = "analysis/sp9-ricpm_ri/out/ri_emo_cov_ER2020.dat";
+
+  VARIABLE:
+  NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+       t12_reap_comp t20_supp_pos t20_supp_neg t20_reap_comp id_house id_ind;
+   MISSING=.;
+   IDVARIABLE = id_ind; CLUSTER = id_house;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+  wy1 BY t1_emo_wb_comp@1;
+  wy2 BY t2_emo_wb_comp@1;
+  wy3 BY t3_emo_wb_comp@1;
+
+  t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+
+  RIy ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+
+  RIy ON t20_supp_pos t20_supp_neg t20_reap_comp;
+  t12_supp_pos with t12_supp_neg t12_reap_comp t20_supp_pos t20_supp_neg
+  t20_reap_comp; t12_supp_neg with t12_reap_comp t20_supp_pos t20_supp_neg
+  t20_reap_comp; t12_reap_comp with t20_supp_pos t20_supp_neg t20_reap_comp;
+  with t20_supp_pos t20_supp_neg t20_reap_comp; t20_supp_pos with t20_supp_neg
+  t20_reap_comp; t20_supp_neg with t20_reap_comp;
+  OUTPUT:
+  stdyx CINTERVAL
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+ri_emo_cov_ER2020
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                    3
+Number of independent variables                                  6
+Number of continuous latent variables                            4
+
+Observed dependent variables
+
+  Continuous
+   T1_EMO_WB_  T2_EMO_WB_  T3_EMO_WB_
+
+Observed independent variables
+   T12_SUPP    T12_SUPP    T12_REAP    T20_SUPP    T20_SUPP    T20_REAP
+
+Continuous latent variables
+   RIY         WY1         WY2         WY3
+
+Variables with special functions
+
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  analysis/sp9-ricpm_ri/out/ri_emo_cov_ER2020.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            33
+     Number of clusters                       4072
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       1.000
+ T2_EMO_W       0.867         0.867
+ T3_EMO_W       0.745         0.736         0.745
+ T12_SUPP       0.997         0.866         0.744         0.997
+ T12_SUPP       0.996         0.865         0.743         0.994         0.996
+ T12_REAP       0.995         0.865         0.744         0.994         0.994
+ T20_SUPP       0.732         0.723         0.731         0.731         0.731
+ T20_SUPP       0.733         0.724         0.732         0.732         0.732
+ T20_REAP       0.734         0.725         0.733         0.733         0.732
+
+
+           Covariance Coverage
+              T12_REAP      T20_SUPP      T20_SUPP      T20_REAP
+              ________      ________      ________      ________
+ T12_REAP       0.995
+ T20_SUPP       0.731         0.732
+ T20_SUPP       0.732         0.727         0.733
+ T20_REAP       0.733         0.727         0.730         0.734
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_EMO_WB_COMP        0.000      -0.232      -3.897    0.02%      -0.795     -0.256      0.014
+            4990.000       1.000      -0.016       2.037    1.50%       0.284      0.823
+     T2_EMO_WB_COMP        0.000      -0.339      -4.502    0.05%      -0.791     -0.155      0.057
+            4327.000       1.000       0.161       2.072    1.16%       0.269      0.799
+     T3_EMO_WB_COMP        0.000      -0.125      -3.770    0.05%      -0.812     -0.297     -0.040
+            3717.000       1.000      -0.019       2.018    2.13%       0.217      0.860
+     T12_SUPP_POS          0.000       0.447      -1.462   12.95%      -0.810     -0.158     -0.158
+            4974.000       1.000      -0.649       2.451    1.49%      -0.158      1.147
+     T12_SUPP_NEG          0.000      -0.436      -2.239    3.82%      -0.928      0.384      0.384
+            4968.000       1.000      -0.760       1.695    4.37%       0.384      1.039
+     T12_REAP_COMP         0.000      -1.027      -3.983    0.56%      -0.743     -0.095     -0.095
+            4967.000       1.000       1.780       1.848    2.72%       0.229      0.877
+     T20_SUPP_POS          0.000       0.332      -1.491   12.65%      -0.875     -0.260     -0.260
+            3651.000       1.000      -0.812       2.203    3.01%      -0.260      0.972
+     T20_SUPP_NEG          0.000      -0.518      -2.261    4.46%      -0.973      0.315      0.315
+            3657.000       1.000      -0.551       1.603    6.59%       0.315      0.959
+     T20_REAP_COMP         0.000      -0.913      -3.743    0.68%      -0.680     -0.068     -0.068
+            3661.000       1.000       1.357       1.770    4.04%       0.238      0.851
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       42
+
+Loglikelihood
+
+          H0 Value                      -52095.705
+          H0 Scaling Correction Factor      1.1924
+            for MLR
+          H1 Value                      -52025.375
+          H1 Scaling Correction Factor      1.1886
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                  104275.410
+          Bayesian (BIC)                104549.048
+          Sample-Size Adjusted BIC      104415.587
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                            119.670*
+          Degrees of Freedom                    12
+          P-Value                           0.0000
+          Scaling Correction Factor         1.1754
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.042
+          90 Percent C.I.                    0.036  0.049
+          Probability RMSEA <= .05           0.962
+
+CFI/TLI
+
+          CFI                                0.966
+          TLI                                0.940
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           3160.942
+          Degrees of Freedom                    21
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.015
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY1      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      BY
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY3      BY
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      ON
+    WY1               -0.094      0.038     -2.448      0.014
+
+ WY3      ON
+    WY2                0.032      0.033      0.957      0.338
+
+ RIY      ON
+    T12_SUPP_P        -0.058      0.014     -4.222      0.000
+    T12_SUPP_N         0.009      0.015      0.626      0.531
+    T12_REAP_C         0.122      0.016      7.811      0.000
+    T20_SUPP_P        -0.059      0.016     -3.588      0.000
+    T20_SUPP_N        -0.001      0.017     -0.053      0.958
+    T20_REAP_C         0.133      0.018      7.448      0.000
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.299      0.016     19.265      0.000
+    T12_REAP_C        -0.030      0.016     -1.829      0.067
+    T20_SUPP_P         0.275      0.018     15.287      0.000
+    T20_SUPP_N         0.140      0.018      7.933      0.000
+    T20_REAP_C        -0.049      0.018     -2.769      0.006
+
+ T12_SUPP WITH
+    T12_REAP_C         0.241      0.018     13.524      0.000
+    T20_SUPP_P         0.108      0.017      6.203      0.000
+    T20_SUPP_N         0.274      0.018     15.375      0.000
+    T20_REAP_C         0.081      0.018      4.587      0.000
+
+ T12_REAP WITH
+    T20_SUPP_P        -0.046      0.018     -2.589      0.010
+    T20_SUPP_N         0.083      0.019      4.426      0.000
+    T20_REAP_C         0.306      0.020     15.649      0.000
+
+ T20_SUPP WITH
+    T20_SUPP_N         0.313      0.019     16.739      0.000
+    T20_REAP_C         0.049      0.019      2.544      0.011
+
+ T20_SUPP WITH
+    T20_REAP_C         0.324      0.022     14.981      0.000
+
+ Means
+    T12_SUPP_P         0.000      0.014      0.004      0.996
+    T12_SUPP_N         0.000      0.014     -0.007      0.995
+    T12_REAP_C         0.000      0.014      0.005      0.996
+    T20_SUPP_P         0.011      0.017      0.641      0.522
+    T20_SUPP_N         0.004      0.016      0.267      0.790
+    T20_REAP_C        -0.007      0.017     -0.422      0.673
+
+ Intercepts
+    T1_EMO_WB_         0.002      0.014      0.112      0.911
+    T2_EMO_WB_        -0.002      0.015     -0.118      0.906
+    T3_EMO_WB_        -0.006      0.016     -0.411      0.681
+
+ Variances
+    T12_SUPP_P         1.000      0.017     59.584      0.000
+    T12_SUPP_N         1.000      0.016     63.073      0.000
+    T12_REAP_C         1.000      0.028     36.056      0.000
+    T20_SUPP_P         1.003      0.018     55.117      0.000
+    T20_SUPP_N         1.002      0.020     50.142      0.000
+    T20_REAP_C         1.004      0.031     32.841      0.000
+    WY1                0.421      0.017     24.725      0.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000      0.000    999.000    999.000
+    T2_EMO_WB_         0.000      0.000    999.000    999.000
+    T3_EMO_WB_         0.000      0.000    999.000    999.000
+    RIY                0.515      0.017     30.757      0.000
+    WY2                0.451      0.025     18.202      0.000
+    WY3                0.436      0.017     25.435      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         0.758      0.009     80.365      0.000
+    T2_EMO_WB_         0.745      0.011     66.352      0.000
+    T3_EMO_WB_         0.752      0.009     86.851      0.000
+
+ WY1      BY
+    T1_EMO_WB_         0.652      0.011     59.558      0.000
+
+ WY2      BY
+    T2_EMO_WB_         0.667      0.013     53.120      0.000
+
+ WY3      BY
+    T3_EMO_WB_         0.659      0.010     66.626      0.000
+
+ WY2      ON
+    WY1               -0.090      0.037     -2.416      0.016
+
+ WY3      ON
+    WY2                0.032      0.034      0.952      0.341
+
+ RIY      ON
+    T12_SUPP_P        -0.077      0.018     -4.241      0.000
+    T12_SUPP_N         0.012      0.019      0.627      0.531
+    T12_REAP_C         0.162      0.020      7.956      0.000
+    T20_SUPP_P        -0.079      0.022     -3.589      0.000
+    T20_SUPP_N        -0.001      0.023     -0.053      0.958
+    T20_REAP_C         0.177      0.023      7.633      0.000
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.299      0.014     20.897      0.000
+    T12_REAP_C        -0.030      0.016     -1.825      0.068
+    T20_SUPP_P         0.274      0.017     15.957      0.000
+    T20_SUPP_N         0.139      0.017      8.044      0.000
+    T20_REAP_C        -0.049      0.018     -2.777      0.005
+
+ T12_SUPP WITH
+    T12_REAP_C         0.241      0.017     14.355      0.000
+    T20_SUPP_P         0.108      0.017      6.250      0.000
+    T20_SUPP_N         0.273      0.017     16.217      0.000
+    T20_REAP_C         0.081      0.018      4.606      0.000
+
+ T12_REAP WITH
+    T20_SUPP_P        -0.046      0.018     -2.588      0.010
+    T20_SUPP_N         0.083      0.019      4.463      0.000
+    T20_REAP_C         0.306      0.018     17.403      0.000
+
+ T20_SUPP WITH
+    T20_SUPP_N         0.312      0.017     18.347      0.000
+    T20_REAP_C         0.049      0.019      2.575      0.010
+
+ T20_SUPP WITH
+    T20_REAP_C         0.323      0.019     16.828      0.000
+
+ Means
+    T12_SUPP_P         0.000      0.014      0.004      0.996
+    T12_SUPP_N         0.000      0.014     -0.007      0.995
+    T12_REAP_C         0.000      0.014      0.005      0.996
+    T20_SUPP_P         0.011      0.017      0.642      0.521
+    T20_SUPP_N         0.004      0.016      0.266      0.790
+    T20_REAP_C        -0.007      0.017     -0.423      0.672
+
+ Intercepts
+    T1_EMO_WB_         0.002      0.014      0.112      0.911
+    T2_EMO_WB_        -0.002      0.015     -0.118      0.906
+    T3_EMO_WB_        -0.006      0.016     -0.411      0.681
+
+ Variances
+    T12_SUPP_P         1.000      0.000    999.000    999.000
+    T12_SUPP_N         1.000      0.000    999.000    999.000
+    T12_REAP_C         1.000      0.000    999.000    999.000
+    T20_SUPP_P         1.000      0.000    999.000    999.000
+    T20_SUPP_N         1.000      0.000    999.000    999.000
+    T20_REAP_C         1.000      0.000    999.000    999.000
+    WY1                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000    999.000    999.000    999.000
+    T2_EMO_WB_         0.000    999.000    999.000    999.000
+    T3_EMO_WB_         0.000    999.000    999.000    999.000
+    RIY                0.907      0.011     82.787      0.000
+    WY2                0.992      0.007    146.960      0.000
+    WY3                0.999      0.002    451.488      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_EMO_W           1.000    999.000    999.000    999.000
+    T2_EMO_W           1.000    999.000    999.000    999.000
+    T3_EMO_W           1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    RIY                0.093      0.011      8.499      0.000
+    WY2                0.008      0.007      1.208      0.227
+    WY3                0.001      0.002      0.476      0.634
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.297E-01
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY1      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      BY
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY3      BY
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      ON
+    WY1             -0.193      -0.169      -0.157      -0.094      -0.031      -0.019       0.005
+
+ WY3      ON
+    WY2             -0.054      -0.033      -0.023       0.032       0.086       0.097       0.117
+
+ RIY      ON
+    T12_SUPP_P      -0.094      -0.085      -0.081      -0.058      -0.036      -0.031      -0.023
+    T12_SUPP_N      -0.028      -0.019      -0.015       0.009       0.033       0.038       0.047
+    T12_REAP_C       0.082       0.092       0.097       0.122       0.148       0.153       0.163
+    T20_SUPP_P      -0.102      -0.092      -0.086      -0.059      -0.032      -0.027      -0.017
+    T20_SUPP_N      -0.045      -0.035      -0.029      -0.001       0.027       0.033       0.043
+    T20_REAP_C       0.087       0.098       0.104       0.133       0.162       0.168       0.179
+
+ T12_SUPP WITH
+    T12_SUPP_N       0.259       0.269       0.274       0.299       0.325       0.330       0.339
+    T12_REAP_C      -0.071      -0.061      -0.056      -0.030      -0.003       0.002       0.012
+    T20_SUPP_P       0.228       0.239       0.245       0.275       0.304       0.310       0.321
+    T20_SUPP_N       0.094       0.105       0.111       0.140       0.168       0.174       0.185
+    T20_REAP_C      -0.094      -0.084      -0.078      -0.049      -0.020      -0.014      -0.003
+
+ T12_SUPP WITH
+    T12_REAP_C       0.195       0.206       0.211       0.241       0.270       0.276       0.286
+    T20_SUPP_P       0.063       0.074       0.080       0.108       0.137       0.143       0.154
+    T20_SUPP_N       0.228       0.239       0.244       0.274       0.303       0.309       0.320
+    T20_REAP_C       0.036       0.047       0.052       0.081       0.110       0.116       0.127
+
+ T12_REAP WITH
+    T20_SUPP_P      -0.093      -0.082      -0.076      -0.046      -0.017      -0.011       0.000
+    T20_SUPP_N       0.035       0.046       0.052       0.083       0.114       0.120       0.132
+    T20_REAP_C       0.256       0.268       0.274       0.306       0.338       0.345       0.357
+
+ T20_SUPP WITH
+    T20_SUPP_N       0.265       0.277       0.282       0.313       0.344       0.350       0.361
+    T20_REAP_C      -0.001       0.011       0.017       0.049       0.081       0.087       0.099
+
+ T20_SUPP WITH
+    T20_REAP_C       0.268       0.281       0.288       0.324       0.359       0.366       0.379
+
+ Means
+    T12_SUPP        -0.037      -0.028      -0.024       0.000       0.024       0.028       0.037
+    T12_SUPP        -0.037      -0.028      -0.024       0.000       0.023       0.028       0.037
+    T12_REAP        -0.037      -0.028      -0.024       0.000       0.024       0.028       0.037
+    T20_SUPP        -0.032      -0.022      -0.017       0.011       0.038       0.043       0.054
+    T20_SUPP        -0.038      -0.028      -0.023       0.004       0.031       0.037       0.047
+    T20_REAP        -0.050      -0.040      -0.035      -0.007       0.020       0.026       0.036
+
+ Intercepts
+    T1_EMO_W        -0.035      -0.026      -0.022       0.002       0.025       0.029       0.038
+    T2_EMO_W        -0.041      -0.031      -0.027      -0.002       0.023       0.028       0.037
+    T3_EMO_W        -0.047      -0.037      -0.032      -0.006       0.019       0.024       0.034
+
+ Variances
+    T12_SUPP         0.957       0.967       0.972       1.000       1.027       1.033       1.043
+    T12_SUPP         0.959       0.969       0.974       1.000       1.026       1.031       1.041
+    T12_REAP         0.929       0.946       0.954       1.000       1.046       1.054       1.071
+    T20_SUPP         0.956       0.967       0.973       1.003       1.033       1.039       1.050
+    T20_SUPP         0.951       0.963       0.969       1.002       1.035       1.041       1.054
+    T20_REAP         0.925       0.944       0.953       1.004       1.054       1.063       1.082
+    WY1              0.377       0.388       0.393       0.421       0.449       0.455       0.465
+
+ Residual Variances
+    T1_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T2_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T3_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    RIY              0.472       0.483       0.488       0.515       0.543       0.548       0.559
+    WY2              0.387       0.403       0.411       0.451       0.492       0.500       0.515
+    WY3              0.391       0.402       0.407       0.436       0.464       0.469       0.480
+
+
+CONFIDENCE INTERVALS OF STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       0.734       0.739       0.742       0.758       0.773       0.776       0.782
+    T2_EMO_WB_       0.716       0.723       0.727       0.745       0.764       0.767       0.774
+    T3_EMO_WB_       0.730       0.735       0.738       0.752       0.767       0.769       0.775
+
+ WY1      BY
+    T1_EMO_WB_       0.624       0.631       0.634       0.652       0.670       0.674       0.681
+
+ WY2      BY
+    T2_EMO_WB_       0.634       0.642       0.646       0.667       0.687       0.691       0.699
+
+ WY3      BY
+    T3_EMO_WB_       0.633       0.639       0.643       0.659       0.675       0.678       0.684
+
+ WY2      ON
+    WY1             -0.187      -0.164      -0.152      -0.090      -0.029      -0.017       0.006
+
+ WY3      ON
+    WY2             -0.055      -0.034      -0.024       0.032       0.089       0.099       0.120
+
+ RIY      ON
+    T12_SUPP_P      -0.124      -0.113      -0.107      -0.077      -0.047      -0.042      -0.030
+    T12_SUPP_N      -0.038      -0.026      -0.020       0.012       0.044       0.050       0.062
+    T12_REAP_C       0.110       0.122       0.129       0.162       0.196       0.202       0.215
+    T20_SUPP_P      -0.135      -0.122      -0.115      -0.079      -0.043      -0.036      -0.022
+    T20_SUPP_N      -0.060      -0.046      -0.039      -0.001       0.036       0.044       0.058
+    T20_REAP_C       0.117       0.131       0.139       0.177       0.215       0.222       0.236
+
+ T12_SUPP WITH
+    T12_SUPP_N       0.262       0.271       0.276       0.299       0.323       0.327       0.336
+    T12_REAP_C      -0.071      -0.061      -0.056      -0.030      -0.003       0.002       0.012
+    T20_SUPP_P       0.230       0.241       0.246       0.274       0.303       0.308       0.319
+    T20_SUPP_N       0.095       0.105       0.111       0.139       0.168       0.173       0.184
+    T20_REAP_C      -0.094      -0.083      -0.078      -0.049      -0.020      -0.014      -0.004
+
+ T12_SUPP WITH
+    T12_REAP_C       0.197       0.208       0.213       0.241       0.268       0.274       0.284
+    T20_SUPP_P       0.064       0.074       0.080       0.108       0.137       0.142       0.153
+    T20_SUPP_N       0.230       0.240       0.246       0.273       0.301       0.306       0.317
+    T20_REAP_C       0.036       0.047       0.052       0.081       0.110       0.116       0.126
+
+ T12_REAP WITH
+    T20_SUPP_P      -0.092      -0.081      -0.076      -0.046      -0.017      -0.011       0.000
+    T20_SUPP_N       0.035       0.047       0.052       0.083       0.114       0.120       0.131
+    T20_REAP_C       0.260       0.271       0.277       0.306       0.335       0.340       0.351
+
+ T20_SUPP WITH
+    T20_SUPP_N       0.269       0.279       0.284       0.312       0.340       0.346       0.356
+    T20_REAP_C       0.000       0.012       0.018       0.049       0.081       0.087       0.098
+
+ T20_SUPP WITH
+    T20_REAP_C       0.273       0.285       0.291       0.323       0.354       0.360       0.372
+
+ Means
+    T12_SUPP        -0.037      -0.028      -0.024       0.000       0.024       0.028       0.037
+    T12_SUPP        -0.037      -0.028      -0.024       0.000       0.023       0.028       0.037
+    T12_REAP        -0.037      -0.028      -0.024       0.000       0.024       0.028       0.037
+    T20_SUPP        -0.032      -0.022      -0.017       0.011       0.038       0.043       0.053
+    T20_SUPP        -0.038      -0.028      -0.023       0.004       0.031       0.037       0.047
+    T20_REAP        -0.050      -0.040      -0.034      -0.007       0.020       0.026       0.036
+
+ Intercepts
+    T1_EMO_W        -0.035      -0.026      -0.022       0.002       0.025       0.029       0.038
+    T2_EMO_W        -0.040      -0.031      -0.026      -0.002       0.023       0.028       0.037
+    T3_EMO_W        -0.046      -0.037      -0.032      -0.006       0.019       0.024       0.034
+
+ Variances
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_REAP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T20_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T20_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T20_REAP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    WY1              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ Residual Variances
+    T1_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T2_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T3_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    RIY              0.879       0.885       0.889       0.907       0.925       0.928       0.935
+    WY2              0.974       0.979       0.981       0.992       1.003       1.005       1.009
+    WY3              0.993       0.995       0.995       0.999       1.003       1.003       1.005
+
+
+     Beginning Time:  15:14:03
+        Ending Time:  15:14:03
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

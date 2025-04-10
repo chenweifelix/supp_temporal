@@ -19,6 +19,8 @@ df_psfd_2018 = sjlabelled::remove_all_labels(df_psfd_2018) %>% as_tibble()
 df_psfd_2022 = read_csv("raw_data/psfd/rr2022/psfd_rr2022_v202403_csv.csv")
 vec_colnames_psfd_2022 = colnames(df_psfd_2022)
 
+
+
 # 2014 ------
 list_var_replace_2014 = 
     list(

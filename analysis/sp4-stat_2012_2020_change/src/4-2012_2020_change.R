@@ -18,6 +18,8 @@ vec_colnames_2012 = colnames(df_sub_psfd_2012)
 df_sub_psfd_2020 = read_csv("./analysis/sp2-desc/out/1.2-2020_desc.csv")
 vec_colnames_2020 = colnames(df_sub_psfd_2020)
 
+
+
 # Compute difference score -----
 ## DVS ----
 vec_dvs = c("overall_life_eval", "overall_health", "emo_wb_comp", "regret_comp", "trust_no_care")
