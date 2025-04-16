@@ -1,34 +1,35 @@
 TITLE:
-resid_le_income
+resid_health_income_mean
 DATA:
-FILE = "analysis/sp9-ricpm_change/out/resid_le_income.dat";
+FILE = "analysis/sp9-ricpm_change/out/resid_health_income_mean.dat";
  
 VARIABLE:
-NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
-     t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
-     t12_reap_comp id_house id_ind income; 
+NAMES = t1_overall_health t2_overall_health t3_overall_health t4_overall_health
+     t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind
+     t12_ses_salary_range income_mean; 
  MISSING=.;
  
-USEVARIABLES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
-t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
-t12_reap_comp id_house id_ind income SupPos_income SupNeg_income Reap_income;
+USEVARIABLES = t1_overall_health t2_overall_health t3_overall_health
+t4_overall_health t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp
+id_house id_ind t12_ses_salary_range income_mean SupPos_income_mean
+SupNeg_income_mean Reap_income_mean;
 IDVARIABLE = id_ind; CLUSTER = id_house;
 DEFINE:
-SupPos_income= t12_supp_pos*income;SupNeg_income=
-t12_supp_neg*income;Reap_income= t12_reap_comp*income;
+SupPos_income_mean= t12_supp_pos*income_mean;SupNeg_income_mean=
+t12_supp_neg*income_mean;Reap_income_mean= t12_reap_comp*income_mean;
 ANALYSIS:
 ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
 MODEL:
-RIy BY t1_overall_life_eval@1 t2_overall_life_eval@1 t3_overall_life_eval@1
-t4_overall_life_eval@1 t5_overall_life_eval@1;
+RIy BY t1_overall_health@1 t2_overall_health@1 t3_overall_health@1
+t4_overall_health@1 t5_overall_health@1;
 
-wy1 BY t1_overall_life_eval@1;
-wy2 BY t2_overall_life_eval@1;
-wy3 BY t3_overall_life_eval@1;
-wy4 BY t4_overall_life_eval@1;
-wy5 BY t5_overall_life_eval@1;
+wy1 BY t1_overall_health@1;
+wy2 BY t2_overall_health@1;
+wy3 BY t3_overall_health@1;
+wy4 BY t4_overall_health@1;
+wy5 BY t5_overall_health@1;
 
-t1_overall_life_eval-t5_overall_life_eval@0;
+t1_overall_health-t5_overall_health@0;
 
 wy2 ON wy1;
 wy3 ON wy2;
@@ -38,12 +39,13 @@ wy5 ON wy4;
 wy1-wy5 ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b15);
 
 
-wy1-wy5 ON income;
-wy1-wy5 ON SupPos_income SupNeg_income Reap_income (m1-m15);
-t12_supp_pos with t12_supp_neg t12_reap_comp income SupPos_income SupNeg_income
-Reap_income; t12_supp_neg with t12_reap_comp income SupPos_income SupNeg_income
-Reap_income; t12_reap_comp with income SupPos_income SupNeg_income Reap_income;
-income with SupPos_income SupNeg_income Reap_income;
+wy1-wy5 ON income_mean;
+wy1-wy5 ON SupPos_income_mean SupNeg_income_mean Reap_income_mean (m1-m15);
+t12_supp_pos with t12_supp_neg t12_reap_comp income_mean SupPos_income_mean
+SupNeg_income_mean Reap_income_mean; t12_supp_neg with t12_reap_comp income_mean
+SupPos_income_mean SupNeg_income_mean Reap_income_mean; t12_reap_comp with
+income_mean SupPos_income_mean SupNeg_income_mean Reap_income_mean; income_mean
+with SupPos_income_mean SupNeg_income_mean Reap_income_mean;
 MODEL CONSTRAINT:
 NEW(LOW_M MED_M HIGH_M L_SPEW1 L_SPEW2 L_SPEW3 L_SPEW4 L_SPEW5 M_SPEW1 M_SPEW2
 M_SPEW3 M_SPEW4 M_SPEW5 H_SPEW1 H_SPEW2 H_SPEW3 H_SPEW4 H_SPEW5 L_SNEW1 L_SNEW2

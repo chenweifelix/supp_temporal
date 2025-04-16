@@ -6,12 +6,13 @@ FILE = "analysis/sp9-ricpm_change/out/resid_health_income.dat";
 VARIABLE:
 NAMES = t1_overall_health t2_overall_health t3_overall_health t4_overall_health
      t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind
-     income; 
+     t12_ses_salary_range income_mean; 
  MISSING=.;
  
 USEVARIABLES = t1_overall_health t2_overall_health t3_overall_health
 t4_overall_health t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp
-id_house id_ind income SupPos_income SupNeg_income Reap_income;
+id_house id_ind t12_ses_salary_range income_mean SupPos_income SupNeg_income
+Reap_income;
 IDVARIABLE = id_ind; CLUSTER = id_house;
 DEFINE:
 SupPos_income= t12_supp_pos*income;SupNeg_income=

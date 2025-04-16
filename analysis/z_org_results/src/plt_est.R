@@ -105,7 +105,7 @@ plt_resid =
     geom_vline(xintercept = c(1.5, 2.5, 3.5, 4.5), color = "gray70", linetype = "longdash") +
     geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
     theme_blank() +
-    xlab("") + ylab(TeX("$\\beta$")) + ggtitle("Within-person changes of well-being") +
+    xlab("") + ylab(TeX("$\\beta$")) + ggtitle("Within-person variations in well-being") +
     theme(
         axis.title = element_text(size = sas_axis_title, color = "black"),
         axis.text.y = element_text(size = sas_axis_text_y, color = "black"), 

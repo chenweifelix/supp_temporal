@@ -19,7 +19,38 @@ df_psfd_2018 = sjlabelled::remove_all_labels(df_psfd_2018) %>% as_tibble()
 df_psfd_2022 = read_csv("raw_data/psfd/rr2022/psfd_rr2022_v202403_csv.csv")
 vec_colnames_psfd_2022 = colnames(df_psfd_2022)
 
-
+# Recode salary value to range ----
+func_recode_sal = function(df){
+    out = 
+    df %>% 
+    mutate(ses_salary_range = 
+           case_when(
+            ses_salary_value == 0 ~ ses_salary_range, 
+            ses_salary_value > 0 & ses_salary_value < 10000 ~ 2, 
+            ses_salary_value >= 10000 & ses_salary_value < 20000 ~ 3,
+            ses_salary_value >= 20000 & ses_salary_value < 30000 ~ 4,
+            ses_salary_value >= 30000 & ses_salary_value < 40000 ~ 5,
+            ses_salary_value >= 40000 & ses_salary_value < 50000 ~ 6,
+            ses_salary_value >= 50000 & ses_salary_value < 60000 ~ 7,
+            ses_salary_value >= 60000 & ses_salary_value < 70000 ~ 8,
+            ses_salary_value >= 70000 & ses_salary_value < 80000 ~ 9,
+            ses_salary_value >= 80000 & ses_salary_value < 90000 ~ 10,
+            ses_salary_value >= 90000 & ses_salary_value < 100000 ~ 11,
+            ses_salary_value >= 100000 & ses_salary_value < 110000 ~ 12,
+            ses_salary_value >= 110000 & ses_salary_value < 120000 ~ 13,
+            ses_salary_value >= 120000 & ses_salary_value < 130000 ~ 14,
+            ses_salary_value >= 130000 & ses_salary_value < 140000 ~ 15,
+            ses_salary_value >= 140000 & ses_salary_value < 150000 ~ 16,
+            ses_salary_value >= 150000 & ses_salary_value < 160000 ~ 17,
+            ses_salary_value >= 160000 & ses_salary_value < 170000 ~ 18,
+            ses_salary_value >= 170000 & ses_salary_value < 180000 ~ 19,
+            ses_salary_value >= 180000 & ses_salary_value < 190000 ~ 20,
+            ses_salary_value >= 190000 & ses_salary_value < 200000 ~ 21,
+            ses_salary_value >= 200000 & ses_salary_value < 300000 ~ 22,
+            ses_salary_value >= 300000 ~ 23, 
+            is.na(ses_salary_value) ~ ses_salary_range))
+    return(out)
+    }
 
 # 2014 ------
 list_var_replace_2014 = 
@@ -34,7 +65,11 @@ list_var_replace_2014 =
     a03b = "overall_goodlife",
 
     # Heatlth evaluation 
-    a04a = "overall_health"
+    a04a = "overall_health",
+
+    # salary
+    a08a = "ses_salary_value",
+    a08b = "ses_salary_range"
     )
 
 var_id_replace = match(names(list_var_replace_2014), vec_colnames_psfd_2014)
@@ -42,18 +77,21 @@ vec_colnames_psfd_2014[var_id_replace] = unlist(list_var_replace_2014)
 colnames(df_psfd_2014) = vec_colnames_psfd_2014
 
 ## Clearn ------
-vec_num_var = df_psfd_2014 %>% select(contains("id"), contains("overall")) %>% colnames()
+vec_num_var = df_psfd_2014 %>% select(contains("id"), contains("overall"), contains("ses")) %>% colnames()
 df_psfd_2014 = df_psfd_2014 %>% mutate(across(vec_num_var, \(x) as.numeric(as.character(x))))
 
 df_psfd_2014 %>% select(all_of(vec_num_var)) %>% summary
-
+df_psfd_2014 %>% select(ses_salary_value) %>% filter(ses_salary_value > 5000000) %>% table
 df_psfd_2014 = 
     df_psfd_2014 %>% 
-    mutate(across(c(overall_goodlife), \(x) ifelse(x > 7, NA_real_, x))) 
+    mutate(across(c(overall_goodlife), \(x) ifelse(x > 7, NA_real_, x))) %>% 
+    mutate(ses_salary_value = ifelse(ses_salary_value %in% c(9999991:9999999), NA_real_, ses_salary_value)) %>% 
+    mutate(ses_salary_range = ifelse(ses_salary_range >= 24, NA_real_, ses_salary_range)) 
+df_psfd_2014 = func_recode_sal(df_psfd_2014)
 
 df_psfd_2014 %>% select(all_of(vec_num_var)) %>% summary
 
-df_psfd_2014 %>% select(overall_happy, overall_goodlife) %>% cor_test()
+# df_psfd_2014 %>% select(overall_happy, overall_goodlife) %>% cor_test()
 df_psfd_2014 = 
     df_psfd_2014 %>% 
     mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T), 
@@ -77,7 +115,11 @@ list_var_replace_2016 =
     e03z04 = "emo_worry", e03z05 = "emo_difficult", e03z06 = "emo_depressed",
     e03z07 = "emo_down", e03z08 = "emo_pom", e03z09 = "emo_peace",
     e03z10 = "emo_no_appetite", e03z11 = "emo_sleepless", e03z12 = "emo_lonely",
-    e03z13 = "emo_unfriendly", e03z14 = "emo_dislike"
+    e03z13 = "emo_unfriendly", e03z14 = "emo_dislike",
+
+    # salary 
+    a09a01 = "ses_salary_value",
+    a09a02 = "ses_salary_range"
     )
 
 var_id_replace = match(names(list_var_replace_2016), vec_colnames_psfd_2016)
@@ -85,7 +127,7 @@ vec_colnames_psfd_2016[var_id_replace] = unname(unlist(list_var_replace_2016))
 colnames(df_psfd_2016) = vec_colnames_psfd_2016
 
 ## Clean -----
-vec_num_var = df_psfd_2016 %>% select(contains("id"), contains("overall"), contains("emo")) %>% colnames()
+vec_num_var = df_psfd_2016 %>% select(contains("id"), contains("overall"), contains("emo"), contains("ses")) %>% colnames()
 df_psfd_2016 = df_psfd_2016 %>% mutate(across(vec_num_var, \(x) as.numeric(as.character(x))))
 
 df_psfd_2016 %>% select(all_of(vec_num_var)) %>% summary
@@ -94,7 +136,10 @@ df_psfd_2016 =
     df_psfd_2016 %>% 
     mutate(across(c(overall_goodlife), \(x) ifelse(x > 7, NA_real_, x))) %>% 
     mutate(across(overall_health, \(x) ifelse(x > 5, NA_real_, x)), overall_health = 6 - overall_health) %>% 
-    mutate(across(starts_with("emo_"), \(x) ifelse(x > 6 , NA_real_, 7 - x))) 
+    mutate(across(starts_with("emo_"), \(x) ifelse(x > 6 , NA_real_, 7 - x))) %>% 
+    mutate(ses_salary_value = ifelse(ses_salary_value %in% c(9999991:9999999), NA_real_, ses_salary_value)) %>% 
+    mutate(ses_salary_range = ifelse(ses_salary_range >= 24, NA_real_, ses_salary_range)) 
+df_psfd_2016 = func_recode_sal(df_psfd_2016)
 
 df_psfd_2016 %>% select(all_of(vec_num_var)) %>% summary
 
@@ -130,7 +175,11 @@ list_var_replace_2018 =
     e03c01 = "soc_emo_support_bin", 
     e03c02 = "soc_emo_support_num",
     e03d01 = "soc_ins_support_bin",
-    e03d02 = "soc_ins_support_num"
+    e03d02 = "soc_ins_support_num", 
+
+    # salary
+    a09a01 = "ses_salary_value",
+    a09a02 = "ses_salary_range"
     )
 
 var_id_replace = match(names(list_var_replace_2018), vec_colnames_psfd_2018)
@@ -138,7 +187,7 @@ vec_colnames_psfd_2018[var_id_replace] = unname(unlist(list_var_replace_2018))
 colnames(df_psfd_2018) = vec_colnames_psfd_2018
 
 ## Clean -----
-vec_num_var = df_psfd_2018 %>% select(contains("id"), contains("overall"), contains("soc")) %>% colnames()
+vec_num_var = df_psfd_2018 %>% select(contains("id"), contains("overall"), contains("soc"), contains("ses")) %>% colnames()
 df_psfd_2018 = df_psfd_2018 %>% mutate(across(vec_num_var, \(x) as.numeric(as.character(x))))
 
 df_psfd_2018 = 
@@ -146,7 +195,10 @@ df_psfd_2018 =
     mutate(across(c(overall_happy, overall_goodlife), \(x) ifelse(x > 7, NA_real_, x))) %>% 
     mutate(across(overall_health, \(x) ifelse(x > 5, NA_real_, x))) %>% 
     mutate(across(ends_with("_bin"), \(x) ifelse(x > 2, NA_real_, x))) %>% 
-    mutate(across(ends_with("_num"), \(x) ifelse(x > 900, NA_real_, x)))
+    mutate(across(ends_with("_num"), \(x) ifelse(x > 900, NA_real_, x))) %>% 
+    mutate(ses_salary_value = ifelse(ses_salary_value %in% c(9999991:9999999), NA_real_, ses_salary_value)) %>% 
+    mutate(ses_salary_range = ifelse(ses_salary_range >= 24, NA_real_, ses_salary_range)) 
+df_psfd_2018 = func_recode_sal(df_psfd_2018)
 
 df_psfd_2018 %>% select(all_of(vec_num_var)) %>% summary
 

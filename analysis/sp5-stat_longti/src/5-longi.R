@@ -29,8 +29,8 @@ vec_dvs = c("overall_life_eval", "overall_health", "emo_wb_comp", "regret_comp",
 vec_ivs = c("supp_pos", "supp_neg", "reap_comp")
 df_sub_psfd_2012_small = df_sub_psfd_2012 %>% select(id_ind, id_house, all_of(vec_dvs), all_of(vec_ivs), soc_emo_support_num, soc_ins_support_num, gender, age, ses_sub, ses_salary_range, ses_edu) 
 colnames(df_sub_psfd_2012_small)[3:17] = str_c("t12_", colnames(df_sub_psfd_2012_small)[3:17])
-df_sub_psfd_2020_small = df_sub_psfd_2020 %>% select(id_ind, id_house, all_of(vec_dvs), all_of(vec_ivs))
-colnames(df_sub_psfd_2020_small)[3:10] = str_c("t20_", colnames(df_sub_psfd_2020_small)[3:10])
+df_sub_psfd_2020_small = df_sub_psfd_2020 %>% select(id_ind, id_house, all_of(vec_dvs), all_of(vec_ivs), ses_salary_range)
+colnames(df_sub_psfd_2020_small)[3:11] = str_c("t20_", colnames(df_sub_psfd_2020_small)[3:11])
 
 colnames(df_sub_psfd_2014)[3:length(vec_colnames_2014)] = str_c("t14_", colnames(df_sub_psfd_2014)[3:length(vec_colnames_2014)])
 colnames(df_sub_psfd_2016)[3:length(vec_colnames_2016)] = str_c("t16_", colnames(df_sub_psfd_2016)[3:length(vec_colnames_2016)])
@@ -58,6 +58,17 @@ df_sub_psfd_wide %>%
 
 df_sub_psfd_wide %>% select(t20_reap_comp, t20_supp_pos, t20_supp_neg) %>% 
     summarize(across(everything(), \(x) sum(!is.na(x)))) 
+
+df_sub_psfd_wide %>% 
+    select(contains("range")) %>% 
+    summarize(across(everything(), \(x) sd(x, na.rm = T)))
+
+df_sub_psfd_wide %>% 
+    select(t12_reap_comp, t12_supp_pos, t12_supp_neg, contains("range")) %>% 
+    cor_mat() %>%
+    cor_mark_significant()
+
+df_sub_psfd_wide = df_sub_psfd_wide %>% mutate(income_mean = rowMeans(select(., contains("salary_range")), na.rm = TRUE)) 
 
 df_sub_psfd_wide = df_sub_psfd_wide %>% mutate(across(3:last_col(), ~ scale(.x, scale = T) %>% as.numeric(), .names = "z_{.col}")) 
 

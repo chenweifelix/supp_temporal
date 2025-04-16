@@ -1,0 +1,56 @@
+TITLE:
+ri_le_income_mean
+DATA:
+FILE = "analysis/sp9-ricpm_ri/out/ri_le_income_mean.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+     t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+     t12_reap_comp id_house id_ind income_mean; 
+ MISSING=.;
+ 
+USEVARIABLES = t1_overall_life_eval t2_overall_life_eval t3_overall_life_eval
+t4_overall_life_eval t5_overall_life_eval t12_supp_pos t12_supp_neg
+t12_reap_comp id_house id_ind income_mean SupPos_income_mean SupNeg_income_mean
+Reap_income_mean;
+IDVARIABLE = id_ind; CLUSTER = id_house;
+DEFINE:
+SupPos_income_mean= t12_supp_pos*income_mean;SupNeg_income_mean=
+t12_supp_neg*income_mean;Reap_income_mean= t12_reap_comp*income_mean;
+ANALYSIS:
+ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+MODEL:
+RIy BY t1_overall_life_eval@1 t2_overall_life_eval@1 t3_overall_life_eval@1
+t4_overall_life_eval@1 t5_overall_life_eval@1;
+
+wy1 BY t1_overall_life_eval@1;
+wy2 BY t2_overall_life_eval@1;
+wy3 BY t3_overall_life_eval@1;
+wy4 BY t4_overall_life_eval@1;
+wy5 BY t5_overall_life_eval@1;
+
+t1_overall_life_eval-t5_overall_life_eval@0;
+
+wy2 ON wy1;
+wy3 ON wy2;
+wy4 ON wy3;
+wy5 ON wy4;
+
+RIy ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+
+
+RIy ON income_mean;
+RIy ON SupPos_income_mean SupNeg_income_mean Reap_income_mean (m1-m3);
+t12_supp_pos with t12_supp_neg t12_reap_comp income_mean SupPos_income_mean
+SupNeg_income_mean Reap_income_mean; t12_supp_neg with t12_reap_comp income_mean
+SupPos_income_mean SupNeg_income_mean Reap_income_mean; t12_reap_comp with
+income_mean SupPos_income_mean SupNeg_income_mean Reap_income_mean; income_mean
+with SupPos_income_mean SupNeg_income_mean Reap_income_mean;
+MODEL CONSTRAINT:
+NEW(LOW_M MED_M HIGH_M LO_SPE MED_SPE HI_SPE LO_SNE MED_SNE HI_SNE LO_REAP
+MED_REAP HI_REAP);LOW_M = -1; MED_M = 0; HIGH_M = 1;LO_SPE = b1 + m1*LOW_M;
+MED_SPE = b1 + m1*MED_M; HI_SPE = b1 + m1*HIGH_M;LO_SNE = b2 + m2*LOW_M; MED_SNE
+= b2 + m2*MED_M; HI_SNE = b2 + m2*HIGH_M;LO_REAP = b3 + m3*LOW_M; MED_REAP = b3
++ m3*MED_M; HI_REAP = b3 + m3*HIGH_M;
+OUTPUT:
+stdyx CINTERVAL

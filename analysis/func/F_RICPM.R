@@ -1,4 +1,4 @@
-F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), cov_ER = FALSE , path = NULL, mod_type = NULL, dv_short = NULL, modx = NA_character_, standardize = T, base = F){
+F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), cov_ER = FALSE , path = NULL, mod_type = NULL, dv_short = NULL, modx = NA_character_, income_by_wave = F, standardize = T, base = F){
 
     if (standardize){
         data = data %>% mutate(across(c(everything(), -id_house, -id_ind), \(x) scale(x, scale = T) %>% as.numeric())) 
@@ -54,12 +54,20 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), cov_ER = FALSE ,
 
     if (length(cov) > 0){
         if (cov_ER == TRUE){
-            dv_last_w = dv %>% str_remove("wy1-")
-            mod_cov = str_c(dv_last_w, " ON ", str_c(cov, collapse = " ") , ";")
+            if(mod_type == "resid"){
+                dv_last_w = dv %>% str_remove("wy1-")
+                mod_cov = str_c(dv_last_w, " ON ", str_c(cov, collapse = " ") , ";")}
+            }else if (mod_type == "ri"){
+                mod_cov = str_c(dv, " ON ", str_c(cov, collapse = " ") , ";")
+                }else if ("t1_income" %in% cov) { # Control for income at each wave; for the between-person model, control for the mean income 
+            mod_cov = c()
+            for (t in 1:y_waves){
+                mod_cov_t = str_c("wy", t, " ON ", str_c(cov, collapse = " ") , ";")
+                mod_cov = c(mod_cov, mod_cov_t)
+            }
         }else{
             mod_cov = str_c(dv, " ON ", str_c(cov, collapse = " ") , ";")
         }
-        
     }else {
        mod_cov = " "
     }
@@ -68,6 +76,7 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), cov_ER = FALSE ,
     mod_combine = c(mod_ri, " ", mod_within_waves, " ", mod_measurment_error, " ", mod_lagged, " ", mod_effects, " ", mod_cov)
     mod_combine = mod_combine %>% str_wrap(width = 80)
     str_mod = str_c(mod_combine, collapse = "\n")
+    
     # Title 
     if (base){
         str_title = str_c("base_", dv_short)
@@ -79,25 +88,46 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), cov_ER = FALSE ,
 
 
     if (!is.na(modx)){
-        mod_modx = str_c(dv, " ON ", str_c(modx, collapse = " ") , ";")
-        for (var_x in var_xs){
-            if (str_detect(var_x, "pos")){
-                str_int_pos = str_c("SupPos_", str_remove(modx, "t12_"))
-            } else if(str_detect(var_x, "neg")){
-                str_int_neg = str_c("SupNeg_", str_remove( modx, "t12_"))
-            } else if(str_detect(var_x, "reap")){
-                str_int_reap = str_c("Reap_", str_remove(modx, "t12_"))
-            }}
-        str_int_all = str_c(str_int_pos, str_int_neg, str_int_reap, sep = " ")
-        if (mod_type == "resid" & y_waves == 5){
-            mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m15);")
-        }else if (mod_type == "resid" & y_waves == 3){
-            mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m9);")
-        }else{
-            mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m3);")
+        if (income_by_wave == F){
+            mod_modx = str_c(dv, " ON ", str_c(modx, collapse = " ") , ";")
+            for (var_x in var_xs){
+                if (str_detect(var_x, "pos")){
+                    str_int_pos = str_c("SupPos_", str_remove(modx, "t12_"))
+                } else if(str_detect(var_x, "neg")){
+                    str_int_neg = str_c("SupNeg_", str_remove( modx, "t12_"))
+                } else if(str_detect(var_x, "reap")){
+                    str_int_reap = str_c("Reap_", str_remove(modx, "t12_"))
+                }}
+            str_int_all = str_c(str_int_pos, str_int_neg, str_int_reap, sep = " ")
+            if (mod_type == "resid" & y_waves == 5){
+                mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m15);")
+            }else if (mod_type == "resid" & y_waves == 3){
+                mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m9);")
+            }else{
+                mod_interaction = str_c(dv, " ON ", str_int_all , " (m1-m3);")
+            }
+            str_mod = str_c(str_mod, "\n", mod_modx, "\n", mod_interaction)
+            str_title = str_c(str_title, "_", str_remove(modx, "t12_"))
+        }else{ # Using income as each wave as a moderator 
+            mod_modx = c()
+            str_int_all = c()
+            para_lable = 1
+            str_income = str_c("t", 1:y_waves, "_", modx)
+            for (t in 1:y_waves){
+                str_int_pos_t =  str_c("SupPos_", str_income[t])
+                str_int_neg_t =  str_c("SupNeg_", str_income[t])
+                str_int_reap_t =  str_c("Reap_", str_income[t])
+                str_int_all_t = str_c(str_int_pos_t, str_int_neg_t, str_int_reap_t, sep = " ")
+                str_int_all = str_c(str_int_all, str_int_all_t, sep = " ")
+                para_name = str_c("(m", para_lable, "-m", para_lable+2, ")")
+                para_lable = para_lable+3
+                mod_modx_t = str_c("wy", t, " ON ", " ",str_int_all_t, para_name ,";")
+                mod_modx_income_t = str_c("wy", t, " ON ", str_income[t], ";")
+                mod_modx = c(mod_modx, mod_modx_t, mod_modx_income_t)
+            }
+            str_moderator = str_c(mod_modx, collapse = "\n")
+            str_mod = str_c(str_mod, "\n", str_moderator)
         }
-        str_mod = str_c(str_mod, "\n", mod_modx, "\n", mod_interaction)
-        str_title = str_c(str_title, "_", str_remove(modx, "t12_"))
     }else {
         str_int_all = " "
     }
@@ -112,12 +142,26 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), cov_ER = FALSE ,
         str_var_para = str_c("\n", str_var_para_usev, "\n", str_var_para)
     } 
     if (!is.na(modx)){
-        str_var_para_define_pos_modx = str_c(str_c("SupPos_", modx), "= ", str_c(str_subset(var_xs, "pos"), "*", modx),";")
-        str_var_para_define_neg_modx = str_c(str_c("SupNeg_", modx), "= ", str_c(str_subset(var_xs, "neg"), "*", modx),";")
-        str_var_para_define_reap_modx = str_c(str_c("Reap_", modx), "= ", str_c(str_subset(var_xs, "reap"), "*", modx),";")
-        str_var_para_define = str_c(str_var_para_define_pos_modx, str_var_para_define_neg_modx, str_var_para_define_reap_modx)
+        if (income_by_wave == F){
+            str_var_para_define_pos_modx = str_c(str_c("SupPos_", modx), "= ", str_c(str_subset(var_xs, "pos"), "*", modx),";")
+            str_var_para_define_neg_modx = str_c(str_c("SupNeg_", modx), "= ", str_c(str_subset(var_xs, "neg"), "*", modx),";")
+            str_var_para_define_reap_modx = str_c(str_c("Reap_", modx), "= ", str_c(str_subset(var_xs, "reap"), "*", modx),";")
+            str_var_para_define = str_c(str_var_para_define_pos_modx, str_var_para_define_neg_modx, str_var_para_define_reap_modx)    
+        }else{ # Define parameters for income interaction at each wave
+            str_var_para_define_pos_modx = c()
+            str_var_para_define_neg_modx = c()
+            str_var_para_define_reap_modx = c()
+            for (t in 1:y_waves){
+                str_int_pos_t =  str_c("SupPos_", str_income[t], "= ", str_c(str_subset(var_xs, "pos"), "*", str_income[t]), ";")
+                str_var_para_define_pos_modx = c(str_var_para_define_pos_modx, str_int_pos_t)
+                str_int_neg_t =  str_c("SupNeg_", str_income[t], "= ", str_c(str_subset(var_xs, "neg"), "*", str_income[t]), ";")
+                str_var_para_define_neg_modx = c(str_var_para_define_neg_modx, str_int_neg_t)
+                str_int_reap_t =  str_c("Reap_", str_income[t], "= ", str_c(str_subset(var_xs, "reap"), "*", str_income[t]), ";")
+                str_var_para_define_reap_modx = c(str_var_para_define_reap_modx, str_int_reap_t)
+            }
+            str_var_para_define = str_c(str_var_para_define_pos_modx, str_var_para_define_neg_modx, str_var_para_define_reap_modx, collapse = " ")    
+        }
         str_var_para_define = str_wrap(str_var_para_define, width = 80)
-        
         # Simple slopes
         str_model_constraint_new_m = "NEW(LOW_M MED_M HIGH_M " 
         if (mod_type == "ri"){
@@ -158,6 +202,9 @@ F_RICMP = function(data, var_xs, var_y, y_waves = 5, cov = c(), cov_ER = FALSE ,
     }
 
     str_corr = ""
+    if (income_by_wave == T){
+            modx = str_income
+        }
     vars = c(var_xs, modx, str_int_all, cov)
     for (i in 1:(length(vars) - 1)) {
         current <- vars[i]
