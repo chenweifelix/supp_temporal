@@ -1,0 +1,72 @@
+TITLE: TEST;
+                
+DATA:
+FILE = sp2-ricpm_within/out/resid_health_gender.dat;
+
+VARIABLE:   
+NAMES = x1-x5 t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind GENDER;
+GROUPING = GENDER (1=G1 2=G2);
+       
+MISSING=.;
+IDVARIABLE = id_ind; CLUSTER = id_house;
+ANALYSIS:   
+ESTIMATOR = MLR;
+Type = Complex;
+MODEL = NOCOV; ! Sets all default covariances to zero
+        
+MODEL:      ! Create between components (random intercepts)
+RIx BY x1@1 x2@1 x3@1 x4@1 x5@1;
+
+! Create within-person centered variables
+wx1 BY x1@1; 
+wx2 BY x2@1;
+wx3 BY x3@1; 
+wx4 BY x4@1; 
+wx5 BY x5@1;
+
+! Constrain measurement error variances to 0
+x1-x5@0;
+
+! Estimate lagged effects between within-person centered variables
+wx2 ON wx1;
+wx3 ON wx2;
+wx4 ON wx3;
+wx5 ON wx4;
+
+wx1-wx5 ON t12_supp_pos t12_supp_neg t12_reap_comp (a1-a15); 
+t12_supp_pos with t12_supp_neg t12_reap_comp;
+t12_supp_neg with t12_reap_comp;
+
+MODEL G2:   
+! Overrule multiple group factor analysis default of equal intercepts 
+! across groups
+[x1-x5];
+    
+! Overrule multiple group factor analysis default of free latent means 
+! in second group
+[wx1-wx5@0];
+[RIx@0];
+
+wx1-wx5 ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b15);
+t12_supp_pos with t12_supp_neg t12_reap_comp;
+t12_supp_neg with t12_reap_comp;
+
+MODEL CONSTRAINT:
+NEW(diff1-diff15);
+diff1 = a1-b1;
+diff2 = a2-b2;
+diff3 = a3-b3;
+diff4 = a4-b4;
+diff5 = a5-b5;
+diff6 = a6-b6;
+diff7 = a7-b7;
+diff8 = a8-b8;
+diff9 = a9-b9;
+diff10 = a10-b10;
+diff11 = a11-b11;
+diff12 = a12-b12;
+diff13 = a13-b13;
+diff14 = a14-b14;
+diff15 = a15-b15;
+
+OUTPUT: STDYX;

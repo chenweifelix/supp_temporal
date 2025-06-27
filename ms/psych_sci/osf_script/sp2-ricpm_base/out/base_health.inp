@@ -1,0 +1,35 @@
+TITLE:
+base_health
+DATA:
+FILE = "sp2-ricpm_base/out/base_health.dat";
+ 
+VARIABLE:
+NAMES = t1_overall_health t2_overall_health t3_overall_health t4_overall_health
+     t5_overall_health id_house id_ind; 
+ MISSING=.;
+ IDVARIABLE = id_ind; CLUSTER = id_house;
+ANALYSIS:
+ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+MODEL:
+RIy BY t1_overall_health@1 t2_overall_health@1 t3_overall_health@1
+t4_overall_health@1 t5_overall_health@1;
+
+wy1 BY t1_overall_health@1;
+wy2 BY t2_overall_health@1;
+wy3 BY t3_overall_health@1;
+wy4 BY t4_overall_health@1;
+wy5 BY t5_overall_health@1;
+
+t1_overall_health-t5_overall_health@0;
+
+wy2 ON wy1;
+wy3 ON wy2;
+wy4 ON wy3;
+wy5 ON wy4;
+
+
+
+
+with ;
+OUTPUT:
+stdyx CINTERVAL

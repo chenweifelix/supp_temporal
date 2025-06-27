@@ -1,0 +1,896 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+06/27/2025  12:31 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  ri_emo_clt
+  DATA:
+  FILE = "sp2-ricpm_between/out/ri_emo_clt.dat";
+
+  VARIABLE:
+  NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+       t12_reap_comp id_house id_ind t12_age t12_ses_salary_range t12_gender;
+   MISSING=.;
+   IDVARIABLE = id_ind; CLUSTER = id_house;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+  wy1 BY t1_emo_wb_comp@1;
+  wy2 BY t2_emo_wb_comp@1;
+  wy3 BY t3_emo_wb_comp@1;
+
+  t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+
+  RIy ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+
+  RIy ON t12_age t12_ses_salary_range t12_gender;
+  t12_supp_pos with t12_supp_neg t12_reap_comp t12_age t12_ses_salary_range
+  t12_gender; t12_supp_neg with t12_reap_comp t12_age t12_ses_salary_range
+  t12_gender; t12_reap_comp with t12_age t12_ses_salary_range t12_gender; with
+  t12_age t12_ses_salary_range t12_gender; t12_age with t12_ses_salary_range
+  t12_gender; t12_ses_salary_range with t12_gender;
+  OUTPUT:
+  stdyx CINTERVAL
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+ri_emo_clt
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                    3
+Number of independent variables                                  6
+Number of continuous latent variables                            4
+
+Observed dependent variables
+
+  Continuous
+   T1_EMO_WB_  T2_EMO_WB_  T3_EMO_WB_
+
+Observed independent variables
+   T12_SUPP    T12_SUPP    T12_REAP    T12_AGE     T12_SES_    T12_GEND
+
+Continuous latent variables
+   RIY         WY1         WY2         WY3
+
+Variables with special functions
+
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  sp2-ricpm_between/out/ri_emo_clt.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            24
+     Number of clusters                       4072
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       1.000
+ T2_EMO_W       0.867         0.867
+ T3_EMO_W       0.745         0.736         0.745
+ T12_SUPP       0.997         0.866         0.744         0.997
+ T12_SUPP       0.996         0.865         0.743         0.994         0.996
+ T12_REAP       0.995         0.865         0.744         0.994         0.994
+ T12_AGE        1.000         0.867         0.745         0.997         0.995
+ T12_SES_       0.993         0.861         0.741         0.990         0.989
+ T12_GEND       1.000         0.867         0.745         0.997         0.996
+
+
+           Covariance Coverage
+              T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________
+ T12_REAP       0.995
+ T12_AGE        0.995         1.000
+ T12_SES_       0.989         0.993         0.993
+ T12_GEND       0.995         1.000         0.993         1.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_EMO_WB_COMP        2.993      -0.232       1.067    0.02%       2.600      2.867      3.000
+            4990.000       0.244      -0.016       4.000    1.50%       3.133      3.400
+     T2_EMO_WB_COMP        4.604      -0.339       1.571    0.05%       4.071      4.500      4.643
+            4327.000       0.454       0.161       6.000    1.16%       4.786      5.143
+     T3_EMO_WB_COMP        2.954      -0.125       1.000    0.05%       2.533      2.800      2.933
+            3717.000       0.269      -0.019       4.000    2.13%       3.067      3.400
+     T12_SUPP_POS          3.242       0.447       1.000   12.95%       2.000      3.000      3.000
+            4974.000       2.351      -0.649       7.000    1.49%       3.000      5.000
+     T12_SUPP_NEG          4.415      -0.436       1.000    3.82%       3.000      5.000      5.000
+            4968.000       2.325      -0.760       7.000    4.37%       5.000      6.000
+     T12_REAP_COMP         5.098      -1.027       1.000    0.56%       4.333      5.000      5.000
+            4967.000       1.058       1.780       7.000    2.72%       5.333      6.000
+     T12_AGE              42.828       0.851      26.000    1.90%      31.000     33.000     34.000
+            4988.000     226.163      -0.716      78.000    0.02%      40.000     59.000
+     T12_SES_SALARY_       4.262       1.459       0.000   26.81%       0.000      4.000      5.000
+            4957.000      13.818       5.017      23.000    0.56%       5.000      7.000
+     T12_GENDER            1.475       0.100       1.000   52.51%       1.000      1.000      1.000
+            4990.000       0.249      -1.990       2.000   47.49%       2.000      2.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+     THE STANDARD ERRORS OF THE MODEL PARAMETER ESTIMATES MAY NOT BE
+     TRUSTWORTHY FOR SOME PARAMETERS DUE TO A NON-POSITIVE DEFINITE
+     FIRST-ORDER DERIVATIVE PRODUCT MATRIX.  THIS MAY BE DUE TO THE STARTING
+     VALUES BUT MAY ALSO BE AN INDICATION OF MODEL NONIDENTIFICATION.  THE
+     CONDITION NUMBER IS       0.274D-20.  PROBLEM INVOLVING THE FOLLOWING PARAMETER:
+     Parameter 42, T12_GENDER
+
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       42
+
+Loglikelihood
+
+          H0 Value                      -70806.315
+          H0 Scaling Correction Factor      1.1599
+            for MLR
+          H1 Value                      -70749.776
+          H1 Scaling Correction Factor      1.1447
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                  141696.631
+          Bayesian (BIC)                141970.269
+          Sample-Size Adjusted BIC      141836.807
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                            103.595*
+          Degrees of Freedom                    12
+          P-Value                           0.0000
+          Scaling Correction Factor         1.0915
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.039
+          90 Percent C.I.                    0.032  0.046
+          Probability RMSEA <= .05           0.995
+
+CFI/TLI
+
+          CFI                                0.975
+          TLI                                0.956
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           3651.832
+          Degrees of Freedom                    21
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.019
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY1      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      BY
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY3      BY
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      ON
+    WY1                0.309      0.049      6.267      0.000
+
+ WY3      ON
+    WY2                0.184      0.017     10.587      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.041      0.004     -9.042      0.000
+    T12_SUPP_N         0.003      0.005      0.647      0.518
+    T12_REAP_C         0.104      0.007     14.171      0.000
+    T12_AGE            0.009      0.000     19.558      0.000
+    T12_SES_SA         0.017      0.002      9.501      0.000
+    T12_GENDER        -0.083      0.013     -6.498      0.000
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.699      0.036     19.232      0.000
+    T12_REAP_C        -0.047      0.025     -1.839      0.066
+    T12_AGE            3.188      0.339      9.412      0.000
+    T12_SES_SA        -0.248      0.083     -2.985      0.003
+    T12_GENDER        -0.132      0.011    -12.384      0.000
+
+ T12_SUPP WITH
+    T12_REAP_C         0.378      0.028     13.543      0.000
+    T12_AGE           -1.476      0.340     -4.338      0.000
+    T12_SES_SA         0.497      0.080      6.220      0.000
+    T12_GENDER        -0.132      0.011    -12.328      0.000
+
+ T12_REAP WITH
+    T12_AGE           -2.598      0.243    -10.702      0.000
+    T12_SES_SA         0.448      0.057      7.896      0.000
+    T12_GENDER         0.012      0.007      1.631      0.103
+
+ T12_AGE  WITH
+    T12_SES_SA       -21.245      0.773    -27.500      0.000
+    T12_GENDER         0.701      0.107      6.557      0.000
+
+ T12_SES_ WITH
+    T12_GENDER        -0.465      0.025    -18.363      0.000
+
+ Means
+    T12_SUPP_P         3.242      0.022    146.196      0.000
+    T12_SUPP_N         4.414      0.022    202.872      0.000
+    T12_REAP_C         5.097      0.015    344.926      0.000
+    T12_AGE           42.830      0.197    217.709      0.000
+    T12_SES_SA         4.262      0.053     80.952      0.000
+    T12_GENDER         1.475      0.007    207.043      0.000
+
+ Intercepts
+    T1_EMO_WB_         2.245      0.053     42.754      0.000
+    T2_EMO_WB_         3.855      0.053     72.881      0.000
+    T3_EMO_WB_         2.205      0.052     42.061      0.000
+
+ Variances
+    T12_SUPP_P         2.351      0.039     59.586      0.000
+    T12_SUPP_N         2.325      0.037     63.080      0.000
+    T12_REAP_C         1.059      0.029     36.042      0.000
+    T12_AGE          226.151      3.608     62.680      0.000
+    T12_SES_SA        13.811      0.518     26.649      0.000
+    T12_GENDER         0.249      0.000    698.702      0.000
+    WY1                0.104      0.005     21.713      0.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000      0.000    999.000    999.000
+    T2_EMO_WB_         0.000      0.000    999.000    999.000
+    T3_EMO_WB_         0.000      0.000    999.000    999.000
+    RIY                0.113      0.005     23.856      0.000
+    WY2                0.302      0.009     34.902      0.000
+    WY3                0.118      0.004     27.811      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         0.758      0.012     65.707      0.000
+    T2_EMO_WB_         0.558      0.011     52.193      0.000
+    T3_EMO_WB_         0.722      0.011     67.731      0.000
+
+ WY1      BY
+    T1_EMO_WB_         0.652      0.013     48.573      0.000
+
+ WY2      BY
+    T2_EMO_WB_         0.830      0.007    115.567      0.000
+
+ WY3      BY
+    T3_EMO_WB_         0.692      0.011     62.085      0.000
+
+ WY2      ON
+    WY1                0.179      0.029      6.225      0.000
+
+ WY3      ON
+    WY2                0.286      0.026     10.984      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.166      0.018     -9.115      0.000
+    T12_SUPP_N         0.012      0.019      0.647      0.518
+    T12_REAP_C         0.284      0.020     14.537      0.000
+    T12_AGE            0.363      0.019     19.469      0.000
+    T12_SES_SA         0.169      0.018      9.656      0.000
+    T12_GENDER        -0.111      0.017     -6.544      0.000
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.299      0.014     20.855      0.000
+    T12_REAP_C        -0.030      0.016     -1.834      0.067
+    T12_AGE            0.138      0.014      9.597      0.000
+    T12_SES_SA        -0.043      0.015     -2.986      0.003
+    T12_GENDER        -0.173      0.014    -12.510      0.000
+
+ T12_SUPP WITH
+    T12_REAP_C         0.241      0.017     14.379      0.000
+    T12_AGE           -0.064      0.015     -4.354      0.000
+    T12_SES_SA         0.088      0.014      6.244      0.000
+    T12_GENDER        -0.173      0.014    -12.480      0.000
+
+ T12_REAP WITH
+    T12_AGE           -0.168      0.015    -11.346      0.000
+    T12_SES_SA         0.117      0.015      8.057      0.000
+    T12_GENDER         0.023      0.014      1.631      0.103
+
+ T12_AGE  WITH
+    T12_SES_SA        -0.380      0.014    -27.666      0.000
+    T12_GENDER         0.093      0.014      6.584      0.000
+
+ T12_SES_ WITH
+    T12_GENDER        -0.251      0.013    -19.347      0.000
+
+ Means
+    T12_SUPP_P         2.114      0.018    116.462      0.000
+    T12_SUPP_N         2.895      0.031     92.052      0.000
+    T12_REAP_C         4.953      0.077     64.217      0.000
+    T12_AGE            2.848      0.015    193.669      0.000
+    T12_SES_SA         1.147      0.018     63.848      0.000
+    T12_GENDER         2.954      0.012    243.054      0.000
+
+ Intercepts
+    T1_EMO_WB_         4.537      0.123     36.875      0.000
+    T2_EMO_WB_         5.731      0.107     53.395      0.000
+    T3_EMO_WB_         4.245      0.118     35.939      0.000
+
+ Variances
+    T12_SUPP_P         1.000      0.000    999.000    999.000
+    T12_SUPP_N         1.000      0.000    999.000    999.000
+    T12_REAP_C         1.000      0.000    999.000    999.000
+    T12_AGE            1.000      0.000    999.000    999.000
+    T12_SES_SA         1.000      0.000    999.000    999.000
+    T12_GENDER         1.000      0.000    999.000    999.000
+    WY1                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000    999.000    999.000    999.000
+    T2_EMO_WB_         0.000    999.000    999.000    999.000
+    T3_EMO_WB_         0.000    999.000    999.000    999.000
+    RIY                0.806      0.015     55.488      0.000
+    WY2                0.968      0.010     94.243      0.000
+    WY3                0.918      0.015     61.561      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_EMO_W           1.000    999.000    999.000    999.000
+    T2_EMO_W           1.000    999.000    999.000    999.000
+    T3_EMO_W           1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    RIY                0.194      0.015     13.388      0.000
+    WY2                0.032      0.010      3.113      0.002
+    WY3                0.082      0.015      5.492      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.148E-06
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY1      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      BY
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY3      BY
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      ON
+    WY1              0.182       0.213       0.228       0.309       0.391       0.406       0.437
+
+ WY3      ON
+    WY2              0.139       0.150       0.156       0.184       0.213       0.218       0.229
+
+ RIY      ON
+    T12_SUPP_P      -0.052      -0.049      -0.048      -0.041      -0.033      -0.032      -0.029
+    T12_SUPP_N      -0.009      -0.006      -0.005       0.003       0.011       0.012       0.015
+    T12_REAP_C       0.085       0.089       0.092       0.104       0.116       0.118       0.123
+    T12_AGE          0.008       0.008       0.008       0.009       0.010       0.010       0.010
+    T12_SES_SA       0.012       0.014       0.014       0.017       0.020       0.021       0.022
+    T12_GENDER      -0.116      -0.108      -0.104      -0.083      -0.062      -0.058      -0.050
+
+ T12_SUPP WITH
+    T12_SUPP_N       0.605       0.628       0.639       0.699       0.759       0.770       0.793
+    T12_REAP_C      -0.112      -0.097      -0.089      -0.047      -0.005       0.003       0.019
+    T12_AGE          2.315       2.524       2.631       3.188       3.745       3.852       4.060
+    T12_SES_SA      -0.461      -0.410      -0.384      -0.248      -0.111      -0.085      -0.034
+    T12_GENDER      -0.160      -0.153      -0.150      -0.132      -0.115      -0.111      -0.105
+
+ T12_SUPP WITH
+    T12_REAP_C       0.306       0.323       0.332       0.378       0.424       0.433       0.450
+    T12_AGE         -2.352      -2.143      -2.035      -1.476      -0.916      -0.809      -0.599
+    T12_SES_SA       0.291       0.340       0.366       0.497       0.629       0.654       0.703
+    T12_GENDER      -0.159      -0.153      -0.149      -0.132      -0.114      -0.111      -0.104
+
+ T12_REAP WITH
+    T12_AGE         -3.223      -3.074      -2.997      -2.598      -2.199      -2.122      -1.973
+    T12_SES_SA       0.302       0.337       0.354       0.448       0.541       0.559       0.594
+    T12_GENDER      -0.007      -0.002       0.000       0.012       0.024       0.026       0.031
+
+ T12_AGE  WITH
+    T12_SES_SA     -23.234     -22.759     -22.515     -21.245     -19.974     -19.730     -19.255
+    T12_GENDER       0.426       0.491       0.525       0.701       0.877       0.910       0.976
+
+ T12_SES_ WITH
+    T12_GENDER      -0.530      -0.515      -0.507      -0.465      -0.423      -0.415      -0.400
+
+ Means
+    T12_SUPP         3.185       3.199       3.206       3.242       3.279       3.286       3.299
+    T12_SUPP         4.358       4.371       4.378       4.414       4.450       4.456       4.470
+    T12_REAP         5.059       5.068       5.073       5.097       5.121       5.126       5.135
+    T12_AGE         42.323      42.445      42.506      42.830      43.154      43.216      43.337
+    T12_SES_         4.126       4.159       4.176       4.262       4.349       4.365       4.398
+    T12_GEND         1.457       1.461       1.463       1.475       1.487       1.489       1.493
+
+ Intercepts
+    T1_EMO_W         2.110       2.142       2.159       2.245       2.331       2.348       2.380
+    T2_EMO_W         3.719       3.751       3.768       3.855       3.942       3.959       3.991
+    T3_EMO_W         2.070       2.102       2.119       2.205       2.291       2.308       2.340
+
+ Variances
+    T12_SUPP         2.249       2.274       2.286       2.351       2.416       2.428       2.453
+    T12_SUPP         2.230       2.253       2.265       2.325       2.386       2.398       2.420
+    T12_REAP         0.983       1.001       1.010       1.059       1.107       1.116       1.134
+    T12_AGE        216.858     219.080     220.216     226.151     232.087     233.223     235.445
+    T12_SES_        12.476      12.795      12.959      13.811      14.664      14.827      15.146
+    T12_GEND         0.248       0.249       0.249       0.249       0.250       0.250       0.250
+    WY1              0.092       0.095       0.096       0.104       0.112       0.113       0.116
+
+ Residual Variances
+    T1_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T2_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T3_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    RIY              0.101       0.104       0.106       0.113       0.121       0.123       0.126
+    WY2              0.279       0.285       0.288       0.302       0.316       0.319       0.324
+    WY3              0.108       0.110       0.111       0.118       0.125       0.127       0.129
+
+
+CONFIDENCE INTERVALS OF STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       0.729       0.736       0.739       0.758       0.777       0.781       0.788
+    T2_EMO_WB_       0.530       0.537       0.540       0.558       0.575       0.579       0.585
+    T3_EMO_WB_       0.695       0.701       0.705       0.722       0.740       0.743       0.750
+
+ WY1      BY
+    T1_EMO_WB_       0.617       0.626       0.630       0.652       0.674       0.678       0.687
+
+ WY2      BY
+    T2_EMO_WB_       0.811       0.816       0.818       0.830       0.842       0.844       0.848
+
+ WY3      BY
+    T3_EMO_WB_       0.663       0.670       0.673       0.692       0.710       0.713       0.720
+
+ WY2      ON
+    WY1              0.105       0.123       0.132       0.179       0.226       0.235       0.253
+
+ WY3      ON
+    WY2              0.219       0.235       0.243       0.286       0.329       0.337       0.353
+
+ RIY      ON
+    T12_SUPP_P      -0.213      -0.202      -0.196      -0.166      -0.136      -0.130      -0.119
+    T12_SUPP_N      -0.037      -0.025      -0.019       0.012       0.044       0.050       0.062
+    T12_REAP_C       0.234       0.246       0.252       0.284       0.317       0.323       0.335
+    T12_AGE          0.315       0.326       0.332       0.363       0.393       0.399       0.411
+    T12_SES_SA       0.124       0.135       0.140       0.169       0.198       0.203       0.214
+    T12_GENDER      -0.154      -0.144      -0.139      -0.111      -0.083      -0.078      -0.067
+
+ T12_SUPP WITH
+    T12_SUPP_N       0.262       0.271       0.275       0.299       0.322       0.327       0.336
+    T12_REAP_C      -0.071      -0.061      -0.056      -0.030      -0.003       0.002       0.012
+    T12_AGE          0.101       0.110       0.115       0.138       0.162       0.166       0.175
+    T12_SES_SA      -0.081      -0.072      -0.067      -0.043      -0.020      -0.015      -0.006
+    T12_GENDER      -0.208      -0.200      -0.195      -0.173      -0.150      -0.146      -0.137
+
+ T12_SUPP WITH
+    T12_REAP_C       0.198       0.208       0.213       0.241       0.269       0.274       0.284
+    T12_AGE         -0.102      -0.093      -0.089      -0.064      -0.040      -0.035      -0.026
+    T12_SES_SA       0.052       0.060       0.065       0.088       0.111       0.115       0.124
+    T12_GENDER      -0.209      -0.200      -0.196      -0.173      -0.150      -0.146      -0.137
+
+ T12_REAP WITH
+    T12_AGE         -0.206      -0.197      -0.192      -0.168      -0.144      -0.139      -0.130
+    T12_SES_SA       0.080       0.089       0.093       0.117       0.141       0.146       0.155
+    T12_GENDER      -0.013      -0.005       0.000       0.023       0.046       0.051       0.060
+
+ T12_AGE  WITH
+    T12_SES_SA      -0.416      -0.407      -0.403      -0.380      -0.358      -0.353      -0.345
+    T12_GENDER       0.057       0.066       0.070       0.093       0.117       0.121       0.130
+
+ T12_SES_ WITH
+    T12_GENDER      -0.284      -0.276      -0.272      -0.251      -0.229      -0.225      -0.217
+
+ Means
+    T12_SUPP         2.068       2.079       2.085       2.114       2.144       2.150       2.161
+    T12_SUPP         2.814       2.833       2.843       2.895       2.946       2.956       2.976
+    T12_REAP         4.755       4.802       4.827       4.953       5.080       5.105       5.152
+    T12_AGE          2.810       2.819       2.824       2.848       2.872       2.877       2.886
+    T12_SES_         1.101       1.112       1.117       1.147       1.176       1.182       1.193
+    T12_GEND         2.922       2.930       2.934       2.954       2.974       2.977       2.985
+
+ Intercepts
+    T1_EMO_W         4.220       4.296       4.335       4.537       4.739       4.778       4.854
+    T2_EMO_W         5.454       5.520       5.554       5.731       5.907       5.941       6.007
+    T3_EMO_W         3.941       4.013       4.050       4.245       4.439       4.476       4.549
+
+ Variances
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_REAP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_AGE          1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_SES_         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_GEND         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    WY1              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ Residual Variances
+    T1_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T2_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T3_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    RIY              0.768       0.777       0.782       0.806       0.830       0.834       0.843
+    WY2              0.942       0.948       0.951       0.968       0.985       0.988       0.994
+    WY3              0.880       0.889       0.894       0.918       0.943       0.947       0.957
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION
+
+
+           NU
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+                  1             2             3             0             0
+
+
+           NU
+              T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________
+                  0             0             0             0
+
+
+           LAMBDA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W           0             0             0             0             0
+ T2_EMO_W           0             0             0             0             0
+ T3_EMO_W           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ T12_AGE            0             0             0             0             0
+ T12_SES_           0             0             0             0             0
+ T12_GEND           0             0             0             0             0
+
+
+           LAMBDA
+              T12_SUPP      T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________      ________
+ T1_EMO_W           0             0             0             0             0
+ T2_EMO_W           0             0             0             0             0
+ T3_EMO_W           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ T12_AGE            0             0             0             0             0
+ T12_SES_           0             0             0             0             0
+ T12_GEND           0             0             0             0             0
+
+
+           THETA
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W           0
+ T2_EMO_W           0             0
+ T3_EMO_W           0             0             0
+ T12_SUPP           0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ T12_AGE            0             0             0             0             0
+ T12_SES_           0             0             0             0             0
+ T12_GEND           0             0             0             0             0
+
+
+           THETA
+              T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________
+ T12_REAP           0
+ T12_AGE            0             0
+ T12_SES_           0             0             0
+ T12_GEND           0             0             0             0
+
+
+           ALPHA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+                  0             0             0             0             4
+
+
+           ALPHA
+              T12_SUPP      T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________      ________
+                  5             6             7             8             9
+
+
+           BETA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ RIY                0             0             0             0            10
+ WY1                0             0             0             0             0
+ WY2                0            16             0             0             0
+ WY3                0             0            17             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ T12_AGE            0             0             0             0             0
+ T12_SES_           0             0             0             0             0
+ T12_GEND           0             0             0             0             0
+
+
+           BETA
+              T12_SUPP      T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________      ________
+ RIY               11            12            13            14            15
+ WY1                0             0             0             0             0
+ WY2                0             0             0             0             0
+ WY3                0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ T12_AGE            0             0             0             0             0
+ T12_SES_           0             0             0             0             0
+ T12_GEND           0             0             0             0             0
+
+
+           PSI
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ RIY               18
+ WY1                0            19
+ WY2                0             0            20
+ WY3                0             0             0            21
+ T12_SUPP           0             0             0             0            22
+ T12_SUPP           0             0             0             0            23
+ T12_REAP           0             0             0             0            25
+ T12_AGE            0             0             0             0            28
+ T12_SES_           0             0             0             0            32
+ T12_GEND           0             0             0             0            37
+
+
+           PSI
+              T12_SUPP      T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________      ________
+ T12_SUPP          24
+ T12_REAP          26            27
+ T12_AGE           29            30            31
+ T12_SES_          33            34            35            36
+ T12_GEND          38            39            40            41            42
+
+
+     STARTING VALUES
+
+
+           NU
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+                2.993         4.604         2.954         0.000         0.000
+
+
+           NU
+              T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       1.000         1.000         0.000         0.000         0.000
+ T2_EMO_W       1.000         0.000         1.000         0.000         0.000
+ T3_EMO_W       1.000         0.000         0.000         1.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         1.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ T12_AGE        0.000         0.000         0.000         0.000         0.000
+ T12_SES_       0.000         0.000         0.000         0.000         0.000
+ T12_GEND       0.000         0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              T12_SUPP      T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________      ________
+ T1_EMO_W       0.000         0.000         0.000         0.000         0.000
+ T2_EMO_W       0.000         0.000         0.000         0.000         0.000
+ T3_EMO_W       0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       1.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         1.000         0.000         0.000         0.000
+ T12_AGE        0.000         0.000         1.000         0.000         0.000
+ T12_SES_       0.000         0.000         0.000         1.000         0.000
+ T12_GEND       0.000         0.000         0.000         0.000         1.000
+
+
+           THETA
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       0.000
+ T2_EMO_W       0.000         0.000
+ T3_EMO_W       0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ T12_AGE        0.000         0.000         0.000         0.000         0.000
+ T12_SES_       0.000         0.000         0.000         0.000         0.000
+ T12_GEND       0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________
+ T12_REAP       0.000
+ T12_AGE        0.000         0.000
+ T12_SES_       0.000         0.000         0.000
+ T12_GEND       0.000         0.000         0.000         0.000
+
+
+           ALPHA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         3.242
+
+
+           ALPHA
+              T12_SUPP      T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________      ________
+                4.415         5.098        42.828         4.262         1.475
+
+
+           BETA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ RIY            0.000         0.000         0.000         0.000         0.000
+ WY1            0.000         0.000         0.000         0.000         0.000
+ WY2            0.000         0.000         0.000         0.000         0.000
+ WY3            0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ T12_AGE        0.000         0.000         0.000         0.000         0.000
+ T12_SES_       0.000         0.000         0.000         0.000         0.000
+ T12_GEND       0.000         0.000         0.000         0.000         0.000
+
+
+           BETA
+              T12_SUPP      T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________      ________
+ RIY            0.000         0.000         0.000         0.000         0.000
+ WY1            0.000         0.000         0.000         0.000         0.000
+ WY2            0.000         0.000         0.000         0.000         0.000
+ WY3            0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ T12_AGE        0.000         0.000         0.000         0.000         0.000
+ T12_SES_       0.000         0.000         0.000         0.000         0.000
+ T12_GEND       0.000         0.000         0.000         0.000         0.000
+
+
+           PSI
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ RIY            0.050
+ WY1            0.000         0.050
+ WY2            0.000         0.000         0.050
+ WY3            0.000         0.000         0.000         0.050
+ T12_SUPP       0.000         0.000         0.000         0.000         1.176
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ T12_AGE        0.000         0.000         0.000         0.000         0.000
+ T12_SES_       0.000         0.000         0.000         0.000         0.000
+ T12_GEND       0.000         0.000         0.000         0.000         0.000
+
+
+           PSI
+              T12_SUPP      T12_REAP      T12_AGE       T12_SES_      T12_GEND
+              ________      ________      ________      ________      ________
+ T12_SUPP       1.163
+ T12_REAP       0.000         0.529
+ T12_AGE        0.000         0.000       113.081
+ T12_SES_       0.000         0.000         0.000         6.909
+ T12_GEND       0.000         0.000         0.000         0.000         0.125
+
+
+     Beginning Time:  12:31:10
+        Ending Time:  12:31:10
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

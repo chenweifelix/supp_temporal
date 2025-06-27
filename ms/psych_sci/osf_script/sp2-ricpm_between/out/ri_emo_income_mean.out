@@ -1,0 +1,663 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+06/27/2025  12:31 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  ri_emo_income_mean
+  DATA:
+  FILE = "sp2-ricpm_between/out/ri_emo_income_mean.dat";
+
+  VARIABLE:
+  NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+       t12_reap_comp id_house id_ind income_mean;
+   MISSING=.;
+
+  USEVARIABLES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos
+  t12_supp_neg t12_reap_comp id_house id_ind income_mean SupPos_income_mean
+  SupNeg_income_mean Reap_income_mean;
+  IDVARIABLE = id_ind; CLUSTER = id_house;
+  DEFINE:
+  SupPos_income_mean= t12_supp_pos*income_mean;SupNeg_income_mean=
+  t12_supp_neg*income_mean;Reap_income_mean= t12_reap_comp*income_mean;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+  wy1 BY t1_emo_wb_comp@1;
+  wy2 BY t2_emo_wb_comp@1;
+  wy3 BY t3_emo_wb_comp@1;
+
+  t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+
+  RIy ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+
+
+  RIy ON income_mean;
+  RIy ON SupPos_income_mean SupNeg_income_mean Reap_income_mean (m1-m3);
+  t12_supp_pos with t12_supp_neg t12_reap_comp income_mean SupPos_income_mean
+  SupNeg_income_mean Reap_income_mean; t12_supp_neg with t12_reap_comp income_mean
+  SupPos_income_mean SupNeg_income_mean Reap_income_mean; t12_reap_comp with
+  income_mean SupPos_income_mean SupNeg_income_mean Reap_income_mean; income_mean
+  with SupPos_income_mean SupNeg_income_mean Reap_income_mean;
+  MODEL CONSTRAINT:
+  NEW(LOW_M MED_M HIGH_M LO_SPE MED_SPE HI_SPE LO_SNE MED_SNE HI_SNE LO_REAP
+  MED_REAP HI_REAP);LOW_M = -1; MED_M = 0; HIGH_M = 1;LO_SPE = b1 + m1*LOW_M;
+  MED_SPE = b1 + m1*MED_M; HI_SPE = b1 + m1*HIGH_M;LO_SNE = b2 + m2*LOW_M; MED_SNE
+  = b2 + m2*MED_M; HI_SNE = b2 + m2*HIGH_M;LO_REAP = b3 + m3*LOW_M; MED_REAP = b3
+  + m3*MED_M; HI_REAP = b3 + m3*HIGH_M;
+  OUTPUT:
+  stdyx CINTERVAL
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+ri_emo_income_mean
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                    3
+Number of independent variables                                  7
+Number of continuous latent variables                            4
+
+Observed dependent variables
+
+  Continuous
+   T1_EMO_WB_  T2_EMO_WB_  T3_EMO_WB_
+
+Observed independent variables
+   T12_SUPP    T12_SUPP    T12_REAP    INCOME_M    SUPPOS_I    SUPNEG_I
+   REAP_INC
+
+Continuous latent variables
+   RIY         WY1         WY2         WY3
+
+Variables with special functions
+
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  sp2-ricpm_between/out/ri_emo_income_mean.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            21
+     Number of clusters                       4072
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       1.000
+ T2_EMO_W       0.867         0.867
+ T3_EMO_W       0.745         0.736         0.745
+ T12_SUPP       0.997         0.866         0.744         0.997
+ T12_SUPP       0.996         0.865         0.743         0.994         0.996
+ T12_REAP       0.995         0.865         0.744         0.994         0.994
+ INCOME_M       1.000         0.867         0.745         0.997         0.995
+ SUPPOS_I       0.997         0.866         0.744         0.997         0.994
+ SUPNEG_I       0.995         0.865         0.743         0.994         0.995
+ REAP_INC       0.995         0.865         0.744         0.994         0.994
+
+
+           Covariance Coverage
+              T12_REAP      INCOME_M      SUPPOS_I      SUPNEG_I      REAP_INC
+              ________      ________      ________      ________      ________
+ T12_REAP       0.995
+ INCOME_M       0.995         1.000
+ SUPPOS_I       0.994         0.997         0.997
+ SUPNEG_I       0.994         0.995         0.994         0.995
+ REAP_INC       0.995         0.995         0.994         0.994         0.995
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_EMO_WB_COMP        2.993      -0.232       1.067    0.02%       2.600      2.867      3.000
+            4990.000       0.244      -0.016       4.000    1.50%       3.133      3.400
+     T2_EMO_WB_COMP        4.604      -0.339       1.571    0.05%       4.071      4.500      4.643
+            4327.000       0.454       0.161       6.000    1.16%       4.786      5.143
+     T3_EMO_WB_COMP        2.954      -0.125       1.000    0.05%       2.533      2.800      2.933
+            3717.000       0.269      -0.019       4.000    2.13%       3.067      3.400
+     T12_SUPP_POS          3.242       0.447       1.000   12.95%       2.000      3.000      3.000
+            4974.000       2.351      -0.649       7.000    1.49%       3.000      5.000
+     T12_SUPP_NEG          4.415      -0.436       1.000    3.82%       3.000      5.000      5.000
+            4968.000       2.325      -0.760       7.000    4.37%       5.000      6.000
+     T12_REAP_COMP         5.098      -1.027       1.000    0.56%       4.333      5.000      5.000
+            4967.000       1.058       1.780       7.000    2.72%       5.333      6.000
+     INCOME_MEAN           4.577       0.969       0.000   18.54%       0.400      3.800      4.600
+            4989.000      13.602       2.081      23.000    0.10%       5.200      7.200
+     SUPPOS_INCOME_M      14.533       1.998       0.000   18.38%       1.200      8.400     12.000
+            4973.000     211.572       8.070     138.000    0.04%      15.000     24.000
+     SUPNEG_INCOME_M      20.916       1.400       0.000   18.30%       1.600     13.200     18.000
+            4967.000     373.924       3.383     138.000    0.02%      23.750     34.800
+     REAP_INCOME_MEA      23.950       1.202       0.000   18.32%       2.000     17.733     23.000
+            4966.000     416.055       2.833     140.600    0.02%      27.500     37.600
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       45
+
+Loglikelihood
+
+          H0 Value                     -105507.093
+          H0 Scaling Correction Factor      1.6864
+            for MLR
+          H1 Value                      -91885.399
+          H1 Scaling Correction Factor      1.7359
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                  211104.186
+          Bayesian (BIC)                211397.369
+          Sample-Size Adjusted BIC      211254.375
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                          14746.701*
+          Degrees of Freedom                    20
+          P-Value                           0.0000
+          Scaling Correction Factor         1.8474
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.384
+          90 Percent C.I.                    0.379  0.389
+          Probability RMSEA <= .05           0.000
+
+CFI/TLI
+
+          CFI                                0.000
+          TLI                               -4.493
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           3241.101
+          Degrees of Freedom                    24
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              1.767
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY1      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      BY
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY3      BY
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      ON
+    WY1                0.310      0.054      5.753      0.000
+
+ WY3      ON
+    WY2                0.197      0.017     11.295      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.023      0.008     -3.033      0.002
+    T12_SUPP_N         0.000      0.008     -0.038      0.970
+    T12_REAP_C         0.086      0.012      7.122      0.000
+    INCOME_MEA         0.001      0.011      0.067      0.946
+    SUPPOS_INC        -0.001      0.001     -0.460      0.645
+    SUPNEG_INC         0.001      0.001      0.486      0.627
+    REAP_INCOM         0.000      0.002      0.153      0.878
+
+ T12_SUPP WITH
+    T12_SUPP_N         4.067      0.253     16.073      0.000
+    T12_REAP_C         4.416      0.366     12.053      0.000
+    INCOME_MEA        -6.305      0.251    -25.091      0.000
+    SUPPOS_INC        28.119      0.876     32.081      0.000
+    SUPNEG_INC         0.386      0.666      0.580      0.562
+    REAP_INCOM         1.161      1.238      0.938      0.348
+
+ T12_SUPP WITH
+    T12_REAP_C         5.269      0.386     13.659      0.000
+    INCOME_MEA        -8.050      0.254    -31.737      0.000
+    SUPPOS_INC        -0.335      0.377     -0.890      0.373
+    SUPNEG_INC        52.324      1.504     34.792      0.000
+    REAP_INCOM        -1.549      1.162     -1.333      0.183
+
+ T12_REAP WITH
+    INCOME_MEA        -9.105      0.256    -35.541      0.000
+    SUPPOS_INC         0.235      0.237      0.992      0.321
+    SUPNEG_INC        -0.626      0.445     -1.406      0.160
+    REAP_INCOM        55.746      1.622     34.368      0.000
+
+ Means
+    T12_SUPP_P         3.246      0.022    145.748      0.000
+    T12_SUPP_N         4.425      0.022    201.586      0.000
+    T12_REAP_C         5.108      0.015    339.958      0.000
+    INCOME_MEA         4.577      0.052     88.041      0.000
+    SUPPOS_INC        14.531      0.206     70.463      0.000
+    SUPNEG_INC        20.919      0.274     76.437      0.000
+    REAP_INCOM        23.944      0.289     82.944      0.000
+
+ Intercepts
+    T1_EMO_WB_         2.612      0.068     38.661      0.000
+    T2_EMO_WB_         4.221      0.068     62.102      0.000
+    T3_EMO_WB_         2.569      0.068     38.015      0.000
+
+ Variances
+    T12_SUPP_P         7.653      0.275     27.855      0.000
+    T12_SUPP_N        13.065      0.380     34.426      0.000
+    T12_REAP_C        14.045      0.532     26.411      0.000
+    INCOME_MEA        13.600      0.396     34.368      0.000
+    SUPPOS_INC       211.548      9.548     22.156      0.000
+    SUPNEG_INC       373.888     12.520     29.862      0.000
+    REAP_INCOM       416.315     13.158     31.640      0.000
+    WY1                0.098      0.005     20.239      0.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000      0.000    999.000    999.000
+    T2_EMO_WB_         0.000      0.000    999.000    999.000
+    T3_EMO_WB_         0.000      0.000    999.000    999.000
+    RIY                0.132      0.005     26.480      0.000
+    WY2                0.304      0.009     35.124      0.000
+    WY3                0.123      0.004     28.267      0.000
+
+New/Additional Parameters
+    LOW_M             -1.000      0.000      0.000      1.000
+    MED_M              0.000      0.000      0.000      1.000
+    HIGH_M             1.000      0.000      0.000      1.000
+    LO_SPE            -0.023      0.009     -2.605      0.009
+    MED_SPE           -0.023      0.008     -3.033      0.002
+    HI_SPE            -0.024      0.007     -3.558      0.000
+    LO_SNE            -0.001      0.009     -0.106      0.916
+    MED_SNE            0.000      0.008     -0.038      0.970
+    HI_SNE             0.000      0.007      0.051      0.959
+    LO_REAP            0.086      0.014      6.237      0.000
+    MED_REAP           0.086      0.012      7.122      0.000
+    HI_REAP            0.087      0.011      8.178      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         0.835      0.015     56.859      0.000
+    T2_EMO_WB_         0.647      0.020     32.737      0.000
+    T3_EMO_WB_         0.791      0.016     50.294      0.000
+
+ WY1      BY
+    T1_EMO_WB_         0.551      0.022     24.758      0.000
+
+ WY2      BY
+    T2_EMO_WB_         0.763      0.017     45.569      0.000
+
+ WY3      BY
+    T3_EMO_WB_         0.612      0.020     30.044      0.000
+
+ WY2      ON
+    WY1                0.173      0.030      5.693      0.000
+
+ WY3      ON
+    WY2                0.300      0.026     11.665      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.135      0.045     -2.980      0.003
+    T12_SUPP_N        -0.002      0.063     -0.038      0.970
+    T12_REAP_C         0.681      0.099      6.863      0.000
+    INCOME_MEA         0.006      0.089      0.067      0.946
+    SUPPOS_INC        -0.018      0.038     -0.460      0.645
+    SUPNEG_INC         0.028      0.058      0.485      0.628
+    REAP_INCOM         0.014      0.089      0.154      0.878
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.407      0.019     21.083      0.000
+    T12_REAP_C         0.426      0.027     16.002      0.000
+    INCOME_MEA        -0.618      0.013    -48.908      0.000
+    SUPPOS_INC         0.699      0.010     72.335      0.000
+    SUPNEG_INC         0.007      0.012      0.580      0.562
+    REAP_INCOM         0.021      0.022      0.950      0.342
+
+ T12_SUPP WITH
+    T12_REAP_C         0.389      0.024     16.472      0.000
+    INCOME_MEA        -0.604      0.010    -57.699      0.000
+    SUPPOS_INC        -0.006      0.007     -0.899      0.369
+    SUPNEG_INC         0.749      0.008     99.056      0.000
+    REAP_INCOM        -0.021      0.016     -1.330      0.183
+
+ T12_REAP WITH
+    INCOME_MEA        -0.659      0.004   -159.062      0.000
+    SUPPOS_INC         0.004      0.004      0.993      0.321
+    SUPNEG_INC        -0.009      0.006     -1.416      0.157
+    REAP_INCOM         0.729      0.003    218.748      0.000
+
+ Means
+    T12_SUPP_P         1.173      0.020     59.101      0.000
+    T12_SUPP_N         1.224      0.018     69.921      0.000
+    T12_REAP_C         1.363      0.026     52.961      0.000
+    INCOME_MEA         1.241      0.016     75.332      0.000
+    SUPPOS_INC         0.999      0.017     57.254      0.000
+    SUPNEG_INC         1.082      0.015     74.417      0.000
+    REAP_INCOM         1.173      0.016     74.363      0.000
+
+ Intercepts
+    T1_EMO_WB_         4.591      0.197     23.284      0.000
+    T2_EMO_WB_         5.748      0.161     35.784      0.000
+    T3_EMO_WB_         4.280      0.177     24.133      0.000
+
+ Variances
+    T12_SUPP_P         1.000      0.000    999.000    999.000
+    T12_SUPP_N         1.000      0.000    999.000    999.000
+    T12_REAP_C         1.000      0.000    999.000    999.000
+    INCOME_MEA         1.000      0.000    999.000    999.000
+    SUPPOS_INC         1.000      0.000    999.000    999.000
+    SUPNEG_INC         1.000      0.000    999.000    999.000
+    REAP_INCOM         1.000      0.000    999.000    999.000
+    WY1                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000    999.000    999.000    999.000
+    T2_EMO_WB_         0.000    999.000    999.000    999.000
+    T3_EMO_WB_         0.000    999.000    999.000    999.000
+    RIY                0.585      0.058     10.057      0.000
+    WY2                0.970      0.011     91.907      0.000
+    WY3                0.910      0.015     58.986      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_EMO_W           1.000    999.000    999.000    999.000
+    T2_EMO_W           1.000    999.000    999.000    999.000
+    T3_EMO_W           1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    RIY                0.415      0.058      7.139      0.000
+    WY2                0.030      0.011      2.846      0.004
+    WY3                0.090      0.015      5.832      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.110E-07
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY1      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      BY
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY3      BY
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      ON
+    WY1              0.171       0.204       0.221       0.310       0.399       0.415       0.449
+
+ WY3      ON
+    WY2              0.152       0.162       0.168       0.197       0.225       0.231       0.241
+
+ RIY      ON
+    T12_SUPP_P      -0.043      -0.038      -0.036      -0.023      -0.011      -0.008      -0.003
+    T12_SUPP_N      -0.022      -0.017      -0.014       0.000       0.013       0.016       0.021
+    T12_REAP_C       0.055       0.062       0.066       0.086       0.106       0.110       0.117
+    INCOME_MEA      -0.029      -0.022      -0.018       0.001       0.020       0.023       0.030
+    SUPPOS_INC      -0.004      -0.003      -0.003      -0.001       0.001       0.002       0.003
+    SUPNEG_INC      -0.003      -0.002      -0.002       0.001       0.003       0.003       0.004
+    REAP_INCOM      -0.005      -0.004      -0.003       0.000       0.004       0.004       0.006
+
+ T12_SUPP WITH
+    T12_SUPP_N       3.415       3.571       3.651       4.067       4.483       4.563       4.719
+    T12_REAP_C       3.472       3.698       3.813       4.416       5.018       5.134       5.359
+    INCOME_MEA      -6.953      -6.798      -6.719      -6.305      -5.892      -5.813      -5.658
+    SUPPOS_INC      25.861      26.401      26.677      28.119      29.561      29.837      30.377
+    SUPNEG_INC      -1.328      -0.918      -0.709       0.386       1.481       1.691       2.100
+    REAP_INCOM      -2.028      -1.265      -0.875       1.161       3.198       3.588       4.350
+
+ T12_SUPP WITH
+    T12_REAP_C       4.275       4.513       4.634       5.269       5.903       6.025       6.262
+    INCOME_MEA      -8.703      -8.547      -8.467      -8.050      -7.633      -7.553      -7.396
+    SUPPOS_INC      -1.305      -1.073      -0.955      -0.335       0.284       0.403       0.635
+    SUPNEG_INC      48.450      49.376      49.850      52.324      54.798      55.272      56.198
+    REAP_INCOM      -4.544      -3.828      -3.462      -1.549       0.363       0.729       1.445
+
+ T12_REAP WITH
+    INCOME_MEA      -9.765      -9.607      -9.526      -9.105      -8.683      -8.603      -8.445
+    SUPPOS_INC      -0.375      -0.229      -0.154       0.235       0.624       0.698       0.844
+    SUPNEG_INC      -1.772      -1.498      -1.358      -0.626       0.106       0.247       0.521
+    REAP_INCOM      51.568      52.567      53.078      55.746      58.414      58.925      59.924
+
+ Means
+    T12_SUPP         3.189       3.202       3.209       3.246       3.283       3.290       3.303
+    T12_SUPP         4.368       4.381       4.388       4.425       4.461       4.468       4.481
+    T12_REAP         5.070       5.079       5.084       5.108       5.133       5.138       5.147
+    INCOME_M         4.443       4.475       4.492       4.577       4.663       4.679       4.711
+    SUPPOS_I        14.000      14.127      14.191      14.531      14.870      14.935      15.062
+    SUPNEG_I        20.214      20.383      20.469      20.919      21.369      21.455      21.624
+    REAP_INC        23.200      23.378      23.469      23.944      24.419      24.509      24.687
+
+ Intercepts
+    T1_EMO_W         2.438       2.480       2.501       2.612       2.723       2.745       2.786
+    T2_EMO_W         4.046       4.088       4.109       4.221       4.333       4.354       4.396
+    T3_EMO_W         2.395       2.436       2.458       2.569       2.680       2.701       2.743
+
+ Variances
+    T12_SUPP         6.945       7.115       7.201       7.653       8.105       8.192       8.361
+    T12_SUPP        12.087      12.321      12.441      13.065      13.689      13.809      14.043
+    T12_REAP        12.675      13.003      13.170      14.045      14.920      15.087      15.415
+    INCOME_M        12.581      12.824      12.949      13.600      14.251      14.376      14.619
+    SUPPOS_I       186.954     192.833     195.841     211.548     227.254     230.262     236.142
+    SUPNEG_I       341.638     349.348     353.292     373.888     394.484     398.428     406.138
+    REAP_INC       382.423     390.526     394.671     416.315     437.960     442.105     450.208
+    WY1              0.086       0.089       0.090       0.098       0.106       0.108       0.111
+
+ Residual Variances
+    T1_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T2_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T3_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    RIY              0.119       0.122       0.124       0.132       0.140       0.142       0.145
+    WY2              0.282       0.287       0.290       0.304       0.319       0.321       0.327
+    WY3              0.111       0.114       0.115       0.123       0.130       0.131       0.134
+
+New/Additional Parameters
+    LOW_M           -1.000      -1.000      -1.000      -1.000      -1.000      -1.000      -1.000
+    MED_M            0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    HIGH_M           1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    LO_SPE          -0.045      -0.040      -0.037      -0.023      -0.008      -0.006       0.000
+    MED_SPE         -0.043      -0.038      -0.036      -0.023      -0.011      -0.008      -0.003
+    HI_SPE          -0.041      -0.037      -0.035      -0.024      -0.013      -0.011      -0.007
+    LO_SNE          -0.025      -0.020      -0.017      -0.001       0.015       0.018       0.023
+    MED_SNE         -0.022      -0.017      -0.014       0.000       0.013       0.016       0.021
+    HI_SNE          -0.018      -0.014      -0.012       0.000       0.012       0.015       0.019
+    LO_REAP          0.050       0.059       0.063       0.086       0.109       0.113       0.121
+    MED_REAP         0.055       0.062       0.066       0.086       0.106       0.110       0.117
+    HI_REAP          0.059       0.066       0.069       0.087       0.104       0.107       0.114
+
+
+CONFIDENCE INTERVALS OF STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       0.797       0.806       0.811       0.835       0.859       0.863       0.872
+    T2_EMO_WB_       0.596       0.608       0.614       0.647       0.679       0.685       0.697
+    T3_EMO_WB_       0.751       0.760       0.765       0.791       0.817       0.822       0.832
+
+ WY1      BY
+    T1_EMO_WB_       0.493       0.507       0.514       0.551       0.587       0.594       0.608
+
+ WY2      BY
+    T2_EMO_WB_       0.720       0.730       0.735       0.763       0.790       0.796       0.806
+
+ WY3      BY
+    T3_EMO_WB_       0.559       0.572       0.578       0.612       0.645       0.651       0.664
+
+ WY2      ON
+    WY1              0.095       0.114       0.123       0.173       0.223       0.233       0.252
+
+ WY3      ON
+    WY2              0.234       0.250       0.258       0.300       0.342       0.350       0.366
+
+ RIY      ON
+    T12_SUPP_P      -0.252      -0.224      -0.210      -0.135      -0.061      -0.046      -0.018
+    T12_SUPP_N      -0.166      -0.127      -0.107      -0.002       0.102       0.122       0.161
+    T12_REAP_C       0.425       0.486       0.517       0.681       0.844       0.875       0.936
+    INCOME_MEA      -0.223      -0.168      -0.140       0.006       0.152       0.180       0.235
+    SUPPOS_INC      -0.116      -0.092      -0.080      -0.018       0.045       0.057       0.081
+    SUPNEG_INC      -0.120      -0.085      -0.067       0.028       0.123       0.141       0.176
+    REAP_INCOM      -0.215      -0.160      -0.132       0.014       0.159       0.187       0.242
+
+ T12_SUPP WITH
+    T12_SUPP_N       0.357       0.369       0.375       0.407       0.438       0.445       0.456
+    T12_REAP_C       0.357       0.374       0.382       0.426       0.470       0.478       0.494
+    INCOME_MEA      -0.651      -0.643      -0.639      -0.618      -0.597      -0.593      -0.586
+    SUPPOS_INC       0.674       0.680       0.683       0.699       0.715       0.718       0.724
+    SUPNEG_INC      -0.025      -0.017      -0.013       0.007       0.028       0.032       0.039
+    REAP_INCOM      -0.035      -0.022      -0.015       0.021       0.056       0.063       0.076
+
+ T12_SUPP WITH
+    T12_REAP_C       0.328       0.343       0.350       0.389       0.428       0.435       0.450
+    INCOME_MEA      -0.631      -0.624      -0.621      -0.604      -0.587      -0.583      -0.577
+    SUPPOS_INC      -0.025      -0.020      -0.018      -0.006       0.005       0.008       0.012
+    SUPNEG_INC       0.729       0.734       0.736       0.749       0.761       0.763       0.768
+    REAP_INCOM      -0.062      -0.052      -0.047      -0.021       0.005       0.010       0.020
+
+ T12_REAP WITH
+    INCOME_MEA      -0.669      -0.667      -0.666      -0.659      -0.652      -0.651      -0.648
+    SUPPOS_INC      -0.007      -0.004      -0.003       0.004       0.011       0.013       0.015
+    SUPNEG_INC      -0.024      -0.021      -0.019      -0.009       0.001       0.003       0.007
+    REAP_INCOM       0.720       0.722       0.724       0.729       0.735       0.736       0.738
+
+ Means
+    T12_SUPP         1.122       1.134       1.141       1.173       1.206       1.212       1.224
+    T12_SUPP         1.179       1.190       1.195       1.224       1.253       1.258       1.269
+    T12_REAP         1.297       1.313       1.321       1.363       1.405       1.414       1.429
+    INCOME_M         1.199       1.209       1.214       1.241       1.268       1.273       1.284
+    SUPPOS_I         0.954       0.965       0.970       0.999       1.028       1.033       1.044
+    SUPNEG_I         1.044       1.053       1.058       1.082       1.106       1.110       1.119
+    REAP_INC         1.133       1.143       1.148       1.173       1.199       1.204       1.214
+
+ Intercepts
+    T1_EMO_W         4.083       4.205       4.267       4.591       4.916       4.978       5.099
+    T2_EMO_W         5.334       5.433       5.484       5.748       6.012       6.063       6.161
+    T3_EMO_W         3.823       3.932       3.988       4.280       4.572       4.628       4.737
+
+ Variances
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_REAP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    INCOME_M         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    SUPPOS_I         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    SUPNEG_I         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    REAP_INC         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    WY1              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ Residual Variances
+    T1_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T2_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T3_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    RIY              0.435       0.471       0.489       0.585       0.681       0.699       0.735
+    WY2              0.943       0.949       0.953       0.970       0.987       0.991       0.997
+    WY3              0.870       0.880       0.885       0.910       0.935       0.940       0.950
+
+
+     Beginning Time:  12:31:12
+        Ending Time:  12:31:12
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

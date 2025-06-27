@@ -27,9 +27,9 @@ ricpm_le_resid_ageMod = readModels("analysis/sp9-ricpm_change/out/resid_le_age.o
 ricpm_health_resid_ageMod = readModels("analysis/sp9-ricpm_change/out/resid_health_age.out")
 ricpm_emo_resid_ageMod = readModels("analysis/sp9-ricpm_change/out/resid_emo_age.out")
 
-ricpm_le_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_le_income.out")
-ricpm_health_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_health_income.out")
-ricpm_emo_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_emo_income.out")
+ricpm_le_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_le_income_mean.out")
+ricpm_health_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_health_income_mean.out")
+ricpm_emo_resid_incMod = readModels("analysis/sp9-ricpm_change/out/resid_emo_income_mean.out")
 
 ricpm_le_resid_genMod = readModels("analysis/sp9-ricpm_change/out/resid_le_gender.out")
 ricpm_health_resid_genMod = readModels("analysis/sp9-ricpm_change/out/resid_health_gender.out")
@@ -48,9 +48,9 @@ ricpm_le_ri_ageMod = readModels("analysis/sp9-ricpm_ri/out/ri_le_age.out")
 ricpm_health_ri_ageMod = readModels("analysis/sp9-ricpm_ri/out/ri_health_age.out")
 ricpm_emo_ri_ageMod = readModels("analysis/sp9-ricpm_ri/out/ri_emo_age.out")
 
-ricpm_le_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_le_income.out")
-ricpm_health_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_health_income.out")
-ricpm_emo_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_emo_income.out")
+ricpm_le_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_le_income_mean.out")
+ricpm_health_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_health_income_mean.out")
+ricpm_emo_ri_incMod = readModels("analysis/sp9-ricpm_ri/out/ri_emo_income_mean.out")
 
 ricpm_le_ri_genMod = readModels("analysis/sp9-ricpm_ri/out/ri_le_gender.out")
 ricpm_health_ri_genMod = readModels("analysis/sp9-ricpm_ri/out/ri_health_gender.out")
@@ -103,6 +103,7 @@ plt_resid =
     geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
     geom_hline(yintercept = seq(-.2, .35, .05), color = "gray90", alpha = .8) +
     geom_vline(xintercept = c(1.5, 2.5, 3.5, 4.5), color = "gray70", linetype = "longdash") +
+    geom_hline(yintercept=0, linetype="dashed", color = "black", linewidth=1, alpha = .4) +
     geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
     theme_blank() +
     xlab("") + ylab(TeX("$\\beta$")) + ggtitle("Within-person variations in well-being") +
@@ -143,32 +144,34 @@ plt_ri =
     geom_hline(yintercept = 0, color = "gray70", linetype = "dashed") +
     geom_hline(yintercept = seq(-.15, .30, .05), color = "gray90", alpha = .8) +
     geom_vline(xintercept = c(1.5, 2.5), color = "gray70", linetype = "longdash") +
+    geom_hline(yintercept=0, linetype="dashed", color = "black", linewidth=1, alpha = .4) +
     geom_pointrange(aes(ymin=low2.5, ymax=up2.5), position=position_dodge(width = .8), size = 1.2, fatten = 5, linewidth = 1.2) +
     theme_blank() +
     xlab("") + ylab(TeX("$\\beta$")) + ggtitle("Between-person stability of well-being") +
     theme(
         axis.title = element_text(size = sas_axis_title, color = "black"),
         axis.text.y = element_text(size = sas_axis_text_y, color = "black"), 
-        axis.text.x = element_text(size = sas_axis_text_x, face = "bold", color = "black"),
+        axis.text.x = element_blank(), #element_text(size = sas_axis_text_x, face = "bold", color = "black"),
         legend.text = element_text(size = sas_legend_text),
         legend.title = element_text(size = sas_legend_title, face = "bold"),
         legend.position = "top", legend.box = "vertical", 
-        plot.title = element_text(size = sas_plot_title, color = "black", face = "bold", hjust = .5, vjust = .5)
+        plot.title = element_text(size = sas_plot_title, color = "black", face = "bold", hjust = .5, vjust = .5), 
+        
     ) +
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
     scale_y_continuous(breaks = seq(-.2, .30, .05), limits = c(-.17, .30), labels = function(x) round(x, 2) %>% as.character()) + 
     scale_x_discrete(position = "bottom", labels = c("Reappraisal", "Suppression of \npositive emotions", "Suppression of \nnegative emotions")) +
     scale_color_manual(name = "Emotion regulation measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
     labs(shape = "Well-being indices") + 
-    guides(shape = guide_legend(order = 2))
+    guides(shape = guide_legend(order = 2)) 
 
 plt_ri
 
-plt_combine = ggpubr::ggarrange(plt_resid, plt_ri, ncol = 1, nrow = 2, common.legend = T, legend = "top")
+plt_combine = ggpubr::ggarrange(plt_ri, plt_resid, ncol = 1, nrow = 2, common.legend = T, legend = "top")
 plt_combine
 # ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ripm.pdf", width = 23, height = 14, dpi = 1200)
-ggsave(plt_combine, filename = "./SAS_2025/poster_plt_combine_ricpm.pdf", width = 25, height = 22, dpi = 1200)
-#ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ricpm.pdf", width = 23, height = 14, dpi = 1200)
+# ggsave(plt_combine, filename = "./SAS_2025/poster_plt_combine_ricpm.pdf", width = 25, height = 22, dpi = 1200)
+ggsave(plt_combine, filename = "./analysis/z_org_results/out/plt_combine_ricpm.pdf", width = 25, height = 22, dpi = 1200)
 #ggsave(plt_ri, filename = "./analysis/z_org_results/out/plt_ri_ricpm.pdf", width = 23, height = 14, dpi = 1200)
 
 # Social well-being 

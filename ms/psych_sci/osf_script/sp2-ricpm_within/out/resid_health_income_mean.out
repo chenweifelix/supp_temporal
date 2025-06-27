@@ -1,0 +1,1019 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+06/27/2025  12:31 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  resid_health_income_mean
+  DATA:
+  FILE = "sp2-ricpm_within/out/resid_health_income_mean.dat";
+
+  VARIABLE:
+  NAMES = t1_overall_health t2_overall_health t3_overall_health t4_overall_health
+       t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp id_house id_ind
+       t12_ses_salary_range income_mean;
+   MISSING=.;
+
+  USEVARIABLES = t1_overall_health t2_overall_health t3_overall_health
+  t4_overall_health t5_overall_health t12_supp_pos t12_supp_neg t12_reap_comp
+  id_house id_ind t12_ses_salary_range income_mean SupPos_income_mean
+  SupNeg_income_mean Reap_income_mean;
+  IDVARIABLE = id_ind; CLUSTER = id_house;
+  DEFINE:
+  SupPos_income_mean= t12_supp_pos*income_mean;SupNeg_income_mean=
+  t12_supp_neg*income_mean;Reap_income_mean= t12_reap_comp*income_mean;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_overall_health@1 t2_overall_health@1 t3_overall_health@1
+  t4_overall_health@1 t5_overall_health@1;
+
+  wy1 BY t1_overall_health@1;
+  wy2 BY t2_overall_health@1;
+  wy3 BY t3_overall_health@1;
+  wy4 BY t4_overall_health@1;
+  wy5 BY t5_overall_health@1;
+
+  t1_overall_health-t5_overall_health@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+  wy4 ON wy3;
+  wy5 ON wy4;
+
+  wy1-wy5 ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b15);
+
+
+  wy1-wy5 ON income_mean;
+  wy1-wy5 ON SupPos_income_mean SupNeg_income_mean Reap_income_mean (m1-m15);
+  t12_supp_pos with t12_supp_neg t12_reap_comp income_mean SupPos_income_mean
+  SupNeg_income_mean Reap_income_mean; t12_supp_neg with t12_reap_comp income_mean
+  SupPos_income_mean SupNeg_income_mean Reap_income_mean; t12_reap_comp with
+  income_mean SupPos_income_mean SupNeg_income_mean Reap_income_mean; income_mean
+  with SupPos_income_mean SupNeg_income_mean Reap_income_mean;
+  MODEL CONSTRAINT:
+  NEW(LOW_M MED_M HIGH_M L_SPEW1 L_SPEW2 L_SPEW3 L_SPEW4 L_SPEW5 M_SPEW1 M_SPEW2
+  M_SPEW3 M_SPEW4 M_SPEW5 H_SPEW1 H_SPEW2 H_SPEW3 H_SPEW4 H_SPEW5 L_SNEW1 L_SNEW2
+  L_SNEW3 L_SNEW4 L_SNEW5 M_SNEW1 M_SNEW2 M_SNEW3 M_SNEW4 M_SNEW5 H_SNEW1 H_SNEW2
+  H_SNEW3 H_SNEW4 H_SNEW5 L_REAPW1 L_REAPW2 L_REAPW3 L_REAPW4 L_REAPW5 M_REAPW1
+  M_REAPW2 M_REAPW3 M_REAPW4 M_REAPW5 H_REAPW1 H_REAPW2 H_REAPW3 H_REAPW4
+  H_REAPW5);LOW_M = -1; MED_M = 0; HIGH_M = 1;L_SPEW1 = b1 + m1*LOW_M;M_SPEW1
+  = b1 + m1*MED_M;H_SPEW1 = b1 + m1*HIGH_M;L_SNEW1 = b2 + m2*LOW_M;M_SNEW1 =
+  b2 + m2*MED_M;H_SNEW1 = b2 + m2*HIGH_M;L_REAPW1 = b3 + m3*LOW_M;M_REAPW1 =
+  b3 + m3*MED_M;H_REAPW1 = b3 + m3*HIGH_M; L_SPEW2 = b4 + m4*LOW_M;M_SPEW2 =
+  b4 + m4*MED_M;H_SPEW2 = b4 + m4*HIGH_M;L_SNEW2 = b5 + m5*LOW_M;M_SNEW2 = b5
+  + m5*MED_M;H_SNEW2 = b5 + m5*HIGH_M;L_REAPW2 = b6 + m6*LOW_M;M_REAPW2 = b6
+  + m6*MED_M;H_REAPW2 = b6 + m6*HIGH_M; L_SPEW3 = b7 + m7*LOW_M;M_SPEW3 = b7
+  + m7*MED_M;H_SPEW3 = b7 + m7*HIGH_M;L_SNEW3 = b8 + m8*LOW_M;M_SNEW3 = b8 +
+  m8*MED_M;H_SNEW3 = b8 + m8*HIGH_M;L_REAPW3 = b9 + m9*LOW_M;M_REAPW3 = b9 +
+  m9*MED_M;H_REAPW3 = b9 + m9*HIGH_M; L_SPEW4 = b10 + m10*LOW_M;M_SPEW4 = b10 +
+  m10*MED_M;H_SPEW4 = b10 + m10*HIGH_M;L_SNEW4 = b11 + m11*LOW_M;M_SNEW4 = b11 +
+  m11*MED_M;H_SNEW4 = b11 + m11*HIGH_M;L_REAPW4 = b12 + m12*LOW_M;M_REAPW4 = b12
+  + m12*MED_M;H_REAPW4 = b12 + m12*HIGH_M; L_SPEW5 = b13 + m13*LOW_M;M_SPEW5 = b13
+  + m13*MED_M;H_SPEW5 = b13 + m13*HIGH_M;L_SNEW5 = b14 + m14*LOW_M;M_SNEW5 = b14 +
+  m14*MED_M;H_SNEW5 = b14 + m14*HIGH_M;L_REAPW5 = b15 + m15*LOW_M;M_REAPW5 = b15 +
+  m15*MED_M;H_REAPW5 = b15 + m15*HIGH_M;
+  OUTPUT:
+  stdyx CINTERVAL
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+*** WARNING in MODEL command
+  Variable is uncorrelated with all other variables:  T12_SES_SALARY_RANGE
+*** WARNING in MODEL command
+  At least one variable is uncorrelated with all other variables in the model.
+  Check that this is what is intended.
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   3 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+resid_health_income_mean
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                    6
+Number of independent variables                                  7
+Number of continuous latent variables                            6
+
+Observed dependent variables
+
+  Continuous
+   T1_OVERALL  T2_OVERALL  T3_OVERALL  T4_OVERALL  T5_OVERALL  T12_SES_SA
+
+Observed independent variables
+   T12_SUPP    T12_SUPP    T12_REAP    INCOME_M    SUPPOS_I    SUPNEG_I
+   REAP_INC
+
+Continuous latent variables
+   RIY         WY1         WY2         WY3         WY4         WY5
+
+Variables with special functions
+
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  sp2-ricpm_within/out/resid_health_income_mean.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            42
+     Number of clusters                       4072
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_OVERA      T2_OVERA      T3_OVERA      T4_OVERA      T5_OVERA
+              ________      ________      ________      ________      ________
+ T1_OVERA       1.000
+ T2_OVERA       0.909         0.909
+ T3_OVERA       0.868         0.856         0.868
+ T4_OVERA       0.815         0.803         0.806         0.815
+ T5_OVERA       0.747         0.735         0.737         0.736         0.747
+ T12_SES_       0.993         0.902         0.861         0.811         0.743
+ T12_SUPP       0.997         0.906         0.866         0.814         0.746
+ T12_SUPP       0.996         0.905         0.865         0.814         0.745
+ T12_REAP       0.995         0.905         0.865         0.814         0.746
+ INCOME_M       1.000         0.909         0.868         0.815         0.747
+ SUPPOS_I       0.997         0.906         0.866         0.814         0.746
+ SUPNEG_I       0.995         0.905         0.865         0.814         0.745
+ REAP_INC       0.995         0.905         0.865         0.814         0.746
+
+
+           Covariance Coverage
+              T12_SES_      T12_SUPP      T12_SUPP      T12_REAP      INCOME_M
+              ________      ________      ________      ________      ________
+ T12_SES_       0.993
+ T12_SUPP       0.990         0.997
+ T12_SUPP       0.989         0.994         0.996
+ T12_REAP       0.989         0.994         0.994         0.995
+ INCOME_M       0.993         0.997         0.995         0.995         1.000
+ SUPPOS_I       0.990         0.997         0.994         0.994         0.997
+ SUPNEG_I       0.989         0.994         0.995         0.994         0.995
+ REAP_INC       0.989         0.994         0.994         0.995         0.995
+
+
+           Covariance Coverage
+              SUPPOS_I      SUPNEG_I      REAP_INC
+              ________      ________      ________
+ SUPPOS_I       0.997
+ SUPNEG_I       0.994         0.995
+ REAP_INC       0.994         0.994         0.995
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_OVERALL_HEAL       0.000      -0.044      -4.038    0.02%      -0.520     -0.520     -0.520
+            4990.000       1.000      -0.102       1.826   10.90%       0.653      0.653
+     T2_OVERALL_HEAL       0.000      -0.019      -2.913    0.88%      -0.497     -0.497     -0.497
+            4534.000       1.000      -0.133       1.919    9.11%       0.711      0.711
+     T3_OVERALL_HEAL       0.000      -0.092      -2.952    1.11%      -0.504     -0.504     -0.504
+            4329.000       1.000       0.015       1.944    8.32%       0.720      0.720
+     T4_OVERALL_HEAL       0.000      -0.039      -2.812    1.57%      -0.422     -0.422     -0.422
+            4069.000       1.000       0.091       1.969    8.38%       0.774      0.774
+     T5_OVERALL_HEAL       0.000      -0.030      -3.832    0.03%      -0.334     -0.334     -0.334
+            3726.000       1.000       0.082       1.999    7.86%      -0.334      0.833
+     T12_SES_SALARY_       0.000       1.459      -1.147   26.81%      -1.147     -0.071      0.198
+            4957.000       1.000       5.017       5.040    0.56%       0.198      0.736
+     T12_SUPP_POS          0.000       0.447      -1.462   12.95%      -0.810     -0.158     -0.158
+            4974.000       1.000      -0.649       2.451    1.49%      -0.158      1.147
+     T12_SUPP_NEG          0.000      -0.436      -2.239    3.82%      -0.928      0.384      0.384
+            4968.000       1.000      -0.760       1.695    4.37%       0.384      1.039
+     T12_REAP_COMP         0.000      -1.027      -3.983    0.56%      -0.743     -0.095     -0.095
+            4967.000       1.000       1.780       1.848    2.72%       0.229      0.877
+     INCOME_MEAN           0.000       0.969      -1.241   18.54%      -1.133     -0.211      0.006
+            4989.000       1.000       2.081       4.995    0.10%       0.169      0.711
+     SUPPOS_INCOME_M      -0.059       0.590      -5.319    0.02%      -0.564     -0.093     -0.018
+            4973.000       1.013       9.596       8.984    0.04%       0.067      0.380
+     SUPNEG_INCOME_M       0.114       0.415      -5.316    0.02%      -0.476     -0.060      0.065
+            4967.000       0.937       3.452       5.893    0.02%       0.190      0.699
+     REAP_INCOME_MEA       0.140       0.617      -7.201    0.02%      -0.284     -0.026      0.033
+            4966.000       1.036       8.211       6.927    0.02%       0.116      0.521
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       81
+
+Loglikelihood
+
+          H0 Value                      -83291.768
+          H0 Scaling Correction Factor      1.4008
+            for MLR
+          H1 Value                      -79597.925
+          H1 Scaling Correction Factor      1.6200
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                  166745.536
+          Bayesian (BIC)                167273.267
+          Sample-Size Adjusted BIC      167015.877
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           3088.783*
+          Degrees of Freedom                    23
+          P-Value                           0.0000
+          Scaling Correction Factor         2.3918
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.163
+          90 Percent C.I.                    0.159  0.168
+          Probability RMSEA <= .05           0.000
+
+CFI/TLI
+
+          CFI                                0.683
+          TLI                                0.214
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           9728.442
+          Degrees of Freedom                    57
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.105
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_OVERALL         1.000      0.000    999.000    999.000
+    T2_OVERALL         1.000      0.000    999.000    999.000
+    T3_OVERALL         1.000      0.000    999.000    999.000
+    T4_OVERALL         1.000      0.000    999.000    999.000
+    T5_OVERALL         1.000      0.000    999.000    999.000
+
+ WY1      BY
+    T1_OVERALL         1.000      0.000    999.000    999.000
+
+ WY2      BY
+    T2_OVERALL         1.000      0.000    999.000    999.000
+
+ WY3      BY
+    T3_OVERALL         1.000      0.000    999.000    999.000
+
+ WY4      BY
+    T4_OVERALL         1.000      0.000    999.000    999.000
+
+ WY5      BY
+    T5_OVERALL         1.000      0.000    999.000    999.000
+
+ WY2      ON
+    WY1                0.153      0.023      6.731      0.000
+
+ WY3      ON
+    WY2                0.117      0.024      4.936      0.000
+
+ WY4      ON
+    WY3                0.067      0.025      2.632      0.008
+
+ WY5      ON
+    WY4                0.109      0.025      4.440      0.000
+
+ WY1      ON
+    T12_SUPP_P        -0.056      0.015     -3.766      0.000
+    T12_SUPP_N        -0.001      0.015     -0.049      0.961
+    T12_REAP_C         0.117      0.015      7.647      0.000
+    INCOME_MEA         0.214      0.015     14.162      0.000
+    SUPPOS_INC         0.021      0.015      1.343      0.179
+    SUPNEG_INC         0.006      0.016      0.371      0.711
+    REAP_INCOM        -0.040      0.015     -2.720      0.007
+
+ WY2      ON
+    T12_SUPP_P        -0.040      0.015     -2.706      0.007
+    T12_SUPP_N        -0.019      0.015     -1.237      0.216
+    T12_REAP_C         0.093      0.016      6.021      0.000
+    INCOME_MEA         0.180      0.015     11.634      0.000
+    SUPPOS_INC         0.031      0.015      2.101      0.036
+    SUPNEG_INC        -0.028      0.016     -1.705      0.088
+    REAP_INCOM        -0.037      0.015     -2.429      0.015
+
+ WY3      ON
+    T12_SUPP_P        -0.037      0.015     -2.478      0.013
+    T12_SUPP_N        -0.023      0.016     -1.460      0.144
+    T12_REAP_C         0.087      0.016      5.547      0.000
+    INCOME_MEA         0.209      0.015     13.537      0.000
+    SUPPOS_INC         0.016      0.016      1.012      0.311
+    SUPNEG_INC        -0.005      0.016     -0.295      0.768
+    REAP_INCOM        -0.014      0.015     -0.913      0.361
+
+ WY4      ON
+    T12_SUPP_P        -0.029      0.016     -1.769      0.077
+    T12_SUPP_N        -0.009      0.017     -0.520      0.603
+    T12_REAP_C         0.098      0.017      5.818      0.000
+    INCOME_MEA         0.192      0.017     11.586      0.000
+    SUPPOS_INC         0.027      0.016      1.664      0.096
+    SUPNEG_INC        -0.011      0.017     -0.666      0.505
+    REAP_INCOM        -0.028      0.017     -1.667      0.096
+
+ WY5      ON
+    T12_SUPP_P        -0.040      0.017     -2.348      0.019
+    T12_SUPP_N         0.002      0.018      0.137      0.891
+    T12_REAP_C         0.092      0.017      5.464      0.000
+    INCOME_MEA         0.122      0.017      7.076      0.000
+    SUPPOS_INC         0.003      0.018      0.183      0.855
+    SUPNEG_INC        -0.024      0.019     -1.293      0.196
+    REAP_INCOM        -0.020      0.017     -1.132      0.258
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.296      0.016     19.049      0.000
+    T12_REAP_C        -0.030      0.016     -1.877      0.061
+    INCOME_MEA        -0.056      0.015     -3.686      0.000
+    SUPPOS_INC        -0.057      0.023     -2.431      0.015
+    SUPNEG_INC        -0.021      0.017     -1.241      0.215
+    REAP_INCOM        -0.032      0.018     -1.746      0.081
+
+ T12_SUPP WITH
+    T12_REAP_C         0.237      0.018     13.493      0.000
+    INCOME_MEA         0.123      0.015      7.953      0.000
+    SUPPOS_INC        -0.018      0.017     -1.051      0.293
+    SUPNEG_INC        -0.108      0.021     -5.058      0.000
+    REAP_INCOM        -0.006      0.019     -0.312      0.755
+
+ T12_REAP WITH
+    INCOME_MEA         0.147      0.017      8.829      0.000
+    SUPPOS_INC        -0.050      0.019     -2.654      0.008
+    SUPNEG_INC         0.015      0.019      0.774      0.439
+    REAP_INCOM        -0.158      0.031     -5.038      0.000
+
+ Means
+    T12_SES_SA         0.000      0.014      0.000      1.000
+    T12_SUPP_P         0.000      0.014      0.026      0.979
+    T12_SUPP_N         0.000      0.014     -0.033      0.974
+    T12_REAP_C        -0.001      0.014     -0.066      0.948
+    INCOME_MEA         0.000      0.014      0.000      1.000
+    SUPPOS_INC        -0.059      0.014     -4.161      0.000
+    SUPNEG_INC         0.114      0.014      8.286      0.000
+    REAP_INCOM         0.140      0.014      9.669      0.000
+
+ Intercepts
+    T1_OVERALL         0.006      0.014      0.451      0.652
+    T2_OVERALL         0.002      0.015      0.104      0.917
+    T3_OVERALL        -0.006      0.015     -0.398      0.691
+    T4_OVERALL        -0.015      0.016     -0.975      0.329
+    T5_OVERALL        -0.023      0.017     -1.388      0.165
+
+ Variances
+    T12_SES_SA         1.000      0.038     26.656      0.000
+    T12_SUPP_P         0.998      0.017     59.714      0.000
+    T12_SUPP_N         1.000      0.016     63.266      0.000
+    T12_REAP_C         1.004      0.028     36.115      0.000
+    INCOME_MEA         1.000      0.029     34.368      0.000
+    SUPPOS_INC         1.013      0.049     20.676      0.000
+    SUPNEG_INC         0.937      0.031     30.022      0.000
+    REAP_INCOM         1.036      0.047     21.895      0.000
+    RIY                0.379      0.013     29.696      0.000
+
+ Residual Variances
+    T1_OVERALL         0.000      0.000    999.000    999.000
+    T2_OVERALL         0.000      0.000    999.000    999.000
+    T3_OVERALL         0.000      0.000    999.000    999.000
+    T4_OVERALL         0.000      0.000    999.000    999.000
+    T5_OVERALL         0.000      0.000    999.000    999.000
+    WY1                0.562      0.016     36.017      0.000
+    WY2                0.545      0.016     35.161      0.000
+    WY3                0.523      0.016     32.407      0.000
+    WY4                0.587      0.018     31.769      0.000
+    WY5                0.609      0.019     32.566      0.000
+
+New/Additional Parameters
+    LOW_M             -1.000      0.000      0.000      1.000
+    MED_M              0.000      0.000      0.000      1.000
+    HIGH_M             1.000      0.000      0.000      1.000
+    L_SPEW1           -0.076      0.021     -3.640      0.000
+    L_SPEW2           -0.071      0.021     -3.371      0.001
+    L_SPEW3           -0.053      0.022     -2.363      0.018
+    L_SPEW4           -0.056      0.024     -2.293      0.022
+    L_SPEW5           -0.044      0.026     -1.684      0.092
+    M_SPEW1           -0.056      0.015     -3.766      0.000
+    M_SPEW2           -0.040      0.015     -2.706      0.007
+    M_SPEW3           -0.037      0.015     -2.478      0.013
+    M_SPEW4           -0.029      0.016     -1.769      0.077
+    M_SPEW5           -0.040      0.017     -2.348      0.019
+    H_SPEW1           -0.035      0.022     -1.612      0.107
+    H_SPEW2           -0.008      0.021     -0.408      0.683
+    H_SPEW3           -0.021      0.021     -1.025      0.305
+    H_SPEW4           -0.001      0.022     -0.060      0.952
+    H_SPEW5           -0.037      0.024     -1.537      0.124
+    L_SNEW1           -0.007      0.022     -0.298      0.766
+    L_SNEW2            0.009      0.022      0.407      0.684
+    L_SNEW3           -0.018      0.023     -0.790      0.430
+    L_SNEW4            0.003      0.025      0.110      0.913
+    L_SNEW5            0.027      0.026      1.038      0.299
+    M_SNEW1           -0.001      0.015     -0.049      0.961
+    M_SNEW2           -0.019      0.015     -1.237      0.216
+    M_SNEW3           -0.023      0.016     -1.460      0.144
+    M_SNEW4           -0.009      0.017     -0.520      0.603
+    M_SNEW5            0.002      0.018      0.137      0.891
+    H_SNEW1            0.005      0.022      0.239      0.811
+    H_SNEW2           -0.047      0.023     -2.039      0.041
+    H_SNEW3           -0.027      0.022     -1.263      0.207
+    H_SNEW4           -0.020      0.023     -0.861      0.389
+    H_SNEW5           -0.022      0.026     -0.853      0.394
+    L_REAPW1           0.157      0.021      7.598      0.000
+    L_REAPW2           0.131      0.021      6.171      0.000
+    L_REAPW3           0.101      0.022      4.648      0.000
+    L_REAPW4           0.126      0.024      5.194      0.000
+    L_REAPW5           0.112      0.024      4.747      0.000
+    M_REAPW1           0.117      0.015      7.647      0.000
+    M_REAPW2           0.093      0.016      6.021      0.000
+    M_REAPW3           0.087      0.016      5.547      0.000
+    M_REAPW4           0.098      0.017      5.818      0.000
+    M_REAPW5           0.092      0.017      5.464      0.000
+    H_REAPW1           0.076      0.022      3.482      0.000
+    H_REAPW2           0.056      0.023      2.491      0.013
+    H_REAPW3           0.073      0.022      3.383      0.001
+    H_REAPW4           0.071      0.023      3.031      0.002
+    H_REAPW5           0.072      0.025      2.900      0.004
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_OVERALL         0.611      0.009     68.091      0.000
+    T2_OVERALL         0.613      0.010     63.284      0.000
+    T3_OVERALL         0.620      0.010     62.772      0.000
+    T4_OVERALL         0.606      0.009     64.038      0.000
+    T5_OVERALL         0.605      0.009     66.267      0.000
+
+ WY1      BY
+    T1_OVERALL         0.792      0.007    114.471      0.000
+
+ WY2      BY
+    T2_OVERALL         0.790      0.008    105.322      0.000
+
+ WY3      BY
+    T3_OVERALL         0.784      0.008    100.327      0.000
+
+ WY4      BY
+    T4_OVERALL         0.796      0.007    110.574      0.000
+
+ WY5      BY
+    T5_OVERALL         0.796      0.007    114.966      0.000
+
+ WY2      ON
+    WY1                0.154      0.022      6.874      0.000
+
+ WY3      ON
+    WY2                0.119      0.024      4.960      0.000
+
+ WY4      ON
+    WY3                0.064      0.024      2.629      0.009
+
+ WY5      ON
+    WY4                0.109      0.025      4.435      0.000
+
+ WY1      ON
+    T12_SUPP_P        -0.070      0.018     -3.774      0.000
+    T12_SUPP_N        -0.001      0.019     -0.049      0.961
+    T12_REAP_C         0.147      0.019      7.749      0.000
+    INCOME_MEA         0.269      0.017     15.496      0.000
+    SUPPOS_INC         0.026      0.019      1.358      0.174
+    SUPNEG_INC         0.007      0.019      0.371      0.711
+    REAP_INCOM        -0.052      0.019     -2.749      0.006
+
+ WY2      ON
+    T12_SUPP_P        -0.050      0.019     -2.710      0.007
+    T12_SUPP_N        -0.024      0.019     -1.236      0.217
+    T12_REAP_C         0.118      0.019      6.054      0.000
+    INCOME_MEA         0.226      0.019     12.092      0.000
+    SUPPOS_INC         0.040      0.019      2.123      0.034
+    SUPNEG_INC        -0.034      0.020     -1.707      0.088
+    REAP_INCOM        -0.048      0.020     -2.445      0.014
+
+ WY3      ON
+    T12_SUPP_P        -0.048      0.019     -2.481      0.013
+    T12_SUPP_N        -0.029      0.020     -1.459      0.145
+    T12_REAP_C         0.112      0.020      5.570      0.000
+    INCOME_MEA         0.268      0.019     14.147      0.000
+    SUPPOS_INC         0.020      0.020      1.019      0.308
+    SUPNEG_INC        -0.006      0.020     -0.295      0.768
+    REAP_INCOM        -0.018      0.020     -0.915      0.360
+
+ WY4      ON
+    T12_SUPP_P        -0.035      0.020     -1.772      0.076
+    T12_SUPP_N        -0.011      0.021     -0.520      0.603
+    T12_REAP_C         0.122      0.021      5.840      0.000
+    INCOME_MEA         0.237      0.020     11.811      0.000
+    SUPPOS_INC         0.034      0.020      1.675      0.094
+    SUPNEG_INC        -0.014      0.021     -0.666      0.506
+    REAP_INCOM        -0.035      0.021     -1.673      0.094
+
+ WY5      ON
+    T12_SUPP_P        -0.050      0.021     -2.354      0.019
+    T12_SUPP_N         0.003      0.022      0.137      0.891
+    T12_REAP_C         0.114      0.021      5.487      0.000
+    INCOME_MEA         0.150      0.021      7.159      0.000
+    SUPPOS_INC         0.004      0.023      0.183      0.855
+    SUPNEG_INC        -0.029      0.022     -1.293      0.196
+    REAP_INCOM        -0.025      0.022     -1.136      0.256
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.296      0.014     20.504      0.000
+    T12_REAP_C        -0.030      0.016     -1.872      0.061
+    INCOME_MEA        -0.056      0.015     -3.675      0.000
+    SUPPOS_INC        -0.056      0.024     -2.369      0.018
+    SUPNEG_INC        -0.022      0.018     -1.240      0.215
+    REAP_INCOM        -0.032      0.018     -1.755      0.079
+
+ T12_SUPP WITH
+    T12_REAP_C         0.236      0.017     14.156      0.000
+    INCOME_MEA         0.123      0.015      8.158      0.000
+    SUPPOS_INC        -0.017      0.017     -1.047      0.295
+    SUPNEG_INC        -0.111      0.022     -4.995      0.000
+    REAP_INCOM        -0.006      0.019     -0.312      0.755
+
+ T12_REAP WITH
+    INCOME_MEA         0.147      0.016      9.157      0.000
+    SUPPOS_INC        -0.050      0.019     -2.685      0.007
+    SUPNEG_INC         0.015      0.020      0.775      0.438
+    REAP_INCOM        -0.154      0.030     -5.103      0.000
+
+ Means
+    T12_SES_SA         0.000      0.014      0.000      1.000
+    T12_SUPP_P         0.000      0.014      0.026      0.979
+    T12_SUPP_N         0.000      0.014     -0.033      0.974
+    T12_REAP_C        -0.001      0.014     -0.066      0.948
+    INCOME_MEA         0.000      0.014      0.000      1.000
+    SUPPOS_INC        -0.059      0.015     -4.068      0.000
+    SUPNEG_INC         0.117      0.014      8.416      0.000
+    REAP_INCOM         0.137      0.014      9.854      0.000
+
+ Intercepts
+    T1_OVERALL         0.006      0.014      0.451      0.652
+    T2_OVERALL         0.002      0.015      0.104      0.917
+    T3_OVERALL        -0.006      0.015     -0.398      0.691
+    T4_OVERALL        -0.015      0.015     -0.975      0.329
+    T5_OVERALL        -0.023      0.016     -1.387      0.165
+
+ Variances
+    T12_SES_SA         1.000      0.000    999.000    999.000
+    T12_SUPP_P         1.000      0.000    999.000    999.000
+    T12_SUPP_N         1.000      0.000    999.000    999.000
+    T12_REAP_C         1.000      0.000    999.000    999.000
+    INCOME_MEA         1.000      0.000    999.000    999.000
+    SUPPOS_INC         1.000      0.000    999.000    999.000
+    SUPNEG_INC         1.000      0.000    999.000    999.000
+    REAP_INCOM         1.000      0.000    999.000    999.000
+    RIY                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_OVERALL         0.000    999.000    999.000    999.000
+    T2_OVERALL         0.000    999.000    999.000    999.000
+    T3_OVERALL         0.000    999.000    999.000    999.000
+    T4_OVERALL         0.000    999.000    999.000    999.000
+    T5_OVERALL         0.000    999.000    999.000    999.000
+    WY1                0.882      0.012     74.681      0.000
+    WY2                0.865      0.013     66.688      0.000
+    WY3                0.864      0.013     67.071      0.000
+    WY4                0.898      0.012     74.584      0.000
+    WY5                0.927      0.011     83.060      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_OVERA           1.000    999.000    999.000    999.000
+    T2_OVERA           1.000    999.000    999.000    999.000
+    T3_OVERA           1.000    999.000    999.000    999.000
+    T4_OVERA           1.000    999.000    999.000    999.000
+    T5_OVERA           1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    WY1                0.118      0.012     10.009      0.000
+    WY2                0.135      0.013     10.403      0.000
+    WY3                0.136      0.013     10.542      0.000
+    WY4                0.102      0.012      8.465      0.000
+    WY5                0.073      0.011      6.527      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.750E-04
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T2_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T3_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T4_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T5_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY1      BY
+    T1_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      BY
+    T2_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY3      BY
+    T3_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY4      BY
+    T4_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY5      BY
+    T5_OVERALL       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      ON
+    WY1              0.094       0.108       0.115       0.153       0.190       0.197       0.211
+
+ WY3      ON
+    WY2              0.056       0.071       0.078       0.117       0.156       0.163       0.178
+
+ WY4      ON
+    WY3              0.001       0.017       0.025       0.067       0.109       0.117       0.132
+
+ WY5      ON
+    WY4              0.046       0.061       0.069       0.109       0.150       0.157       0.173
+
+ WY1      ON
+    T12_SUPP_P      -0.094      -0.085      -0.080      -0.056      -0.031      -0.027      -0.018
+    T12_SUPP_N      -0.040      -0.031      -0.026      -0.001       0.024       0.029       0.038
+    T12_REAP_C       0.078       0.087       0.092       0.117       0.142       0.147       0.156
+    INCOME_MEA       0.175       0.185       0.190       0.214       0.239       0.244       0.254
+    SUPPOS_INC      -0.019      -0.009      -0.005       0.021       0.046       0.051       0.060
+    SUPNEG_INC      -0.035      -0.025      -0.020       0.006       0.032       0.037       0.047
+    REAP_INCOM      -0.079      -0.070      -0.065      -0.040      -0.016      -0.011      -0.002
+
+ WY2      ON
+    T12_SUPP_P      -0.078      -0.069      -0.064      -0.040      -0.016      -0.011      -0.002
+    T12_SUPP_N      -0.058      -0.049      -0.044      -0.019       0.006       0.011       0.020
+    T12_REAP_C       0.053       0.063       0.068       0.093       0.119       0.124       0.133
+    INCOME_MEA       0.140       0.149       0.154       0.180       0.205       0.210       0.219
+    SUPPOS_INC      -0.007       0.002       0.007       0.031       0.056       0.061       0.070
+    SUPNEG_INC      -0.070      -0.060      -0.055      -0.028      -0.001       0.004       0.014
+    REAP_INCOM      -0.077      -0.068      -0.063      -0.037      -0.012      -0.007       0.002
+
+ WY3      ON
+    T12_SUPP_P      -0.076      -0.067      -0.062      -0.037      -0.013      -0.008       0.001
+    T12_SUPP_N      -0.063      -0.053      -0.048      -0.023       0.003       0.008       0.017
+    T12_REAP_C       0.047       0.056       0.061       0.087       0.113       0.118       0.127
+    INCOME_MEA       0.169       0.179       0.184       0.209       0.234       0.239       0.249
+    SUPPOS_INC      -0.024      -0.015      -0.010       0.016       0.042       0.047       0.056
+    SUPNEG_INC      -0.046      -0.036      -0.031      -0.005       0.021       0.026       0.036
+    REAP_INCOM      -0.052      -0.043      -0.038      -0.014       0.011       0.016       0.025
+
+ WY4      ON
+    T12_SUPP_P      -0.070      -0.060      -0.055      -0.029      -0.002       0.003       0.013
+    T12_SUPP_N      -0.052      -0.042      -0.036      -0.009       0.019       0.024       0.035
+    T12_REAP_C       0.055       0.065       0.071       0.098       0.126       0.132       0.142
+    INCOME_MEA       0.149       0.160       0.165       0.192       0.219       0.225       0.235
+    SUPPOS_INC      -0.015      -0.005       0.000       0.027       0.054       0.059       0.069
+    SUPNEG_INC      -0.056      -0.045      -0.040      -0.011       0.017       0.022       0.033
+    REAP_INCOM      -0.071      -0.061      -0.055      -0.028       0.000       0.005       0.015
+
+ WY5      ON
+    T12_SUPP_P      -0.085      -0.074      -0.069      -0.040      -0.012      -0.007       0.004
+    T12_SUPP_N      -0.043      -0.032      -0.026       0.002       0.031       0.037       0.048
+    T12_REAP_C       0.049       0.059       0.064       0.092       0.120       0.125       0.136
+    INCOME_MEA       0.078       0.088       0.094       0.122       0.150       0.156       0.166
+    SUPPOS_INC      -0.044      -0.032      -0.027       0.003       0.033       0.039       0.050
+    SUPNEG_INC      -0.073      -0.061      -0.055      -0.024       0.007       0.013       0.024
+    REAP_INCOM      -0.065      -0.054      -0.049      -0.020       0.009       0.014       0.025
+
+ T12_SUPP WITH
+    T12_SUPP_N       0.256       0.266       0.270       0.296       0.322       0.326       0.336
+    T12_REAP_C      -0.071      -0.061      -0.056      -0.030      -0.004       0.001       0.011
+    INCOME_MEA      -0.094      -0.085      -0.080      -0.056      -0.031      -0.026      -0.017
+    SUPPOS_INC      -0.117      -0.103      -0.095      -0.057      -0.018      -0.011       0.003
+    SUPNEG_INC      -0.065      -0.055      -0.049      -0.021       0.007       0.012       0.023
+    REAP_INCOM      -0.079      -0.068      -0.062      -0.032      -0.002       0.004       0.015
+
+ T12_SUPP WITH
+    T12_REAP_C       0.192       0.202       0.208       0.237       0.266       0.271       0.282
+    INCOME_MEA       0.083       0.093       0.097       0.123       0.148       0.153       0.163
+    SUPPOS_INC      -0.060      -0.050      -0.045      -0.018       0.010       0.015       0.025
+    SUPNEG_INC      -0.162      -0.149      -0.143      -0.108      -0.073      -0.066      -0.053
+    REAP_INCOM      -0.055      -0.044      -0.038      -0.006       0.026       0.032       0.043
+
+ T12_REAP WITH
+    INCOME_MEA       0.104       0.114       0.120       0.147       0.174       0.180       0.190
+    SUPPOS_INC      -0.099      -0.087      -0.081      -0.050      -0.019      -0.013      -0.001
+    SUPNEG_INC      -0.034      -0.023      -0.017       0.015       0.046       0.052       0.064
+    REAP_INCOM      -0.238      -0.219      -0.209      -0.158      -0.106      -0.096      -0.077
+
+ Means
+    T12_SES_        -0.037      -0.028      -0.023       0.000       0.023       0.028       0.037
+    T12_SUPP        -0.037      -0.028      -0.023       0.000       0.024       0.029       0.038
+    T12_SUPP        -0.037      -0.028      -0.024       0.000       0.023       0.027       0.036
+    T12_REAP        -0.038      -0.029      -0.025      -0.001       0.023       0.027       0.036
+    INCOME_M        -0.036      -0.028      -0.023       0.000       0.023       0.028       0.036
+    SUPPOS_I        -0.096      -0.087      -0.083      -0.059      -0.036      -0.031      -0.023
+    SUPNEG_I         0.078       0.087       0.091       0.114       0.136       0.140       0.149
+    REAP_INC         0.103       0.112       0.116       0.140       0.164       0.168       0.177
+
+ Intercepts
+    T1_OVERA        -0.030      -0.021      -0.017       0.006       0.029       0.034       0.043
+    T2_OVERA        -0.037      -0.028      -0.023       0.002       0.026       0.031       0.040
+    T3_OVERA        -0.045      -0.035      -0.031      -0.006       0.019       0.023       0.033
+    T4_OVERA        -0.056      -0.046      -0.041      -0.015       0.010       0.015       0.025
+    T5_OVERA        -0.066      -0.055      -0.050      -0.023       0.004       0.009       0.020
+
+ Variances
+    T12_SES_         0.903       0.926       0.938       1.000       1.061       1.073       1.096
+    T12_SUPP         0.955       0.966       0.971       0.998       1.026       1.031       1.041
+    T12_SUPP         0.960       0.969       0.974       1.000       1.026       1.031       1.041
+    T12_REAP         0.932       0.950       0.958       1.004       1.050       1.059       1.076
+    INCOME_M         0.925       0.943       0.952       1.000       1.048       1.057       1.075
+    SUPPOS_I         0.887       0.917       0.933       1.013       1.094       1.109       1.140
+    SUPNEG_I         0.856       0.876       0.885       0.937       0.988       0.998       1.017
+    REAP_INC         0.914       0.943       0.958       1.036       1.113       1.128       1.157
+    RIY              0.346       0.354       0.358       0.379       0.400       0.404       0.412
+
+ Residual Variances
+    T1_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T2_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T3_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T4_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T5_OVERA         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    WY1              0.521       0.531       0.536       0.562       0.587       0.592       0.602
+    WY2              0.505       0.515       0.520       0.545       0.571       0.576       0.585
+    WY3              0.482       0.492       0.497       0.523       0.550       0.555       0.565
+    WY4              0.540       0.551       0.557       0.587       0.618       0.624       0.635
+    WY5              0.561       0.573       0.579       0.609       0.640       0.646       0.658
+
+New/Additional Parameters
+    LOW_M           -1.000      -1.000      -1.000      -1.000      -1.000      -1.000      -1.000
+    MED_M            0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    HIGH_M           1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    L_SPEW1         -0.130      -0.117      -0.111      -0.076      -0.042      -0.035      -0.022
+    L_SPEW2         -0.126      -0.113      -0.106      -0.071      -0.036      -0.030      -0.017
+    L_SPEW3         -0.111      -0.097      -0.090      -0.053      -0.016      -0.009       0.005
+    L_SPEW4         -0.118      -0.104      -0.096      -0.056      -0.016      -0.008       0.007
+    L_SPEW5         -0.110      -0.095      -0.086      -0.044      -0.001       0.007       0.023
+    M_SPEW1         -0.094      -0.085      -0.080      -0.056      -0.031      -0.027      -0.018
+    M_SPEW2         -0.078      -0.069      -0.064      -0.040      -0.016      -0.011      -0.002
+    M_SPEW3         -0.076      -0.067      -0.062      -0.037      -0.013      -0.008       0.001
+    M_SPEW4         -0.070      -0.060      -0.055      -0.029      -0.002       0.003       0.013
+    M_SPEW5         -0.085      -0.074      -0.069      -0.040      -0.012      -0.007       0.004
+    H_SPEW1         -0.091      -0.078      -0.071      -0.035       0.001       0.008       0.021
+    H_SPEW2         -0.062      -0.049      -0.043      -0.008       0.026       0.032       0.045
+    H_SPEW3         -0.075      -0.062      -0.056      -0.021       0.013       0.020       0.032
+    H_SPEW4         -0.057      -0.044      -0.037      -0.001       0.034       0.041       0.054
+    H_SPEW5         -0.099      -0.084      -0.077      -0.037       0.003       0.010       0.025
+    L_SNEW1         -0.065      -0.051      -0.044      -0.007       0.030       0.037       0.051
+    L_SNEW2         -0.047      -0.034      -0.027       0.009       0.045       0.052       0.065
+    L_SNEW3         -0.077      -0.063      -0.055      -0.018       0.019       0.027       0.041
+    L_SNEW4         -0.061      -0.046      -0.038       0.003       0.043       0.051       0.066
+    L_SNEW5         -0.040      -0.024      -0.016       0.027       0.069       0.077       0.093
+    M_SNEW1         -0.040      -0.031      -0.026      -0.001       0.024       0.029       0.038
+    M_SNEW2         -0.058      -0.049      -0.044      -0.019       0.006       0.011       0.020
+    M_SNEW3         -0.063      -0.053      -0.048      -0.023       0.003       0.008       0.017
+    M_SNEW4         -0.052      -0.042      -0.036      -0.009       0.019       0.024       0.035
+    M_SNEW5         -0.043      -0.032      -0.026       0.002       0.031       0.037       0.048
+    H_SNEW1         -0.051      -0.037      -0.031       0.005       0.041       0.048       0.061
+    H_SNEW2         -0.106      -0.091      -0.084      -0.047      -0.009      -0.002       0.012
+    H_SNEW3         -0.083      -0.070      -0.063      -0.027       0.008       0.015       0.028
+    H_SNEW4         -0.081      -0.066      -0.059      -0.020       0.018       0.026       0.040
+    H_SNEW5         -0.088      -0.072      -0.064      -0.022       0.020       0.028       0.044
+    L_REAPW1         0.104       0.117       0.123       0.157       0.191       0.198       0.211
+    L_REAPW2         0.076       0.089       0.096       0.131       0.166       0.172       0.185
+    L_REAPW3         0.045       0.058       0.065       0.101       0.136       0.143       0.157
+    L_REAPW4         0.064       0.079       0.086       0.126       0.166       0.174       0.189
+    L_REAPW5         0.051       0.066       0.073       0.112       0.151       0.158       0.173
+    M_REAPW1         0.078       0.087       0.092       0.117       0.142       0.147       0.156
+    M_REAPW2         0.053       0.063       0.068       0.093       0.119       0.124       0.133
+    M_REAPW3         0.047       0.056       0.061       0.087       0.113       0.118       0.127
+    M_REAPW4         0.055       0.065       0.071       0.098       0.126       0.132       0.142
+    M_REAPW5         0.049       0.059       0.064       0.092       0.120       0.125       0.136
+    H_REAPW1         0.020       0.033       0.040       0.076       0.112       0.119       0.133
+    H_REAPW2        -0.002       0.012       0.019       0.056       0.093       0.100       0.114
+    H_REAPW3         0.018       0.031       0.038       0.073       0.109       0.116       0.129
+    H_REAPW4         0.011       0.025       0.032       0.071       0.109       0.116       0.131
+    H_REAPW5         0.008       0.023       0.031       0.072       0.114       0.121       0.137
+
+
+CONFIDENCE INTERVALS OF STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_OVERALL       0.588       0.593       0.596       0.611       0.625       0.628       0.634
+    T2_OVERALL       0.588       0.594       0.597       0.613       0.629       0.632       0.638
+    T3_OVERALL       0.595       0.601       0.604       0.620       0.637       0.640       0.646
+    T4_OVERALL       0.581       0.587       0.590       0.606       0.621       0.624       0.630
+    T5_OVERALL       0.581       0.587       0.590       0.605       0.620       0.623       0.628
+
+ WY1      BY
+    T1_OVERALL       0.774       0.778       0.780       0.792       0.803       0.805       0.810
+
+ WY2      BY
+    T2_OVERALL       0.771       0.776       0.778       0.790       0.803       0.805       0.810
+
+ WY3      BY
+    T3_OVERALL       0.764       0.769       0.771       0.784       0.797       0.800       0.804
+
+ WY4      BY
+    T4_OVERALL       0.777       0.782       0.784       0.796       0.808       0.810       0.814
+
+ WY5      BY
+    T5_OVERALL       0.779       0.783       0.785       0.796       0.808       0.810       0.814
+
+ WY2      ON
+    WY1              0.096       0.110       0.117       0.154       0.190       0.197       0.211
+
+ WY3      ON
+    WY2              0.057       0.072       0.080       0.119       0.159       0.167       0.181
+
+ WY4      ON
+    WY3              0.001       0.016       0.024       0.064       0.105       0.112       0.127
+
+ WY5      ON
+    WY4              0.046       0.061       0.069       0.109       0.149       0.157       0.172
+
+ WY1      ON
+    T12_SUPP_P      -0.117      -0.106      -0.100      -0.070      -0.039      -0.034      -0.022
+    T12_SUPP_N      -0.050      -0.038      -0.032      -0.001       0.030       0.036       0.048
+    T12_REAP_C       0.098       0.110       0.116       0.147       0.178       0.184       0.196
+    INCOME_MEA       0.224       0.235       0.240       0.269       0.297       0.303       0.313
+    SUPPOS_INC      -0.023      -0.012      -0.006       0.026       0.058       0.064       0.076
+    SUPNEG_INC      -0.043      -0.031      -0.025       0.007       0.039       0.045       0.057
+    REAP_INCOM      -0.100      -0.088      -0.083      -0.052      -0.021      -0.015      -0.003
+
+ WY2      ON
+    T12_SUPP_P      -0.098      -0.086      -0.081      -0.050      -0.020      -0.014      -0.002
+    T12_SUPP_N      -0.073      -0.062      -0.055      -0.024       0.008       0.014       0.026
+    T12_REAP_C       0.068       0.080       0.086       0.118       0.150       0.156       0.168
+    INCOME_MEA       0.178       0.189       0.195       0.226       0.257       0.263       0.274
+    SUPPOS_INC      -0.008       0.003       0.009       0.040       0.071       0.077       0.088
+    SUPNEG_INC      -0.085      -0.073      -0.066      -0.034      -0.001       0.005       0.017
+    REAP_INCOM      -0.098      -0.086      -0.080      -0.048      -0.016      -0.010       0.003
+
+ WY3      ON
+    T12_SUPP_P      -0.098      -0.086      -0.080      -0.048      -0.016      -0.010       0.002
+    T12_SUPP_N      -0.081      -0.068      -0.062      -0.029       0.004       0.010       0.022
+    T12_REAP_C       0.060       0.073       0.079       0.112       0.145       0.152       0.164
+    INCOME_MEA       0.220       0.231       0.237       0.268       0.300       0.306       0.317
+    SUPPOS_INC      -0.031      -0.019      -0.013       0.020       0.054       0.060       0.072
+    SUPNEG_INC      -0.057      -0.045      -0.038      -0.006       0.027       0.033       0.045
+    REAP_INCOM      -0.068      -0.056      -0.050      -0.018       0.014       0.020       0.032
+
+ WY4      ON
+    T12_SUPP_P      -0.087      -0.074      -0.068      -0.035      -0.003       0.004       0.016
+    T12_SUPP_N      -0.064      -0.052      -0.045      -0.011       0.023       0.030       0.043
+    T12_REAP_C       0.068       0.081       0.088       0.122       0.156       0.163       0.176
+    INCOME_MEA       0.186       0.198       0.204       0.237       0.271       0.277       0.289
+    SUPPOS_INC      -0.018      -0.006       0.001       0.034       0.067       0.074       0.086
+    SUPNEG_INC      -0.067      -0.054      -0.048      -0.014       0.020       0.027       0.039
+    REAP_INCOM      -0.089      -0.076      -0.070      -0.035      -0.001       0.006       0.019
+
+ WY5      ON
+    T12_SUPP_P      -0.104      -0.091      -0.084      -0.050      -0.015      -0.008       0.005
+    T12_SUPP_N      -0.053      -0.039      -0.033       0.003       0.039       0.045       0.059
+    T12_REAP_C       0.061       0.073       0.080       0.114       0.148       0.155       0.168
+    INCOME_MEA       0.096       0.109       0.116       0.150       0.185       0.192       0.205
+    SUPPOS_INC      -0.054      -0.040      -0.033       0.004       0.041       0.048       0.062
+    SUPNEG_INC      -0.087      -0.073      -0.066      -0.029       0.008       0.015       0.029
+    REAP_INCOM      -0.081      -0.068      -0.061      -0.025       0.011       0.018       0.032
+
+ T12_SUPP WITH
+    T12_SUPP_N       0.259       0.268       0.272       0.296       0.320       0.324       0.333
+    T12_REAP_C      -0.071      -0.061      -0.056      -0.030      -0.004       0.001       0.011
+    INCOME_MEA      -0.095      -0.085      -0.081      -0.056      -0.031      -0.026      -0.017
+    SUPPOS_INC      -0.118      -0.103      -0.096      -0.056      -0.017      -0.010       0.005
+    SUPNEG_INC      -0.068      -0.057      -0.051      -0.022       0.007       0.013       0.024
+    REAP_INCOM      -0.078      -0.067      -0.061      -0.032      -0.002       0.004       0.015
+
+ T12_SUPP WITH
+    T12_REAP_C       0.193       0.203       0.209       0.236       0.264       0.269       0.279
+    INCOME_MEA       0.084       0.093       0.098       0.123       0.148       0.152       0.162
+    SUPPOS_INC      -0.060      -0.050      -0.045      -0.017       0.010       0.015       0.025
+    SUPNEG_INC      -0.168      -0.155      -0.148      -0.111      -0.075      -0.068      -0.054
+    REAP_INCOM      -0.054      -0.043      -0.037      -0.006       0.025       0.031       0.043
+
+ T12_REAP WITH
+    INCOME_MEA       0.105       0.115       0.120       0.147       0.173       0.178       0.188
+    SUPPOS_INC      -0.097      -0.086      -0.080      -0.050      -0.019      -0.013      -0.002
+    SUPNEG_INC      -0.035      -0.023      -0.017       0.015       0.047       0.053       0.065
+    REAP_INCOM      -0.232      -0.214      -0.204      -0.154      -0.105      -0.095      -0.077
+
+ Means
+    T12_SES_        -0.037      -0.028      -0.023       0.000       0.023       0.028       0.037
+    T12_SUPP        -0.037      -0.028      -0.023       0.000       0.024       0.029       0.038
+    T12_SUPP        -0.037      -0.028      -0.024       0.000       0.023       0.027       0.036
+    T12_REAP        -0.038      -0.029      -0.024      -0.001       0.023       0.027       0.036
+    INCOME_M        -0.036      -0.028      -0.023       0.000       0.023       0.028       0.036
+    SUPPOS_I        -0.096      -0.087      -0.083      -0.059      -0.035      -0.031      -0.022
+    SUPNEG_I         0.081       0.090       0.094       0.117       0.140       0.145       0.153
+    REAP_INC         0.102       0.110       0.114       0.137       0.160       0.165       0.173
+
+ Intercepts
+    T1_OVERA        -0.030      -0.021      -0.017       0.006       0.029       0.034       0.042
+    T2_OVERA        -0.037      -0.028      -0.023       0.002       0.026       0.031       0.040
+    T3_OVERA        -0.045      -0.036      -0.031      -0.006       0.019       0.024       0.033
+    T4_OVERA        -0.055      -0.045      -0.040      -0.015       0.010       0.015       0.025
+    T5_OVERA        -0.064      -0.054      -0.049      -0.023       0.004       0.009       0.019
+
+ Variances
+    T12_SES_         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_REAP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    INCOME_M         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    SUPPOS_I         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    SUPNEG_I         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    REAP_INC         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    RIY              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ Residual Variances
+    T1_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T2_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T3_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T4_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T5_OVERA       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    WY1              0.851       0.859       0.862       0.882       0.901       0.905       0.912
+    WY2              0.832       0.840       0.844       0.865       0.886       0.890       0.898
+    WY3              0.831       0.839       0.843       0.864       0.885       0.889       0.897
+    WY4              0.867       0.874       0.878       0.898       0.918       0.922       0.929
+    WY5              0.898       0.905       0.909       0.927       0.946       0.949       0.956
+
+
+     Beginning Time:  12:31:35
+        Ending Time:  12:31:35
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

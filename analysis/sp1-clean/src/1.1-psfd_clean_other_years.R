@@ -91,7 +91,7 @@ df_psfd_2014 = func_recode_sal(df_psfd_2014)
 
 df_psfd_2014 %>% select(all_of(vec_num_var)) %>% summary
 
-# df_psfd_2014 %>% select(overall_happy, overall_goodlife) %>% cor_test()
+df_psfd_2014 %>% select(overall_happy, overall_goodlife) %>% cor_test()
 df_psfd_2014 = 
     df_psfd_2014 %>% 
     mutate(overall_life_eval = rowMeans(select(., overall_happy, overall_goodlife), na.rm = T), 

@@ -325,7 +325,7 @@ df_sub_merge_long =
     df_sub_merge_long %>% 
     mutate(across(all_of(vec_vars), \(x) ifelse(x >= 90, NA_real_, x))) %>% 
     mutate(health_affect_functioning = ifelse(health_affect_functioning > 2, NA_real_, health_affect_functioning) %>% plyr::mapvalues(from = 2, to = 0)) 
-
+2
 
 ## Compute composite scores ----
 df_sub_merge_long %>% filter(wave == "2012") %>% select(overall_happy, overall_goodlife) %>% cor_test()
@@ -342,8 +342,10 @@ df_sub_merge_long = df_sub_merge_long %>% mutate(reap_comp = rowMeans(select(., 
 
 df_emo = df_sub_merge_long %>% filter(wave == "2012") %>% select(starts_with("emo_"))
 out_alpha = df_emo %>% psych::alpha(., check.keys = T)
+out_alpha
 df_emo = df_sub_merge_long %>% filter(wave == "2020") %>% select(starts_with("emo_"))
 out_alpha = df_emo %>% psych::alpha(., check.keys = T)
+out_alpha
 
 vec_neg_emo = unlist(out_alpha$keys) %>% str_subset("^emo")
 vec_pos_emo = unlist(out_alpha$keys) %>% str_subset("-") %>% str_remove_all("-")

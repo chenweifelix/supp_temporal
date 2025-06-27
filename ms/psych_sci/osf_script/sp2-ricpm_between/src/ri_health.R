@@ -1,0 +1,24 @@
+library(tidyverse)
+
+df = read_csv("sp1-clean/out/psdf_sub_merge_2012_2020_wide.csv")
+out_path = "sp2-ricpm_between/out"
+func_path = "sp2-0-model_func/F_RICPM.R"
+
+var_y = "overall_health"
+var_x1 = "t12_supp_pos"
+var_x2 = "t12_supp_neg"
+var_x3 = "t12_reap_comp"
+data = 
+      df %>% 
+      select(matches(str_c("t[1-2][0-8]_",var_y)), 
+             all_of(c(var_x1,var_x2, var_x3)), id_house, id_ind) 
+
+colnames(data)[1:5] = str_remove(colnames(data)[1:5], "t[1-2][0-8]") %>% str_c(str_c("t", c(1:5)), .)
+colnames(data)
+
+# Model ---- 
+source(func_path)
+
+F_RICMP(data, c(var_x1, var_x2, var_x3), var_y, y_waves = 5, 
+        path = out_path, mod_type = "ri", standardize = T, 
+        dv_short = "health")

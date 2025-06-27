@@ -1,6 +1,6 @@
 Mplus VERSION 8.3 (Mac)
 MUTHEN & MUTHEN
-10/31/2024  10:25 PM
+06/26/2025   6:57 PM
 
 INPUT INSTRUCTIONS
 
@@ -41,7 +41,6 @@ INPUT INSTRUCTIONS
 *** WARNING in VARIABLE command
   Note that only the first 8 characters of variable names are used in the output.
   Shorten variable names to avoid any confusion.
-   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
    1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
 
 
@@ -478,8 +477,8 @@ STDYX Standardization
     WY3              0.872       0.881       0.886       0.911       0.937       0.941       0.951
 
 
-     Beginning Time:  22:25:22
-        Ending Time:  22:25:22
+     Beginning Time:  18:57:42
+        Ending Time:  18:57:42
        Elapsed Time:  00:00:00
 
 

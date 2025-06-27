@@ -1,0 +1,1102 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+06/27/2025  12:31 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  ri_emo_age
+  DATA:
+  FILE = "sp2-ricpm_between/out/ri_emo_age.dat";
+
+  VARIABLE:
+  NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos t12_supp_neg
+       t12_reap_comp id_house id_ind age;
+   MISSING=.;
+
+  USEVARIABLES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp t12_supp_pos
+  t12_supp_neg t12_reap_comp id_house id_ind age SupPos_age SupNeg_age Reap_age;
+  IDVARIABLE = id_ind; CLUSTER = id_house;
+  DEFINE:
+  SupPos_age= t12_supp_pos*age;SupNeg_age= t12_supp_neg*age;Reap_age=
+  t12_reap_comp*age;
+  ANALYSIS:
+  ESTIMATOR = MLR; MODEL = NOCOV; Type = Complex;
+  MODEL:
+  RIy BY t1_emo_wb_comp@1 t2_emo_wb_comp@1 t3_emo_wb_comp@1;
+
+  wy1 BY t1_emo_wb_comp@1;
+  wy2 BY t2_emo_wb_comp@1;
+  wy3 BY t3_emo_wb_comp@1;
+
+  t1_emo_wb_comp-t3_emo_wb_comp@0;
+
+  wy2 ON wy1;
+  wy3 ON wy2;
+
+  RIy ON t12_supp_pos t12_supp_neg t12_reap_comp (b1-b3);
+
+
+  RIy ON age;
+  RIy ON SupPos_age SupNeg_age Reap_age (m1-m3);
+  t12_supp_pos with t12_supp_neg t12_reap_comp age SupPos_age SupNeg_age
+  Reap_age; t12_supp_neg with t12_reap_comp age SupPos_age SupNeg_age Reap_age;
+  t12_reap_comp with age SupPos_age SupNeg_age Reap_age; age with SupPos_age
+  SupNeg_age Reap_age;
+  MODEL CONSTRAINT:
+  NEW(LOW_M MED_M HIGH_M LO_SPE MED_SPE HI_SPE LO_SNE MED_SNE HI_SNE LO_REAP
+  MED_REAP HI_REAP);LOW_M = -1; MED_M = 0; HIGH_M = 1;LO_SPE = b1 + m1*LOW_M;
+  MED_SPE = b1 + m1*MED_M; HI_SPE = b1 + m1*HIGH_M;LO_SNE = b2 + m2*LOW_M; MED_SNE
+  = b2 + m2*MED_M; HI_SNE = b2 + m2*HIGH_M;LO_REAP = b3 + m3*LOW_M; MED_REAP = b3
+  + m3*MED_M; HI_REAP = b3 + m3*HIGH_M;
+  OUTPUT:
+  stdyx CINTERVAL
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 ERROR(S) FOUND IN THE INPUT INSTRUCTIONS
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+ri_emo_age
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                    3
+Number of independent variables                                  7
+Number of continuous latent variables                            4
+
+Observed dependent variables
+
+  Continuous
+   T1_EMO_WB_  T2_EMO_WB_  T3_EMO_WB_
+
+Observed independent variables
+   T12_SUPP    T12_SUPP    T12_REAP    AGE         SUPPOS_A    SUPNEG_A
+   REAP_AGE
+
+Continuous latent variables
+   RIY         WY1         WY2         WY3
+
+Variables with special functions
+
+  Cluster variable      ID_HOUSE
+  ID variable           ID_IND
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  sp2-ricpm_between/out/ri_emo_age.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            21
+     Number of clusters                       4072
+
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       1.000
+ T2_EMO_W       0.867         0.867
+ T3_EMO_W       0.745         0.736         0.745
+ T12_SUPP       0.997         0.866         0.744         0.997
+ T12_SUPP       0.996         0.865         0.743         0.994         0.996
+ T12_REAP       0.995         0.865         0.744         0.994         0.994
+ AGE            1.000         0.867         0.745         0.997         0.995
+ SUPPOS_A       0.997         0.866         0.744         0.997         0.994
+ SUPNEG_A       0.995         0.865         0.743         0.994         0.995
+ REAP_AGE       0.995         0.865         0.744         0.994         0.994
+
+
+           Covariance Coverage
+              T12_REAP      AGE           SUPPOS_A      SUPNEG_A      REAP_AGE
+              ________      ________      ________      ________      ________
+ T12_REAP       0.995
+ AGE            0.995         1.000
+ SUPPOS_A       0.994         0.997         0.997
+ SUPNEG_A       0.994         0.995         0.994         0.995
+ REAP_AGE       0.995         0.995         0.994         0.994         0.995
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_EMO_WB_COMP        2.993      -0.232       1.067    0.02%       2.600      2.867      3.000
+            4990.000       0.244      -0.016       4.000    1.50%       3.133      3.400
+     T2_EMO_WB_COMP        4.604      -0.339       1.571    0.05%       4.071      4.500      4.643
+            4327.000       0.454       0.161       6.000    1.16%       4.786      5.143
+     T3_EMO_WB_COMP        2.954      -0.125       1.000    0.05%       2.533      2.800      2.933
+            3717.000       0.269      -0.019       4.000    2.13%       3.067      3.400
+     T12_SUPP_POS          3.242       0.447       1.000   12.95%       2.000      3.000      3.000
+            4974.000       2.351      -0.649       7.000    1.49%       3.000      5.000
+     T12_SUPP_NEG          4.415      -0.436       1.000    3.82%       3.000      5.000      5.000
+            4968.000       2.325      -0.760       7.000    4.37%       5.000      6.000
+     T12_REAP_COMP         5.098      -1.027       1.000    0.56%       4.333      5.000      5.000
+            4967.000       1.058       1.780       7.000    2.72%       5.333      6.000
+     AGE                  42.828       0.851      26.000    1.90%      31.000     33.000     34.000
+            4988.000     226.163      -0.716      78.000    0.02%      40.000     59.000
+     SUPPOS_AGE          141.830       1.315      26.000    0.30%      66.000     98.000    114.000
+            4973.000    8656.878       1.476     532.000    0.02%     144.000    198.000
+     SUPNEG_AGE          187.129       0.964      26.000    0.04%     105.000    155.000    170.000
+            4966.000    8736.163       0.677     539.000    0.04%     185.000    255.000
+     REAP_AGE            215.216       0.937      29.000    0.04%     154.000    175.667    187.500
+            4966.000    6895.175       0.344     525.000    0.04%     205.000    290.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+     THE STANDARD ERRORS OF THE MODEL PARAMETER ESTIMATES MAY NOT BE
+     TRUSTWORTHY FOR SOME PARAMETERS DUE TO A NON-POSITIVE DEFINITE
+     FIRST-ORDER DERIVATIVE PRODUCT MATRIX.  THIS MAY BE DUE TO THE STARTING
+     VALUES BUT MAY ALSO BE AN INDICATION OF MODEL NONIDENTIFICATION.  THE
+     CONDITION NUMBER IS       0.138D-10.  PROBLEM INVOLVING THE FOLLOWING PARAMETER:
+     Parameter 48, REAP_AGE
+
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       48
+
+Loglikelihood
+
+          H0 Value                     -122964.156
+          H0 Scaling Correction Factor      1.5211
+            for MLR
+          H1 Value                     -120244.015
+          H1 Scaling Correction Factor      1.4879
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                  246024.312
+          Bayesian (BIC)                246337.041
+          Sample-Size Adjusted BIC      246184.513
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                           3901.812*
+          Degrees of Freedom                    17
+          P-Value                           0.0000
+          Scaling Correction Factor         1.3943
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.214
+          90 Percent C.I.                    0.208  0.220
+          Probability RMSEA <= .05           0.000
+
+CFI/TLI
+
+          CFI                                0.000
+          TLI                               -0.736
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           3183.118
+          Degrees of Freedom                    24
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.311
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY1      BY
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      BY
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY3      BY
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ WY2      ON
+    WY1                0.315      0.050      6.308      0.000
+
+ WY3      ON
+    WY2                0.185      0.017     10.595      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.027      0.014     -2.007      0.045
+    T12_SUPP_N         0.013      0.015      0.929      0.353
+    T12_REAP_C         0.136      0.022      6.113      0.000
+    AGE                0.012      0.003      4.408      0.000
+    SUPPOS_AGE         0.000      0.000     -0.664      0.507
+    SUPNEG_AGE         0.000      0.000     -0.256      0.798
+    REAP_AGE          -0.001      0.000     -1.482      0.138
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.007      0.058      0.123      0.902
+    T12_REAP_C        -0.715      0.036    -19.792      0.000
+    AGE               -3.354      0.422     -7.948      0.000
+    SUPPOS_AGE       153.528      3.655     42.010      0.000
+    SUPNEG_AGE       -14.103      1.586     -8.889      0.000
+    REAP_AGE         -50.840      1.548    -32.848      0.000
+
+ T12_SUPP WITH
+    T12_REAP_C        -0.129      0.051     -2.540      0.011
+    AGE              -11.091      0.606    -18.302      0.000
+    SUPPOS_AGE       -36.154      2.046    -17.667      0.000
+    SUPNEG_AGE       165.465      3.577     46.257      0.000
+    REAP_AGE         -66.168      1.944    -34.040      0.000
+
+ T12_REAP WITH
+    AGE               -1.384      0.282     -4.905      0.000
+    SUPPOS_AGE       -38.074      1.796    -21.199      0.000
+    SUPNEG_AGE       -13.961      2.017     -6.921      0.000
+    REAP_AGE          62.251      2.049     30.383      0.000
+
+ AGE      WITH
+    SUPPOS_AGE       363.015     20.726     17.515      0.000
+    SUPNEG_AGE       158.647     22.572      7.029      0.000
+    REAP_AGE         741.016     22.894     32.367      0.000
+
+ Means
+    T12_SUPP_P         3.240      0.022    146.044      0.000
+    T12_SUPP_N         4.407      0.022    201.554      0.000
+    T12_REAP_C         5.097      0.015    344.022      0.000
+    AGE               42.827      0.197    217.736      0.000
+    SUPPOS_AGE       141.949      1.294    109.688      0.000
+    SUPNEG_AGE       187.247      1.293    144.768      0.000
+    REAP_AGE         215.682      1.117    193.125      0.000
+
+ Intercepts
+    T1_EMO_WB_         2.021      0.126     16.019      0.000
+    T2_EMO_WB_         3.632      0.126     28.718      0.000
+    T3_EMO_WB_         1.981      0.126     15.701      0.000
+
+ Variances
+    T12_SUPP_P         3.631      0.083     43.837      0.000
+    T12_SUPP_N         4.640      0.110     42.355      0.000
+    T12_REAP_C         1.452      0.046     31.245      0.000
+    AGE              161.733      3.328     48.601      0.000
+    SUPPOS_AGE      8660.082    228.836     37.844      0.000
+    SUPNEG_AGE      8736.824    201.400     43.381      0.000
+    REAP_AGE        6937.625    148.804     46.623      0.000
+    WY1                0.105      0.005     21.502      0.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000      0.000    999.000    999.000
+    T2_EMO_WB_         0.000      0.000    999.000    999.000
+    T3_EMO_WB_         0.000      0.000    999.000    999.000
+    RIY                0.119      0.005     24.379      0.000
+    WY2                0.302      0.009     34.657      0.000
+    WY3                0.118      0.004     27.626      0.000
+
+New/Additional Parameters
+    LOW_M             -1.000      0.000      0.000      1.000
+    MED_M              0.000      0.000      0.000      1.000
+    HIGH_M             1.000      0.000      0.000      1.000
+    LO_SPE            -0.027      0.014     -1.948      0.051
+    MED_SPE           -0.027      0.014     -2.007      0.045
+    HI_SPE            -0.027      0.013     -2.068      0.039
+    LO_SNE             0.014      0.015      0.915      0.360
+    MED_SNE            0.013      0.015      0.929      0.353
+    HI_SNE             0.013      0.014      0.944      0.345
+    LO_REAP            0.137      0.023      6.023      0.000
+    MED_REAP           0.136      0.022      6.113      0.000
+    HI_REAP            0.136      0.022      6.206      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ RIY      BY
+    T1_EMO_WB_         0.769      0.011     67.201      0.000
+    T2_EMO_WB_         0.572      0.011     52.001      0.000
+    T3_EMO_WB_         0.736      0.011     69.744      0.000
+
+ WY1      BY
+    T1_EMO_WB_         0.639      0.014     46.377      0.000
+
+ WY2      BY
+    T2_EMO_WB_         0.820      0.008    107.120      0.000
+
+ WY3      BY
+    T3_EMO_WB_         0.677      0.011     59.168      0.000
+
+ WY2      ON
+    WY1                0.182      0.029      6.277      0.000
+
+ WY3      ON
+    WY2                0.288      0.026     10.983      0.000
+
+ RIY      ON
+    T12_SUPP_P        -0.133      0.067     -2.004      0.045
+    T12_SUPP_N         0.075      0.080      0.928      0.353
+    T12_REAP_C         0.421      0.069      6.076      0.000
+    AGE                0.385      0.088      4.388      0.000
+    SUPPOS_AGE        -0.050      0.076     -0.665      0.506
+    SUPNEG_AGE        -0.021      0.080     -0.256      0.798
+    REAP_AGE          -0.151      0.102     -1.479      0.139
+
+ T12_SUPP WITH
+    T12_SUPP_N         0.002      0.014      0.123      0.902
+    T12_REAP_C        -0.311      0.015    -21.097      0.000
+    AGE               -0.138      0.017     -8.321      0.000
+    SUPPOS_AGE         0.866      0.003    309.998      0.000
+    SUPNEG_AGE        -0.079      0.008     -9.438      0.000
+    REAP_AGE          -0.320      0.007    -43.430      0.000
+
+ T12_SUPP WITH
+    T12_REAP_C        -0.050      0.020     -2.537      0.011
+    AGE               -0.405      0.017    -24.228      0.000
+    SUPPOS_AGE        -0.180      0.008    -21.270      0.000
+    SUPNEG_AGE         0.822      0.003    284.995      0.000
+    REAP_AGE          -0.369      0.007    -49.247      0.000
+
+ T12_REAP WITH
+    AGE               -0.090      0.018     -5.069      0.000
+    SUPPOS_AGE        -0.340      0.013    -26.399      0.000
+    SUPNEG_AGE        -0.124      0.017     -7.394      0.000
+    REAP_AGE           0.620      0.009     69.523      0.000
+
+ AGE      WITH
+    SUPPOS_AGE         0.307      0.016     19.490      0.000
+    SUPNEG_AGE         0.133      0.019      6.978      0.000
+    REAP_AGE           0.700      0.014     49.953      0.000
+
+ Means
+    T12_SUPP_P         1.700      0.018     94.596      0.000
+    T12_SUPP_N         2.046      0.027     75.576      0.000
+    T12_REAP_C         4.229      0.074     56.779      0.000
+    AGE                3.368      0.028    118.425      0.000
+    SUPPOS_AGE         1.525      0.014    105.936      0.000
+    SUPNEG_AGE         2.003      0.019    106.348      0.000
+    REAP_AGE           2.589      0.022    116.603      0.000
+
+ Intercepts
+    T1_EMO_WB_         3.991      0.256     15.613      0.000
+    T2_EMO_WB_         5.329      0.198     26.913      0.000
+    T3_EMO_WB_         3.741      0.245     15.260      0.000
+
+ Variances
+    T12_SUPP_P         1.000      0.000    999.000    999.000
+    T12_SUPP_N         1.000      0.000    999.000    999.000
+    T12_REAP_C         1.000      0.000    999.000    999.000
+    AGE                1.000      0.000    999.000    999.000
+    SUPPOS_AGE         1.000      0.000    999.000    999.000
+    SUPNEG_AGE         1.000      0.000    999.000    999.000
+    REAP_AGE           1.000      0.000    999.000    999.000
+    WY1                1.000      0.000    999.000    999.000
+
+ Residual Variances
+    T1_EMO_WB_         0.000    999.000    999.000    999.000
+    T2_EMO_WB_         0.000    999.000    999.000    999.000
+    T3_EMO_WB_         0.000    999.000    999.000    999.000
+    RIY                0.784      0.020     39.185      0.000
+    WY2                0.967      0.011     91.221      0.000
+    WY3                0.917      0.015     60.621      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_EMO_W           1.000    999.000    999.000    999.000
+    T2_EMO_W           1.000    999.000    999.000    999.000
+    T3_EMO_W           1.000    999.000    999.000    999.000
+
+     Latent                                         Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    RIY                0.216      0.020     10.795      0.000
+    WY2                0.033      0.011      3.139      0.002
+    WY3                0.083      0.015      5.491      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.313E-09
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY1      BY
+    T1_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      BY
+    T2_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY3      BY
+    T3_EMO_WB_       1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ WY2      ON
+    WY1              0.186       0.217       0.233       0.315       0.397       0.413       0.444
+
+ WY3      ON
+    WY2              0.140       0.151       0.156       0.185       0.214       0.219       0.230
+
+ RIY      ON
+    T12_SUPP_P      -0.062      -0.054      -0.050      -0.027      -0.005      -0.001       0.008
+    T12_SUPP_N      -0.024      -0.015      -0.010       0.013       0.037       0.042       0.051
+    T12_REAP_C       0.079       0.093       0.100       0.136       0.173       0.180       0.194
+    AGE              0.005       0.007       0.007       0.012       0.016       0.017       0.019
+    SUPPOS_AGE      -0.001      -0.001      -0.001       0.000       0.000       0.000       0.001
+    SUPNEG_AGE      -0.001      -0.001      -0.001       0.000       0.000       0.001       0.001
+    REAP_AGE        -0.002      -0.002      -0.001      -0.001       0.000       0.000       0.001
+
+ T12_SUPP WITH
+    T12_SUPP_N      -0.143      -0.107      -0.089       0.007       0.103       0.121       0.157
+    T12_REAP_C      -0.808      -0.786      -0.775      -0.715      -0.656      -0.644      -0.622
+    AGE             -4.441      -4.181      -4.048      -3.354      -2.660      -2.527      -2.267
+    SUPPOS_AGE     144.114     146.365     147.516     153.528     159.540     160.691     162.941
+    SUPNEG_AGE     -18.189     -17.212     -16.712     -14.103     -11.493     -10.993     -10.016
+    REAP_AGE       -54.827     -53.873     -53.386     -50.840     -48.294     -47.806     -46.853
+
+ T12_SUPP WITH
+    T12_REAP_C      -0.260      -0.229      -0.213      -0.129      -0.046      -0.030       0.002
+    AGE            -12.652     -12.279     -12.088     -11.091     -10.094      -9.904      -9.530
+    SUPPOS_AGE     -41.425     -40.165     -39.521     -36.154     -32.788     -32.143     -30.883
+    SUPNEG_AGE     156.252     158.454     159.581     165.465     171.350     172.476     174.679
+    REAP_AGE       -71.175     -69.978     -69.365     -66.168     -62.970     -62.358     -61.161
+
+ T12_REAP WITH
+    AGE             -2.111      -1.937      -1.848      -1.384      -0.920      -0.831      -0.657
+    SUPPOS_AGE     -42.701     -41.595     -41.029     -38.074     -35.120     -34.554     -33.448
+    SUPNEG_AGE     -19.157     -17.915     -17.279     -13.961     -10.642     -10.007      -8.765
+    REAP_AGE        56.973      58.235      58.880      62.251      65.621      66.267      67.528
+
+ AGE      WITH
+    SUPPOS_AGE     309.628     322.392     328.920     363.015     397.109     403.638     416.401
+    SUPNEG_AGE     100.507     114.407     121.517     158.647     195.778     202.888     216.788
+    REAP_AGE       682.046     696.144     703.355     741.016     778.676     785.888     799.986
+
+ Means
+    T12_SUPP         3.183       3.197       3.204       3.240       3.277       3.284       3.297
+    T12_SUPP         4.351       4.365       4.371       4.407       4.443       4.450       4.464
+    T12_REAP         5.059       5.068       5.072       5.097       5.121       5.126       5.135
+    AGE             42.320      42.441      42.503      42.827      43.150      43.212      43.333
+    SUPPOS_A       138.615     139.412     139.820     141.949     144.077     144.485     145.282
+    SUPNEG_A       183.915     184.712     185.119     187.247     189.375     189.782     190.578
+    REAP_AGE       212.806     213.493     213.845     215.682     217.519     217.871     218.559
+
+ Intercepts
+    T1_EMO_W         1.696       1.774       1.814       2.021       2.229       2.269       2.346
+    T2_EMO_W         3.306       3.384       3.423       3.632       3.840       3.879       3.957
+    T3_EMO_W         1.656       1.734       1.774       1.981       2.189       2.229       2.306
+
+ Variances
+    T12_SUPP         3.418       3.469       3.495       3.631       3.768       3.794       3.845
+    T12_SUPP         4.358       4.426       4.460       4.640       4.821       4.855       4.923
+    T12_REAP         1.332       1.361       1.376       1.452       1.529       1.543       1.572
+    AGE            153.161     155.211     156.259     161.733     167.207     168.255     170.305
+    SUPPOS_A      8070.645    8211.562    8283.646    8660.082    9036.518    9108.602    9249.519
+    SUPNEG_A      8218.059    8342.081    8405.521    8736.824    9068.127    9131.567    9255.590
+    REAP_AGE      6554.336    6645.969    6692.842    6937.625    7182.407    7229.280    7320.913
+    WY1              0.092       0.095       0.097       0.105       0.113       0.114       0.117
+
+ Residual Variances
+    T1_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T2_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    T3_EMO_W         0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    RIY              0.106       0.109       0.111       0.119       0.127       0.129       0.132
+    WY2              0.280       0.285       0.288       0.302       0.317       0.319       0.325
+    WY3              0.107       0.110       0.111       0.118       0.125       0.126       0.129
+
+New/Additional Parameters
+    LOW_M           -1.000      -1.000      -1.000      -1.000      -1.000      -1.000      -1.000
+    MED_M            0.000       0.000       0.000       0.000       0.000       0.000       0.000
+    HIGH_M           1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    LO_SPE          -0.063      -0.054      -0.050      -0.027      -0.004       0.000       0.009
+    MED_SPE         -0.062      -0.054      -0.050      -0.027      -0.005      -0.001       0.008
+    HI_SPE          -0.062      -0.054      -0.049      -0.027      -0.006      -0.001       0.007
+    LO_SNE          -0.025      -0.016      -0.011       0.014       0.038       0.043       0.052
+    MED_SNE         -0.024      -0.015      -0.010       0.013       0.037       0.042       0.051
+    HI_SNE          -0.023      -0.014      -0.010       0.013       0.037       0.041       0.050
+    LO_REAP          0.078       0.092       0.100       0.137       0.174       0.181       0.195
+    MED_REAP         0.079       0.093       0.100       0.136       0.173       0.180       0.194
+    HI_REAP          0.079       0.093       0.100       0.136       0.171       0.178       0.192
+
+
+CONFIDENCE INTERVALS OF STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+ RIY      BY
+    T1_EMO_WB_       0.740       0.747       0.750       0.769       0.788       0.792       0.799
+    T2_EMO_WB_       0.543       0.550       0.554       0.572       0.590       0.593       0.600
+    T3_EMO_WB_       0.708       0.715       0.718       0.736       0.753       0.756       0.763
+
+ WY1      BY
+    T1_EMO_WB_       0.604       0.612       0.616       0.639       0.662       0.666       0.674
+
+ WY2      BY
+    T2_EMO_WB_       0.801       0.805       0.808       0.820       0.833       0.836       0.840
+
+ WY3      BY
+    T3_EMO_WB_       0.648       0.655       0.659       0.677       0.696       0.700       0.707
+
+ WY2      ON
+    WY1              0.108       0.125       0.135       0.182       0.230       0.239       0.257
+
+ WY3      ON
+    WY2              0.221       0.237       0.245       0.288       0.331       0.340       0.356
+
+ RIY      ON
+    T12_SUPP_P      -0.305      -0.264      -0.243      -0.133      -0.024      -0.003       0.038
+    T12_SUPP_N      -0.132      -0.083      -0.058       0.075       0.207       0.232       0.282
+    T12_REAP_C       0.243       0.285       0.307       0.421       0.535       0.557       0.600
+    AGE              0.159       0.213       0.240       0.385       0.529       0.556       0.610
+    SUPPOS_AGE      -0.245      -0.199      -0.175      -0.050       0.074       0.098       0.145
+    SUPNEG_AGE      -0.228      -0.178      -0.153      -0.021       0.112       0.137       0.187
+    REAP_AGE        -0.414      -0.351      -0.319      -0.151       0.017       0.049       0.112
+
+ T12_SUPP WITH
+    T12_SUPP_N      -0.035      -0.026      -0.022       0.002       0.025       0.030       0.038
+    T12_REAP_C      -0.349      -0.340      -0.336      -0.311      -0.287      -0.283      -0.273
+    AGE             -0.181      -0.171      -0.166      -0.138      -0.111      -0.106      -0.096
+    SUPPOS_AGE       0.859       0.860       0.861       0.866       0.870       0.871       0.873
+    SUPNEG_AGE      -0.101      -0.096      -0.093      -0.079      -0.065      -0.063      -0.058
+    REAP_AGE        -0.339      -0.335      -0.332      -0.320      -0.308      -0.306      -0.301
+
+ T12_SUPP WITH
+    T12_REAP_C      -0.100      -0.088      -0.082      -0.050      -0.018      -0.011       0.001
+    AGE             -0.448      -0.438      -0.432      -0.405      -0.377      -0.372      -0.362
+    SUPPOS_AGE      -0.202      -0.197      -0.194      -0.180      -0.166      -0.164      -0.159
+    SUPNEG_AGE       0.814       0.816       0.817       0.822       0.827       0.827       0.829
+    REAP_AGE        -0.388      -0.383      -0.381      -0.369      -0.356      -0.354      -0.349
+
+ T12_REAP WITH
+    AGE             -0.136      -0.125      -0.120      -0.090      -0.061      -0.055      -0.044
+    SUPPOS_AGE      -0.373      -0.365      -0.361      -0.340      -0.318      -0.314      -0.306
+    SUPNEG_AGE      -0.167      -0.157      -0.152      -0.124      -0.096      -0.091      -0.081
+    REAP_AGE         0.597       0.603       0.606       0.620       0.635       0.638       0.643
+
+ AGE      WITH
+    SUPPOS_AGE       0.266       0.276       0.281       0.307       0.333       0.338       0.347
+    SUPNEG_AGE       0.084       0.096       0.102       0.133       0.165       0.171       0.183
+    REAP_AGE         0.663       0.672       0.677       0.700       0.723       0.727       0.736
+
+ Means
+    T12_SUPP         1.654       1.665       1.671       1.700       1.730       1.736       1.747
+    T12_SUPP         1.976       1.993       2.001       2.046       2.091       2.099       2.116
+    T12_REAP         4.038       4.083       4.107       4.229       4.352       4.375       4.421
+    AGE              3.294       3.312       3.321       3.368       3.414       3.423       3.441
+    SUPPOS_A         1.488       1.497       1.502       1.525       1.549       1.554       1.562
+    SUPNEG_A         1.955       1.966       1.972       2.003       2.034       2.040       2.052
+    REAP_AGE         2.532       2.546       2.553       2.589       2.626       2.633       2.647
+
+ Intercepts
+    T1_EMO_W         3.333       3.490       3.571       3.991       4.412       4.493       4.650
+    T2_EMO_W         4.819       4.941       5.003       5.329       5.655       5.717       5.839
+    T3_EMO_W         3.110       3.261       3.338       3.741       4.145       4.222       4.373
+
+ Variances
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_SUPP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    T12_REAP         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    AGE              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    SUPPOS_A         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    SUPNEG_A         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    REAP_AGE         1.000       1.000       1.000       1.000       1.000       1.000       1.000
+    WY1              1.000       1.000       1.000       1.000       1.000       1.000       1.000
+
+ Residual Variances
+    T1_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T2_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    T3_EMO_W       999.000     999.000     999.000       0.000     999.000     999.000     999.000
+    RIY              0.732       0.745       0.751       0.784       0.817       0.823       0.836
+    WY2              0.939       0.946       0.949       0.967       0.984       0.988       0.994
+    WY3              0.878       0.887       0.892       0.917       0.942       0.947       0.956
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION
+
+
+           NU
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+                  1             2             3             0             0
+
+
+           NU
+              T12_REAP      AGE           SUPPOS_A      SUPNEG_A      REAP_AGE
+              ________      ________      ________      ________      ________
+                  0             0             0             0             0
+
+
+           LAMBDA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W           0             0             0             0             0
+ T2_EMO_W           0             0             0             0             0
+ T3_EMO_W           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ AGE                0             0             0             0             0
+ SUPPOS_A           0             0             0             0             0
+ SUPNEG_A           0             0             0             0             0
+ REAP_AGE           0             0             0             0             0
+
+
+           LAMBDA
+              T12_SUPP      T12_REAP      AGE           SUPPOS_A      SUPNEG_A
+              ________      ________      ________      ________      ________
+ T1_EMO_W           0             0             0             0             0
+ T2_EMO_W           0             0             0             0             0
+ T3_EMO_W           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ AGE                0             0             0             0             0
+ SUPPOS_A           0             0             0             0             0
+ SUPNEG_A           0             0             0             0             0
+ REAP_AGE           0             0             0             0             0
+
+
+           LAMBDA
+              REAP_AGE
+              ________
+ T1_EMO_W           0
+ T2_EMO_W           0
+ T3_EMO_W           0
+ T12_SUPP           0
+ T12_SUPP           0
+ T12_REAP           0
+ AGE                0
+ SUPPOS_A           0
+ SUPNEG_A           0
+ REAP_AGE           0
+
+
+           THETA
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W           0
+ T2_EMO_W           0             0
+ T3_EMO_W           0             0             0
+ T12_SUPP           0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ AGE                0             0             0             0             0
+ SUPPOS_A           0             0             0             0             0
+ SUPNEG_A           0             0             0             0             0
+ REAP_AGE           0             0             0             0             0
+
+
+           THETA
+              T12_REAP      AGE           SUPPOS_A      SUPNEG_A      REAP_AGE
+              ________      ________      ________      ________      ________
+ T12_REAP           0
+ AGE                0             0
+ SUPPOS_A           0             0             0
+ SUPNEG_A           0             0             0             0
+ REAP_AGE           0             0             0             0             0
+
+
+           ALPHA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+                  0             0             0             0             4
+
+
+           ALPHA
+              T12_SUPP      T12_REAP      AGE           SUPPOS_A      SUPNEG_A
+              ________      ________      ________      ________      ________
+                  5             6             7             8             9
+
+
+           ALPHA
+              REAP_AGE
+              ________
+                 10
+
+
+           BETA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ RIY                0             0             0             0            11
+ WY1                0             0             0             0             0
+ WY2                0            18             0             0             0
+ WY3                0             0            19             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ AGE                0             0             0             0             0
+ SUPPOS_A           0             0             0             0             0
+ SUPNEG_A           0             0             0             0             0
+ REAP_AGE           0             0             0             0             0
+
+
+           BETA
+              T12_SUPP      T12_REAP      AGE           SUPPOS_A      SUPNEG_A
+              ________      ________      ________      ________      ________
+ RIY               12            13            14            15            16
+ WY1                0             0             0             0             0
+ WY2                0             0             0             0             0
+ WY3                0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_SUPP           0             0             0             0             0
+ T12_REAP           0             0             0             0             0
+ AGE                0             0             0             0             0
+ SUPPOS_A           0             0             0             0             0
+ SUPNEG_A           0             0             0             0             0
+ REAP_AGE           0             0             0             0             0
+
+
+           BETA
+              REAP_AGE
+              ________
+ RIY               17
+ WY1                0
+ WY2                0
+ WY3                0
+ T12_SUPP           0
+ T12_SUPP           0
+ T12_REAP           0
+ AGE                0
+ SUPPOS_A           0
+ SUPNEG_A           0
+ REAP_AGE           0
+
+
+           PSI
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ RIY               20
+ WY1                0            21
+ WY2                0             0            22
+ WY3                0             0             0            23
+ T12_SUPP           0             0             0             0            24
+ T12_SUPP           0             0             0             0            25
+ T12_REAP           0             0             0             0            27
+ AGE                0             0             0             0            30
+ SUPPOS_A           0             0             0             0            34
+ SUPNEG_A           0             0             0             0            39
+ REAP_AGE           0             0             0             0            44
+
+
+           PSI
+              T12_SUPP      T12_REAP      AGE           SUPPOS_A      SUPNEG_A
+              ________      ________      ________      ________      ________
+ T12_SUPP          26
+ T12_REAP          28            29
+ AGE               31            32            33
+ SUPPOS_A          35            36            37            38
+ SUPNEG_A          40            41            42             0            43
+ REAP_AGE          45            46            47             0             0
+
+
+           PSI
+              REAP_AGE
+              ________
+ REAP_AGE          48
+
+
+     PARAMETER SPECIFICATION FOR THE ADDITIONAL PARAMETERS
+
+
+           New/Additional Parameters
+              LOW_M         MED_M         HIGH_M        LO_SPE        MED_SPE
+              ________      ________      ________      ________      ________
+                   49            50            51            52            53
+
+
+           New/Additional Parameters
+              HI_SPE        LO_SNE        MED_SNE       HI_SNE        LO_REAP
+              ________      ________      ________      ________      ________
+                   54            55            56            57            58
+
+
+           New/Additional Parameters
+              MED_REAP      HI_REAP
+              ________      ________
+                   59            60
+
+
+     STARTING VALUES
+
+
+           NU
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+                2.993         4.604         2.954         0.000         0.000
+
+
+           NU
+              T12_REAP      AGE           SUPPOS_A      SUPNEG_A      REAP_AGE
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       1.000         1.000         0.000         0.000         0.000
+ T2_EMO_W       1.000         0.000         1.000         0.000         0.000
+ T3_EMO_W       1.000         0.000         0.000         1.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         1.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ AGE            0.000         0.000         0.000         0.000         0.000
+ SUPPOS_A       0.000         0.000         0.000         0.000         0.000
+ SUPNEG_A       0.000         0.000         0.000         0.000         0.000
+ REAP_AGE       0.000         0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              T12_SUPP      T12_REAP      AGE           SUPPOS_A      SUPNEG_A
+              ________      ________      ________      ________      ________
+ T1_EMO_W       0.000         0.000         0.000         0.000         0.000
+ T2_EMO_W       0.000         0.000         0.000         0.000         0.000
+ T3_EMO_W       0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       1.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         1.000         0.000         0.000         0.000
+ AGE            0.000         0.000         1.000         0.000         0.000
+ SUPPOS_A       0.000         0.000         0.000         1.000         0.000
+ SUPNEG_A       0.000         0.000         0.000         0.000         1.000
+ REAP_AGE       0.000         0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              REAP_AGE
+              ________
+ T1_EMO_W       0.000
+ T2_EMO_W       0.000
+ T3_EMO_W       0.000
+ T12_SUPP       0.000
+ T12_SUPP       0.000
+ T12_REAP       0.000
+ AGE            0.000
+ SUPPOS_A       0.000
+ SUPNEG_A       0.000
+ REAP_AGE       1.000
+
+
+           THETA
+              T1_EMO_W      T2_EMO_W      T3_EMO_W      T12_SUPP      T12_SUPP
+              ________      ________      ________      ________      ________
+ T1_EMO_W       0.000
+ T2_EMO_W       0.000         0.000
+ T3_EMO_W       0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ AGE            0.000         0.000         0.000         0.000         0.000
+ SUPPOS_A       0.000         0.000         0.000         0.000         0.000
+ SUPNEG_A       0.000         0.000         0.000         0.000         0.000
+ REAP_AGE       0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              T12_REAP      AGE           SUPPOS_A      SUPNEG_A      REAP_AGE
+              ________      ________      ________      ________      ________
+ T12_REAP       0.000
+ AGE            0.000         0.000
+ SUPPOS_A       0.000         0.000         0.000
+ SUPNEG_A       0.000         0.000         0.000         0.000
+ REAP_AGE       0.000         0.000         0.000         0.000         0.000
+
+
+           ALPHA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         3.242
+
+
+           ALPHA
+              T12_SUPP      T12_REAP      AGE           SUPPOS_A      SUPNEG_A
+              ________      ________      ________      ________      ________
+                4.415         5.098        42.828       141.830       187.129
+
+
+           ALPHA
+              REAP_AGE
+              ________
+              215.216
+
+
+           BETA
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ RIY            0.000         0.000         0.000         0.000         0.000
+ WY1            0.000         0.000         0.000         0.000         0.000
+ WY2            0.000         0.000         0.000         0.000         0.000
+ WY3            0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ AGE            0.000         0.000         0.000         0.000         0.000
+ SUPPOS_A       0.000         0.000         0.000         0.000         0.000
+ SUPNEG_A       0.000         0.000         0.000         0.000         0.000
+ REAP_AGE       0.000         0.000         0.000         0.000         0.000
+
+
+           BETA
+              T12_SUPP      T12_REAP      AGE           SUPPOS_A      SUPNEG_A
+              ________      ________      ________      ________      ________
+ RIY            0.000         0.000         0.000         0.000         0.000
+ WY1            0.000         0.000         0.000         0.000         0.000
+ WY2            0.000         0.000         0.000         0.000         0.000
+ WY3            0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ AGE            0.000         0.000         0.000         0.000         0.000
+ SUPPOS_A       0.000         0.000         0.000         0.000         0.000
+ SUPNEG_A       0.000         0.000         0.000         0.000         0.000
+ REAP_AGE       0.000         0.000         0.000         0.000         0.000
+
+
+           BETA
+              REAP_AGE
+              ________
+ RIY            0.000
+ WY1            0.000
+ WY2            0.000
+ WY3            0.000
+ T12_SUPP       0.000
+ T12_SUPP       0.000
+ T12_REAP       0.000
+ AGE            0.000
+ SUPPOS_A       0.000
+ SUPNEG_A       0.000
+ REAP_AGE       0.000
+
+
+           PSI
+              RIY           WY1           WY2           WY3           T12_SUPP
+              ________      ________      ________      ________      ________
+ RIY            0.050
+ WY1            0.000         0.050
+ WY2            0.000         0.000         0.050
+ WY3            0.000         0.000         0.000         0.050
+ T12_SUPP       0.000         0.000         0.000         0.000         1.176
+ T12_SUPP       0.000         0.000         0.000         0.000         0.000
+ T12_REAP       0.000         0.000         0.000         0.000         0.000
+ AGE            0.000         0.000         0.000         0.000         0.000
+ SUPPOS_A       0.000         0.000         0.000         0.000         0.000
+ SUPNEG_A       0.000         0.000         0.000         0.000         0.000
+ REAP_AGE       0.000         0.000         0.000         0.000         0.000
+
+
+           PSI
+              T12_SUPP      T12_REAP      AGE           SUPPOS_A      SUPNEG_A
+              ________      ________      ________      ________      ________
+ T12_SUPP       1.163
+ T12_REAP       0.000         0.529
+ AGE            0.000         0.000       113.081
+ SUPPOS_A       0.000         0.000         0.000      4328.439
+ SUPNEG_A       0.000         0.000         0.000         0.000      4368.082
+ REAP_AGE       0.000         0.000         0.000         0.000         0.000
+
+
+           PSI
+              REAP_AGE
+              ________
+ REAP_AGE    3447.588
+
+
+     STARTING VALUES FOR THE ADDITIONAL PARAMETERS
+
+
+           New/Additional Parameters
+              LOW_M         MED_M         HIGH_M        LO_SPE        MED_SPE
+              ________      ________      ________      ________      ________
+                0.500         0.500         0.500         0.500         0.500
+
+
+           New/Additional Parameters
+              HI_SPE        LO_SNE        MED_SNE       HI_SNE        LO_REAP
+              ________      ________      ________      ________      ________
+                0.500         0.500         0.500         0.500         0.500
+
+
+           New/Additional Parameters
+              MED_REAP      HI_REAP
+              ________      ________
+                0.500         0.500
+
+
+     Beginning Time:  12:31:09
+        Ending Time:  12:31:09
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen
