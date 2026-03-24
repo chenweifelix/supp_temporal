@@ -375,6 +375,11 @@ df_sub_psfd_2020 =
     df_psfd_2020 %>% 
     select(starts_with("id"),contains("cohort"), age, all_of(unname(unlist(list_var_replace_2020))), contains("comp"), overall_life_eval)
 
+# Check emotional well-being validity 
+df_psfd_2012 %>% select(emo_wb_comp, overall_life_eval, overall_health) %>% cor_mat() %>% cor_mark_significant()
+df_psfd_2016 %>% select(emo_wb_comp, overall_life_eval, overall_health) %>% cor_mat() %>% cor_mark_significant()
+df_psfd_2020 %>% select(emo_wb_comp, overall_life_eval, overall_health) %>% cor_mat() %>% cor_mark_significant()
+
 # Merge format -----
 ## Long ---- 
 df_sub_merge_long = 

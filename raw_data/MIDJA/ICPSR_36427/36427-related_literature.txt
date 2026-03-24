@@ -1,0 +1,290 @@
+Bibliography
+Survey of Midlife in Japan (MIDJA 2), May-October 2012
+
+This bibliography includes published and unpublished works that are related 
+to ICPSR study 36427. It includes works that are based on primary
+or secondary analysis of the data, or which describe or critique those
+data or the collection methodology. 
+
+If you publish a work or know of other works that are based on these data,
+please send the complete citation and name of the ICPSR study used to:
+icpsr-biblio-notify@umich.edu 
+
+
+1. Caille, Pauline; Stephan, Yannick; Sutin, Angelina R.; Luchetti,
+Martina; Canada, Brice; Heraud, Nelly; Terracciano, Antonio, "Personality
+and change in physical activity across 3-10 years." Psychology and Health.
+In Press 2022,. DOI: 10.1080/08870446.2022.2092866
+
+2. Canada, Brice; Stephan, Yannick; Fundenberger, Herve; Sutin, Angelina
+R.; Terracciano, Antonio, "Cross-sectional and prospective association
+between personality traits and IADL/ADL limitations." Psychology and Aging.
+May 2021, 36, (3), 309 - 321. DOI: 10.1037/pag0000502
+
+3. Choi, Jeong Ha; Miyamoto, Yuri; Ryff, Carol D., "A cultural perspective
+on functional limitations and well-being." Personality and Social
+Psychology Bulletin. Sep 2020, 46, (9), 1378 - 1391. DOI:
+10.1177/0146167220905712
+
+4. Chopik, William J.; Kitayama, Shinobu, "Personality change across the
+life span: Insights from a cross-cultural, longitudinal study." Journal of
+Personality. Jun 2018, 86, (3), 508 - 521. DOI: 10.1111/jopy.12332
+
+5. Freilich, Colin D.; Mann, Frank D.; Krueger, Robert F., "Comparing
+associations between personality and loneliness at midlife across three
+cultural groups." Journal of Personality. Jun 2023, 91, (3), 653 - 666.
+DOI: 10.1111/jopy.12765
+
+6. Gotz, Martin; Sarma, Abhraneel; O'Boyle, Ernest H., "The multiverse of
+universes: A tutorial to plan, execute and interpret multiverses analyses
+using the R package multiverse." International Journal of Psychology. Dec
+2024, 59, (6), 1003 - 1014. DOI: 10.1002/ijop.13229
+
+7. Haas, Brian W.; Hoeft, Fumiko; Omura, Kazufumi, "The role of culture on
+the link between worldviews on nature and psychological health during the
+COVID-19 pandemic." Personality and Individual Differences. Feb 2021, 170,
+(110336),. DOI: 10.1016/j.paid.2020.110336
+
+8. Haas, Brian W.; vanDellen, Michelle R., "Culture is associated with the
+experience of long-term self-concept changes." Social Psychological and
+Personality Science. In press 2020,. DOI: 10.1177/1948550619893966
+
+9. Hong, J.; Charles, S.T., "The Role of Recollected Past Life Satisfaction
+on Psychological Well-Being: Age Differences in Japan [poster]." Presented
+at the 21st International Association of Gerontology and Geriatrics (IAGG)
+World Congress, International Association of Gerontology and Geriatrics
+(IAGG), San Francisco, CA, Jul 23-27, 2017. DOI: 10.1093/geroni/igx004.3042
+
+10. Imai, Hironori; Hayashi, Yoichiro, "Effect of job resource on work-
+family conflict through job demand: Moderated mediation model focusing on
+employment status." Keio Business Forum. Mar 2020, 37, (1), 1 - 13.
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+11. Jokela, Markus; Airaksinen, Jaakko; Kivimaki, Mika; Hakulinen,
+Christian, "Is within-individual variation in personality traits associated
+with changes in health behaviours? Analysis of seven longitudinal cohort
+studies." European Journal of Personality. Nov/Dec 2018, 32, (6), 642 -
+652. DOI: 10.1002/per.2173
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+12. Joshanloo, Mohsen, "Longitudinal associations between subjective and
+psychological well-being in Japan: A four-year cross-lagged panel study."
+Personality and Individual Differences. Nov 2018, 134, 289 - 292. DOI:
+10.1016/j.paid.2018.06.033
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+13. Joshanloo, Mohsen; Weijers, Dan, "A two-dimensional conceptual
+framework for understanding mental well-being." PLOS One. Mar 2019, 14,
+(3), e0214045. DOI: 10.1371/journal.pone.0214045
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+14. Kang, Su Jin, "Cross-national Analysis of the Association Between
+Subjective Social Status and Health." Dissertation, Baylor University,
+2017.
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+15. Lamarche, Veronica M.; Seery, Mark D.; Murray, Sandra L.; Kondrak,
+Cheryl L.; Saltsman, Thomas L.; Streamer, Lindsey, "Lovers in a dangerous
+time: Ecologically motivated relationship safety regulation." Current
+Research in Ecological and Social Psychology. 2022, 3, (100061),. DOI:
+10.1016/j.cresp.2022.100061
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+16. Oh, Jeewon; Lee, Han Na, "Obligations in Japan: A Three-year
+Longitudinal Study of Mid-Life Adults." Presented at the Gerontological
+Society of America 2023 Annual Scientific Meeting, Gerontological Society
+of America, Tampa, FL, Nov 2023. DOI: 10.1093/geroni/igad104.3501
+igad104.3501
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+17. Ong, Anthony D.; Graham, Eileen K.; Jackson, Kathryn; Atherton, Olivia
+E.; Luo, Jing; Willroth, Emily C.; Beck, Emorie D.; Yoneda, Tomiko;
+Cintron, Dakota W.; Mroczek, Daniel K.; Steptoe, Andrew, "Associations
+between generativity and social asymmetry among older adults in Japan."
+Journals of Gerontology, Series B: Psychological Sciences and Social
+Sciences. Feb 2024, 79, (2),. DOI: 10.1093/geronb/gbad183
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+18. Park, Jiyoung; Kitayama, Shinobu, "Interdependence prospectively
+predicts the blood uric acid level in Japan: Implications for the metabolic
+basis for culture." Adaptive Human Behavior and Physiology. 2025, 11,. DOI:
+10.1007/s40750-025-00256-7
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+19. Park, Jiyoung; Kitayama, Shinobu; Miyamoto, Yuri; Coe, Christopher L.,
+"Feeling bad is not always unhealthy: Culture moderates the link between
+negative affect and diurnal cortisol profiles." Emotion. 2020, 20, (5), 721
+- 733. DOI: 10.1037/emo0000605 5R37AG027343
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+20. Robbins, Rebecca; Quan, Stuart F.; Barger, Laura K.; Czeisler, Charles
+A.; Fray-Witzer, Maya; Weaver, Matthew D.; Zhang, Ying; Redline, Susan;
+Klerman, Elizabeth B., "Self-reported sleep duration and timing: A
+methodological review of event definitions, context, and timeframe of
+related questions." Sleep Epidemiology. Dec 2021, 1, (100016),. DOI:
+10.1016/j.sleepe.2021.100016
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+21. Robbins, Rebecca; Quan, Stuart F.; Barger, Laura K.; Czeisler, Charles
+A.; Frazy-Witzer, Maya; Weaver, Matthew D.; Zhang, Ying; Redline, Susan;
+Klerman, Elizabeth B., "Self-reported Sleep Duration and Timing: A
+Methodological Review of Event Definitions, Context, and Timeframe of
+Related Questions." medRxiv, Preprint. Sep 11, 2020.. DOI:
+10.1101/2020.09.09.20191379
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+22. Saiki, Mayumi; Matthews, Timothy A.; Kawakami, Norito; Robbins, Wendie;
+Li, Jian, "Formulations of job strain and psychological distress: A four-
+year longitudinal study in Japan." Safety and Health at Work. Mar 2024, 15,
+(1), 59 - 65. DOI: 10.1016/j.shaw.2024.01.001
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+23. Saiki, Mayumi; Robbins, Wendie; Tolentino, Dante Anthony; Macey, Paul
+M.; Nakata, Akinori; Li, Jian, "Associations of work-family conflict with
+changes in metabolic risk factors: A four-year longitudinal study."
+Industrial Health. 2024, 62, (6), 367 - 376. DOI: 10.2486/indhealth.2024-
+0115
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+24. Schuurmans-Stekhoven, James Benjamin, "Auspicious or suspicious--Does
+religiosity really promote elder well-being? Examining the belief-as-
+benefit effect among older Japanese." Archives of Gerontology and
+Geriatrics. Mar-Apr 2019, 81, 129 - 135. DOI: 10.1016/j.archger.2018.12.005
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+25. Srirangarajan, Tara; Oshio, Atsushi; Yamaguchi, Ayano; Akutsu, Satoshi,
+"Cross-cultural nomological network of gratitude: Findings from Midlife in
+the United States (MIDUS) and Japan (MIDJA)." Frontiers in Psychology. May
+2020, 11, (571),. DOI: 10.3389/fpsyg.2020.00571
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+26. Stephan, Yannick; Sutin, Angelina R.; Bayard, Sophie; Krizan, Zlatan;
+Terracciano, Antonio, "Personality and sleep quality: Evidence from four
+prospective studies." Health Psychology. Mar 2018, 37, (3), 271 - 281. DOI:
+10.1037/hea0000577
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+27. Stephan, Yannick; Sutin, Angelina R.; Luchetti, Martina; Caille,
+Pauline; Terracciano, Antonio, "Cigarette smoking and personality change
+across adulthood: Findings from five longitudinal samples." Journal of
+Research in Personality. Aug 2019, 81, 187 - 194. DOI:
+10.1016/j.jrp.2019.06.006
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+28. Stephan, Yannick; Sutin, Angelina R.; Luchetti, Martina; Canada, Brice;
+Terracciano, Antonio, "Personality and headaches: Findings from six
+prospective studies." Psychosomatic Medicine. Feb-Mar 2021, 83, (2), 118 -
+124. DOI: 10.1097/PSY.0000000000000902
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+29. Stephan, Yannick; Sutin, Angelina R.; Luchetti, Martina; Hognon, Louis;
+Canada, Brice; Terracciano, Antonio, "Personality and self-rated health
+across eight cohort studies." Social Science and Medicine. In press 2020,.
+DOI: 10.1016/j.socscimed.2020.113245
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+30. Taniguchi, H.; Kaufman, G., "Self-construal, social support, and
+loneliness in Japan." Applied Research in Quality of Life. Sep 2019, 14,
+(4), 941 - 960. DOI: 10.1007/s11482-018-9636-x
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+31. Taniguchi, Hiromi; Kaufman, Gayle, "Sharing the load: Housework, joint
+decision-making, and marital quality in Japan." Journal of Family Studies.
+In press 2020,. DOI: 10.1080/13229400.2020.1769707
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+32. Tong, Eddie M.W.; Reddish, Paul; Oh, Vincent Y.S.; Ng, Weiting; Sasaki,
+Eri; Chin, Elizabeth D.A.; Diener, Ed, "Income robustly predicts self-
+regard emotions." Emotion. In press 2021,. DOI: 10.1037/emo0000933
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+33. Toyama, Masahiro, "Longitudinal Associations Among Personality,
+Perceived Control, and Health for American and Japanese Aging Adults."
+Dissertation, North Dakota State University, 2019.
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+34. Toyama, Masahiro; Fuller, Heather R., "Longitudinal associations
+between perceived control and health for American and Japanese aging
+adults." Gerontologist. In press 2020,. DOI: 10.1093/geront/gnaa135
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+35. Ulichney, Virginia; Schmidt, Helen; Helion, Chelsea, "Maybe the Real
+Prize Was the Friends We Made Along the Way: Perceived Support from Friends
+Enhances Everyday Emotional Well-being in the U.S. and Japan." Preprint.
+PsyArXiv Preprints, Jun 14, 2023.. DOI: 10.31234/osf.io/agc3v
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+36. Ulichney, Virginia; Schmidt, Helen; Helion, Chelsea, "Perceived
+relational support is associated with everyday positive, but not negative,
+affectivity in a U.S. sample." Personality and Social Psychology Bulletin.
+In press 2024,. DOI: 10.1177/01461672231224991
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+37. Watanabe, Darcianne K.; Kitayama, Shinobu; Williams, DeWayne P.;
+Thayer, Julian F., "Emotion suppression differentially moderates the link
+between stress and cardiovascular disease risk in Japanese and Americans."
+International Journal of Clinical and Health Psychology. 2025, 25, (1),.
+DOI: 10.1016/j.ijchp.2025.100555
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+38. Weston, Sara J.; Hill, Patrick L.; Mroczek, Daniel K., "Associations
+for sense of purpose with smoking and health outcomes among adults with
+diabetes." International Journal of Behavioral Medicine. 2024, 31, (4), 538
+- 548. DOI: 10.1007/s12529-023-10191-0
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+39. Willroth, Emily C.; Luo, Jing; Atherton, Olivia E.; Weston, Sara J.;
+Drewelies, Johanna; Batterham, Philip J.; Condon, David M.; Gerstorf,
+Denis; Huisman, Martijn; Spiro III, Avron; Mroczek, Daniel K.; Graham,
+Eileen K., "Personality traits and health care use: A coordinated analysis
+of 15 international samples." Journal of Personality and Social Psychology.
+In press 2023,. DOI: 10.1037/pspp0000465
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+40. Willroth, Emily C.; Luo, Jing; Atherton, Olivia E.; Weston, Sara J.;
+Drewelies, Johanna; Batterham, Philip; Condon, David M.; Gerstorf, Denis;
+Huisman, Martijn; Spiro, Avron; Mroczek, Dan; Graham, Eileen K.,
+"Personality Traits and Healthcare Use: A Coordinated Analysis of 15
+International Samples." Preprint. PsyArXiv, Apr 18, 2023..
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+41. Willroth, Emily C.; Mroczek, Daniel K.; Hill, Patrick L., "Maintaining
+sense of purpose in midlife predicts better physical health." Journal of
+Psychosomatic Research. In press 2021,. DOI:
+10.1016/j.jpsychores.2021.110485
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+42. Willroth, Emily C.; Ong, Anthony D.; Graham, Eileen K.; Mroczek, Daniel
+K., "Being happy and becoming happier as independent predictors of physical
+health and mortality." Psychosomatic Medicine. In press 2020,. DOI:
+10.1097/PSY.0000000000000832
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+43. Willroth, Emily C.; Pfund, Gabrielle N.; Mroczek, Daniel K.; Hill,
+Patrick L., "Perceptions of a good life: Associations with culture, age,
+wellbeing, and health." European Journal of Personality. In press 2023,.
+DOI: 10.1177/08902070231186344
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+44. Yoo, Jiah; Ryff, Carol D., "Longitudinal profiles of psychological
+well-being and health: Findings from Japan." Frontiers in Psychology. Dec
+10, 2019, 10, (2746),. DOI: 10.3389/fpsyg.2019.02746 5R37AG027343
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+45. Yu, Siyu; Blader, Steven L., "Why does social class affect subjective
+well-being? The role of status and power." Personality and Social
+Psychology Bulletin. Mar 2020, 46, (3), 331 - 348. DOI:
+10.1177/0146167219853841
+Full text: https://iss.ndl.go.jp/books/R000000004-I030395645-00
+
+46. Zhang, Ruoying, "Pathways to Biological Health Risk in the United
+States and Japan: The Role of Psychosocial Factors." Thesis, Brandeis
+University, 2023.
+Full text: https://www.proquest.com/docview/2818638770?pq-origsite=gscholar&fromopenview=true&sourcetype=Dissertations%20&%20Theses#
+
+47. Zhang, Ruoying; Lachman, Margie, "Pathways to Healthy Aging in the
+United States and Japan: The Role of Psychosocial Factors." Presented at
+the Gerontological Society of America (GSA) 2023 Annual Scientific Meeting,
+Gerontological Society of America (GSA), Tampa, FL, Nov 8-12, 2023. DOI:
+10.1093/geroni/igad104.2508
+Full text: https://www.proquest.com/docview/2818638770?pq-origsite=gscholar&fromopenview=true&sourcetype=Dissertations%20&%20Theses#

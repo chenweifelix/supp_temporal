@@ -424,70 +424,54 @@ power_interaction_r2(
   r.x1.x2 = .10,              # correlation between x1 and x2å
 )
 
-# Archive ----
-df_psfd_wide %>% 
-    select(contains("supp"), contains("reap"), contains("age"), contains("overall")) %>% 
-    cor_mat() %>% 
-    cor_mark_significant()
 
-summaryh(lm(t1_overall_happy~t1_supp_neg+t1_supp_pos+t1_reap_upreg_pos+t1_reap_downreg_neg+t1_calm_down, df_psfd_wide))
-summaryh(lm(t2_overall_happy~t1_supp_neg+t1_supp_pos+t1_reap_upreg_pos+t1_reap_downreg_neg+t1_overall_happy, df_psfd_wide))
+# 2026-02-05: explore curvelinear effects 
+mod_life_eval_quad = lmer(z_overall_life_eval ~ poly(z_supp_pos, 2, raw = T) + poly(z_supp_neg, 2, raw = T) + poly(z_reap_gen, 2, raw = T) + (1|id_house), df_sub_psfd_2012)
+summaryh(mod_life_eval_quad)
 
-df_psfd_wide %>% 
-    select(contains("overall_happy"), contains("goodlife")) %>% 
-    cor_mat() %>%   
-    cor_mark_significant()
-
-df_psfd_wide %>% colnames()
-
-df_psfd_long %>% 
-    group_by(wave) %>%
-    summarise(across(contains("supp"), 
-              list(mean = \(x) mean(x, na.rm = T),
-                   sd = \(x) sd(x, na.rm = T))))
-
-df_psfd_long %>% 
-    anova_test(dv = supp_neg, wid = id_ind, within = wave, effect.size = "pes", detailed = T) 
-
-df_psfd_long %>% select(wave, id_ind, supp_neg) %>% drop_na() %>%
-    group_by(id_ind) %>% 
-    filter(n() == 2) %>% ungroup() %>% 
-    t_test(supp_neg~wave, paired = T, detailed = T) 
-
-df_psfd_long %>% select(wave, id_ind, supp_pos) %>% drop_na() %>%
-    group_by(id_ind) %>% 
-    filter(n() == 2) %>% ungroup() %>% 
-    t_test(supp_pos~wave, paired = T, detailed = T) 
-
-df_psfd_long %>% select(wave, id_ind, supp_neg) %>% drop_na() %>%
-    group_by(id_ind) %>% 
-    filter(n() == 2) %>% 
-    ggplot(aes(x = as.factor(wave), y = supp_neg)) +
-    geom_point() + 
-    geom_line(aes(group = id_ind), alpha = 0.2) 
-
-# Test 
-mod_test = lm(z_overall_life_eval ~ z_supp_pos*age_gp, df_sub_psfd_2012)
-mod_test %>% summary
-mod_test$
-emtrends(mod_test, ~age_gp, var = "z_supp_pos", at = list(age_gp = levels(df_sub_psfd_2012$age_gp)))
+lmer(z_overall_life_eval ~ 
+    poly(z_supp_pos, 2, raw = TRUE) + 
+    poly(z_supp_neg, 2, raw = TRUE) + 
+    poly(z_reap_gen, 2, raw = TRUE) + (1|id_house), 
+    df_sub_psfd_2012) %>% 
+    plot_model(type = "pred", terms = "z_supp_neg [all]")
 
 
+## Social resources ----
+mod_emo_support_quad = lmer(z_soc_emo_support_num ~ poly(z_supp_pos, 2, raw = T) + poly(z_supp_neg, 2, raw = T) + poly(z_reap_gen, 2, raw = T) + (1|id_house), df_sub_psfd_2012)
+df_sub_psfd_2012 %>% pull(soc_emo_support_num) %>% sd(na.rm = T)
+table(df_sub_psfd_2012$soc_emo_support_num == 0)
 
-df_sub_psfd_2012 %>% 
-    group_by(age_gp) %>% 
-    do(tidy(lm(z_overall_life_eval ~ z_supp_pos, data = .) )) %>% 
-    filter(term == "z_supp_pos")
-    
-lm_mod_test = lm(z_overall_life_eval ~ z_supp_pos, df_sub_psfd_2012 %>% filter(age_gp == "25-35")) 
-summary(lm_mod_test)
-lm_mod_test$df.residual
-dof = nrow(df_sub_psfd_2012 %>% select(z_supp_pos, z_overall_life_eval, age_gp) %>% drop_na()) - 8 # 7 predictors + 1 intercept
-nominator = sum((lm_mod_test$residuals) ** 2, na.rm = T) / dof
-xi = df_sub_psfd_2012 %>% filter(age_gp == "25-35") %>% pull(z_supp_pos) 
-x_bar = mean(df_sub_psfd_2012 %>% filter(age_gp == "25-35") %>% pull(z_supp_pos), na.rm = T)
-demoninator = sum((xi-x_bar)**2, na.rm = T)
+library(glmmTMB)
 
-sqrt(nominator/demoninator)
+m_nb <- glmmTMB(
+  soc_emo_support_num ~
+    z_supp_pos + 
+    z_supp_neg + I(z_supp_neg^2)*z_age +
+    z_reap_gen + 
+    (1 | id_house),
+  family = nbinom2,
+  data = df_sub_psfd_2012
+)
+summary(m_nb)
 
-mod_test
+df_sub_psfd_2012 %>% filter(age >= 60)
+
+m_zinb <- glmmTMB(
+  soc_emo_support_num ~
+    poly(z_supp_pos, 2, raw = TRUE) +
+    poly(z_supp_neg, 2, raw = TRUE) +
+    poly(z_reap_gen, 2, raw = TRUE) +
+    (1 | id_house),
+  ziformula = ~ 1,
+  family = nbinom2,
+  data = df_sub_psfd_2012
+)
+summary(m_zinb)
+AIC(m_nb, m_zinb)
+
+summaryh(mod_emo_support_quad)
+mod_ins_support_quad = lmer(z_soc_ins_support_num ~ poly(z_supp_pos, 2, raw = T) + poly(z_supp_neg, 2, raw = T) + poly(z_reap_gen, 2, raw = T) + (1|id_house), df_sub_psfd_2012)
+summaryh(mod_ins_support_quad)
+
+df_sub_psfd_2012 %>% write_rds("/Users/yuchenwei/Desktop/Academy/01 PhD/Northwestern/Research Projects/supp_neg_curve/S0/data/psfd_2012_sub.rds")

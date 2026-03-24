@@ -1,0 +1,88 @@
+File Manifest for ICPSR 36427
+
+Ryff, Carol D., Shinobu Kitayama, Mayumi Karasawa, Hazel Markus, Norito
+Kawakami, and Christopher Coe. Survey of Midlife in Japan (MIDJA 2), May-
+October 2012. ICPSR36427-v3. Ann Arbor, MI: Inter-university Consortium for
+Political and Social Research [distributor], 2018-02-19.
+http://doi.org/10.3886/ICPSR36427.v3
+
+Details on the version history can be found below the file listings.
+
+
+Study-level Documentation
+
+    Filename                            Record  Record    Var.    Date        MD5
+                                        Length  Count     Count   Updated     Checksum
+
+    36427-descriptioncitation.pdf       -       -         -       2018-02-19  -
+
+    36427-related_literature.txt        -       -         -       daily       -
+
+    36427-manifest.txt                  -       -         -       daily       -
+
+
+DS0001 Survey of Midlife in Japan (MIDJA 2), May-October 2012
+
+    Filename                            Record  Record    Var.    Date        MD5
+                                        Length  Count     Count   Updated     Checksum
+
+    36427-0001-Codebook-icpsr.pdf       -       -         -       2018-02-19  e6910f32546786217a428b35f08e7011
+
+    36427-0001-Codebook-midja_ddi.pdf   -       -         -       2018-02-19  7b460f22aba59a0892d3e2e73fdcbf9d
+
+    36427-0001-Codebook.pdf             -       -         -       2018-02-19  06a95c9d3f647f2b563497f049a68620
+
+    36427-0001-Data.dta                 -       657       760     2018-02-19  8fdb926d760a1e55873bd91137e46ac2
+
+    36427-0001-Data.rda                 -       657       760     2018-02-19  57f7832f331aa33dd84898212a76d01a
+
+    36427-0001-Data.sav                 -       657       760     2018-02-19  452b6cd14c6d38fb88da78bb70031010
+
+    36427-0001-Data.stc                 -       657       760     2018-02-19  7cb57a6073a09a14eed54a7b3c71dab4
+
+    36427-0001-Data.tsv                 -       657       760     2018-02-19  cf182c6fc90510610a296ef7e4d4c03c
+
+    36427-0001-Data.txt                 1875    657       760     2018-02-19  0bae9b045d9a2c0b04f52c74bf0285dd
+
+    36427-0001-Documentation-citation.pdf -       -         -       2018-02-19  235cec3f1f8376006e4d07fd777f6f58
+
+    36427-0001-Documentation-constructs.pdf -       -         -       2018-02-19  d5074802a6bb00625840635d64c4d25d
+
+    36427-0001-Documentation-guide_merging.pdf -       -         -       2018-02-19  61a2476010e7a0b06e9e97d22d6db9ba
+
+    36427-0001-Documentation-midja_readme.pdf -       -         -       2018-02-19  a0c79c01b5f2a9940b280d931e7a1913
+
+    36427-0001-Documentation-midja_readme_notes.pdf -       -         -       2018-02-19  d69133fab488fc95a0cfd2a0351918a6
+
+    36427-0001-Documentation-naming_coding.pdf -       -         -       2018-02-19  fee5b51af5535ecec3363dffc0837fcf
+
+    36427-0001-Documentation-roadmap.pdf -       -         -       2018-02-19  aa1ba8e28ad79c87d03b702306b0529e
+
+    36427-0001-Documentation-summary.pdf -       -         -       2018-02-19  de62e9c920f88133de264f968c1e61dc
+
+    36427-0001-Questionnaire-english.pdf -       -         -       2018-02-19  9f99d4a1d10fad962db922ce4e3357b3
+
+    36427-0001-Questionnaire-japanese.pdf -       -         -       2018-02-19  c40496489144fe3c9c638200eb6269cb
+
+    36427-0001-Setup.dct                -       -         -       2018-02-19  248fb7bc301af03e6b93906bf3e7f92f
+
+    36427-0001-Setup.do                 -       -         -       2018-02-19  8fae3249399680028f44c2e37bfdf589
+
+    36427-0001-Setup.sas                -       -         -       2018-02-19  3b2fc3c4cd4555b1dcd36b7bda0c527c
+
+    36427-0001-Setup.sps                -       -         -       2018-02-19  d303fe226d9d1b118ebaa3965a0d3993
+
+    36427-0001-Supplemental_syntax.do   -       -         -       2018-02-19  40064f58d52f513cba5146cd4228cb39
+
+    36427-0001-Supplemental_syntax.sas  -       -         -       2018-02-19  25d0b61dfffa3b56d40cc9b88083db18
+
+    36427-0001-Zipped_package-midja2xml.zip -       -         -       2018-02-19  779e8a1c21c9acc8b004b6a9d89ef9cf
+
+
+Version History
+
+2018-02-19 This collection is being updated, per request from the PI, to
+reflect a title change; the corresponding downloadable files are only being
+updated to reflect the title change, where applicable.  2016-05-17 The
+ICPSR Sequential Record Identifier has been removed from the downloadable
+data.

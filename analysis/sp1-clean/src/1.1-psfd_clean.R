@@ -212,8 +212,21 @@ list_var_replace_2020 =
     h08d = "trust_4",
     h08e = "trust_5",
     h08f = "trust_6",
-    h08g = "trust_7"
+    h08g = "trust_7", 
+
+    # Relationship 
+    ## Family relationship quality
+    b08 = "fam_rel_satis", # 您對目前的家庭生活滿意嗎？ (1 = very satisfied; 4 = very dissatisfied)
+    ## Satisfaction with marrigae (co-habitation)
+    ### Has a co-hab partner 
+    w54 = "rel_satis_cohab", # 整體而言，您對您的婚姻（同居）生活滿意嗎？ 1 = very satisfied; 4 = very dissatisfied
+    w55a = "rel_talk_cohab", # 請問您平常會不會跟您的配偶（同居伴侶）說您的心事或煩惱？ 1 = always; 5 = never 
+    w55b = "rel_talked_cohab", # 再請問您的配偶（同居伴侶）平常會不會跟您說他/她的心事或煩惱？ 1 = always; 5 = never 
+    w56 = "rel_eval", # 您和配偶（同居伴侶）的感情好不好？ 1 = very bad; 5 = very good
+    ### Has a partern but not co-hab 
+    w57 = "rel_satis_noncohab", # 整體而言，您對您的感情生活滿意嗎？ 1 = very satisfied; 4 = very dissatisfied
     
+    w58 = "rel_disagree" # 您和您的配偶/同居伴侶/交往對象平常會不會意見不合？ 1 = never; 5 = always
     )
 
 var_id_replace = match(names(list_var_replace_2020), vec_colnames_psfd_2020)
@@ -243,6 +256,8 @@ df_sub_psfd_2020 =
     df_psfd_2020 %>% 
     select(starts_with("id"),contains("cohort"),sample_src, age, all_of(unname(unlist(list_var_replace_2020))))
 
+df_sub_psfd_2020 %>% pull(old_being_cared) %>% table
+df_sub_psfd_2020 %>% pull(old_being_helped) %>% table
 # Merge format -----
 ## Make sure the data types are the same
 df_sub_psfd_2020$sample_src = as.factor(df_sub_psfd_2020$sample_src)
@@ -325,7 +340,6 @@ df_sub_merge_long =
     df_sub_merge_long %>% 
     mutate(across(all_of(vec_vars), \(x) ifelse(x >= 90, NA_real_, x))) %>% 
     mutate(health_affect_functioning = ifelse(health_affect_functioning > 2, NA_real_, health_affect_functioning) %>% plyr::mapvalues(from = 2, to = 0)) 
-2
 
 ## Compute composite scores ----
 df_sub_merge_long %>% filter(wave == "2012") %>% select(overall_happy, overall_goodlife) %>% cor_test()

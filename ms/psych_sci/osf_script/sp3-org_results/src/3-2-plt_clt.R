@@ -69,7 +69,7 @@ plt_resid_clt =
         plot.title = element_text(size = plot_title, color = "black", face = "bold", hjust = .5, vjust = -2)
     ) +
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .35, .05), limits = c(-.2, .368), labels = function(x) round(x, 2) %>% as.character()) + 
+    scale_y_continuous(breaks = seq(-.20, .35, .05), limits = c(-.25, .375), labels = function(x) round(x, 2) %>% as.character()) + 
     scale_x_discrete(position = "top", labels = c("2012", "2014", "2016", "2018", "2020")) +
     scale_color_manual(name = "Emotion regulation measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
     labs(shape = "Well-being indices") + 
@@ -107,7 +107,7 @@ plt_ri_clt =
         
     ) +
     scale_fill_manual(name = " ", values = pal_jama("default")(3)) +
-    scale_y_continuous(breaks = seq(-.2, .30, .05), limits = c(-.17, .30), labels = function(x) round(x, 2) %>% as.character()) + 
+    scale_y_continuous(breaks = seq(-.205, .34, .05), limits = c(-.21, .35), labels = function(x) round(x, 2) %>% as.character()) + 
     scale_x_discrete(position = "bottom", labels = c("Reappraisal", "Suppression of \npositive emotions", "Suppression of \nnegative emotions")) +
     scale_color_manual(name = "Emotion regulation measured in 2012", values = c("#DF8F44FF", "#7601bee7", "#80796BFF"), labels=c("Reappraisal", "Suppression of positive emotions", "Suppression of negative emotions")) + 
     labs(shape = "Well-being indices") + 

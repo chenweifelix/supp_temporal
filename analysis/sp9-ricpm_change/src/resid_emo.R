@@ -22,4 +22,4 @@ colnames(data)
 source("analysis/func/F_RICPM.R")
 
 F_RICMP(data, c(var_x1, var_x2, var_x3), var_y, y_waves = 3, 
-        path = "sp9-ricpm_change", mod_type = "resid", dv_short = "emo", standardize = F)
+        path = "sp9-ricpm_change", mod_type = "resid", dv_short = "emo", standardize = T)

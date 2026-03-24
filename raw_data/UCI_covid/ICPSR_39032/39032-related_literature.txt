@@ -1,0 +1,53 @@
+Bibliography
+University of California, Irvine (UCI) COVID-19 Study, 2020-2021
+
+This bibliography includes published and unpublished works that are related 
+to ICPSR study 39032. It includes works that are based on primary
+or secondary analysis of the data, or which describe or critique those
+data or the collection methodology. 
+
+If you publish a work or know of other works that are based on these data,
+please send the complete citation and name of the ICPSR study used to:
+icpsr-biblio-notify@umich.edu 
+
+
+1. Garfin, D.R.; Fischhoff, B.; Holman, E.A.; Silver, R.C., "Risk
+perceptions and health behaviors as COVID-19 emerged in the United States:
+Results from a probability-based nationally representative sample." Journal
+of Experimental Psychology. 2021, 27, (4), 584 - 598. DOI:
+10.1037/xap0000374
+
+2. Garfin, Dana Rose; Djokovic, Lindita; Silver, Roxane Cohen; Holman, E.
+Alison, "Acute stress, worry, and impairment in health care and non-health
+care essential workers during the COVID-19 pandemic." Psychological Trauma:
+Theory, Research, Practice, and Policy. 2022, 14, (8), 1304 - 1313. DOI:
+10.1037/tra0001224
+
+3. Holman, E. Alison; Jones, Nickolas M.; Garfin, Dana Rose; Silver, Roxane
+Cohen, "Distortions in time perception during collective trauma: Insights
+from a national longitudinal study during the COVID-19 pandemic."
+Psychological Trauma: Theory, Research, Practice, and Policy. 2023, 15,
+(5), 800 - 807. DOI: 10.1037/tra0001326
+
+4. Jones, Nickolas M.; Thompson, Rebecca R.; Holman, E. Alison; Silver,
+Roxane Cohen, "Idiosyncratic media exposures during a pandemic and their
+link to well-being, cognition, and behavior over time." Proceedings of the
+National Academy of Sciences of the United States of America. 2023, 120,
+(6),. DOI: 10.1073/pnas.2304550120
+
+5. Relihan, Daniel P.; Holman, E. Alison; Garfin, Dana Rose; Ditto, Peter
+H.; Silver, Roxane Cohen, "Politicization of a pathogen: A prospective
+longitudinal study of COVID-19 responses in a nationally representative
+U.S. sample." Political Psychology. 2023, 44, 1193 - 1213. DOI:
+10.1111/pops.12894
+
+6. Thompson, Rebecca R.; Jones, Nickolas M.; Freeman, Apphia M.; Holman, E.
+Alison; Garfin, Dana Rose; Silver, Roxane Cohen, "Psychological responses
+to U.S. statewide restrictions and COVID-19 exposures: A longitudinal
+study." Health Psychology. 2022, 41, (11), 817 - 825. DOI:
+10.1037/hea0001233
+
+7. Williams, DeWayne P.; Jones, Nickolas M.; Holman, E. Alison, "Racial and
+ethnic differences in perseverative cognition at the onset of the COVID-19
+pandemic." Social Science and Medicine. 2022, 306, 115105. DOI:
+10.1016/j.socscimed.2022.115105

@@ -25,9 +25,9 @@ for script in "$model_within_path"/*.R; do
 done
 
 echo " "
-echo "Compiling descriptive table and figures..."
+echo "Visualizing results..."
 descriptive_path="sp3-org_results/src"
-for script in "$descriptive_path"/*.R; do
+for script in "$descriptive_path"/*plt*.R; do
   echo "Running $script"
   "$RSCRIPT_PATH" --vanilla "$script" > /dev/null 2>&1
 done

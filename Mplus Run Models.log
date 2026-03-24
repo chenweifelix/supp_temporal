@@ -1,9 +1,9 @@
-------Begin Mplus Model Run: 26Jun2025 15:00:20------
+------Begin Mplus Model Run: 08Jan2026 15:19:18------
 Run options:
 	Recursive (run models in subdirectories): FALSE
 	Show output on console: FALSE
 	Replace existing outfile: always
 ------
-Currently running model: ri_health_gender.inp
+Currently running model: resid_health.inp
 
-------End Mplus Model Run: 26Jun2025 15:00:21------
+------End Mplus Model Run: 08Jan2026 15:19:18------

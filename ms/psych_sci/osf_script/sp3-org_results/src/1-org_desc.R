@@ -1,3 +1,11 @@
+# This code takes the cleaned data and produces the descriptive statistics and 
+# correlation matrix for the variables of interest, including emotion regulation
+# strategies, cognitive well-being, physical well-being, and affective 
+# well-being. The results are saved in a Word document. 
+# The implementation depends on the version of Word and permission setting 
+# of your machine. If you simply want the results in terms of vaules, you don't 
+# need to save it as a .docx file. 
+
 # Libraries ------
 library(tidyverse)
 library(rstatix)
