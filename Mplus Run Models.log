@@ -1,9 +1,11 @@
-------Begin Mplus Model Run: 08Jan2026 15:19:18------
+------Begin Mplus Model Run: 24Mar2026 22:47:08------
 Run options:
 	Recursive (run models in subdirectories): FALSE
 	Show output on console: FALSE
 	Replace existing outfile: always
 ------
-Currently running model: resid_health.inp
+Currently running model: config.inp
+Currently running model: loadings.inp
+Currently running model: partial_loadings.inp
 
-------End Mplus Model Run: 08Jan2026 15:19:18------
+------End Mplus Model Run: 24Mar2026 22:47:10------

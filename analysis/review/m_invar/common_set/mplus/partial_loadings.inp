@@ -1,0 +1,77 @@
+TITLE: 3-wave common-item partial loading invariance;
+
+DATA:
+  FILE = analysis/review/m_invar/common_set/mplus/emo_common_3wave_mplus.dat;
+
+VARIABLE:
+  NAMES =
+    id_ind id_house
+    t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+    t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+    t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+  USEVARIABLES =
+    t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+    t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+    t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+  CATEGORICAL =
+    t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+    t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+    t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+  MISSING = .;
+
+ANALYSIS:
+  ESTIMATOR = WLSMV;
+  PARAMETERIZATION = THETA;
+  DIFFTEST = diff_config_3wave_loadingcheck.dat;
+
+MODEL:
+  F12 BY
+    t12_pom* (l1)
+    t12_happy (h12)
+    t12_r_nervous (l3)
+    t12_r_difficult (l4)
+    t12_r_worry (w12);
+
+  F16 BY
+    t16_pom* (l1)
+    t16_happy (h16)
+    t16_r_nervous (l3)
+    t16_r_difficult (l4)
+    t16_r_worry (w16);
+
+  F20 BY
+    t20_pom* (l1)
+    t20_happy (h20)
+    t20_r_nervous (l3)
+    t20_r_difficult (l4)
+    t20_r_worry (w20);
+
+  [F12@0 F16@0 F20@0];
+  F12@1;
+  F16@1;
+  F20@1;
+
+  F12 WITH F16 F20;
+  F16 WITH F20;
+
+  t12_pom WITH t16_pom t20_pom;
+  t12_happy WITH t16_happy t20_happy;
+  t12_r_nervous WITH t16_r_nervous t20_r_nervous;
+  t12_r_difficult WITH t16_r_difficult t20_r_difficult;
+  t12_r_worry WITH t16_r_worry t20_r_worry;
+
+  t16_pom WITH t20_pom;
+  t16_happy WITH t20_happy;
+  t16_r_nervous WITH t20_r_nervous;
+  t16_r_difficult WITH t20_r_difficult;
+  t16_r_worry WITH t20_r_worry;
+
+  t12_pom WITH t12_happy;
+  t16_pom WITH t16_happy;
+  t20_pom WITH t20_happy;
+
+OUTPUT:
+  STDYX MODINDICES(10);
+
+SAVEDATA:
+  NESTED IS nested_partial_vs_config.dat;

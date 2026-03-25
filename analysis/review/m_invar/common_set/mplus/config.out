@@ -1,0 +1,717 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+03/24/2026  10:47 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: 2012 vs 2020 common-item invariance - configural;
+
+  DATA:
+    FILE = analysis/review/m_invar/common_set/mplus/emo_common_3wave_mplus.dat;
+
+  VARIABLE:
+    NAMES =
+      id_ind id_house
+      t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+      t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+      t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+    USEVARIABLES =
+      t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+      t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+      t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+    CATEGORICAL =
+      t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+      t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+      t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+    MISSING = .;
+
+  ANALYSIS:
+    ESTIMATOR = WLSMV;
+    PARAMETERIZATION = THETA;
+    !NESTED IS nested_partial_vs_config.dat;
+    NESTED IS partial_vs_config.dat;
+
+  MODEL:
+    F12 BY
+      t12_pom*
+      t12_happy
+      t12_r_nervous
+      t12_r_difficult
+      t12_r_worry;
+
+    F16 BY
+      t16_pom*
+      t16_happy
+      t16_r_nervous
+      t16_r_difficult
+      t16_r_worry;
+
+    F20 BY
+      t20_pom*
+      t20_happy
+      t20_r_nervous
+      t20_r_difficult
+      t20_r_worry;
+
+    [F12@0 F16@0 F20@0];
+    F12@1;
+    F16@1;
+    F20@1;
+
+    F12 WITH F16 F20;
+    F16 WITH F20;
+
+    t12_pom WITH t16_pom t20_pom;
+    t12_happy WITH t16_happy t20_happy;
+    t12_r_nervous WITH t16_r_nervous t20_r_nervous;
+    t12_r_difficult WITH t16_r_difficult t20_r_difficult;
+    t12_r_worry WITH t16_r_worry t20_r_worry;
+    t16_pom WITH t20_pom;
+    t16_happy WITH t20_happy;
+    t16_r_nervous WITH t20_r_nervous;
+    t16_r_difficult WITH t20_r_difficult;
+    t16_r_worry WITH t20_r_worry;
+
+    t12_pom with t12_happy;
+    t16_pom with t16_happy;
+    t20_pom with t20_happy;
+
+    !t12_r_nervous with t12_r_worry t12_r_difficult;
+    !t12_r_worry with t12_r_difficult;
+    !t16_r_nervous with t16_r_worry t16_r_difficult;
+    !t16_r_worry with t16_r_difficult;
+    !t20_r_nervous with t20_r_worry t20_r_difficult;
+    !t20_r_worry with t20_r_difficult;
+
+  OUTPUT:
+    STDYX MODINDICES(10);
+  SAVEDATA:
+    DIFFTEST = diff_config_3wave_loadingcheck.dat;
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+2012 vs 2020 common-item invariance - configural;
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                   15
+Number of independent variables                                  0
+Number of continuous latent variables                            3
+
+Observed dependent variables
+
+  Binary and ordered categorical (ordinal)
+   T12_POM     T12_HAPP    T12_R_NE    T12_R_DI    T12_R_WO    T16_POM
+   T16_HAPP    T16_R_NE    T16_R_DI    T16_R_WO    T20_POM     T20_HAPP
+   T20_R_NE    T20_R_DI    T20_R_WO
+
+Continuous latent variables
+   F12         F16         F20
+
+
+Estimator                                                    WLSMV
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Parameterization                                             THETA
+Link                                                        PROBIT
+
+Input data file(s)
+  analysis/review/m_invar/common_set/mplus/emo_common_3wave_mplus.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            58
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T12_POM       T12_HAPP      T12_R_NE      T12_R_DI      T12_R_WO
+              ________      ________      ________      ________      ________
+ T12_POM        0.996
+ T12_HAPP       0.996         0.999
+ T12_R_NE       0.995         0.999         0.999
+ T12_R_DI       0.995         0.997         0.997         0.998
+ T12_R_WO       0.995         0.998         0.998         0.997         0.999
+ T16_POM        0.863         0.866         0.866         0.864         0.865
+ T16_HAPP       0.863         0.867         0.866         0.865         0.866
+ T16_R_NE       0.863         0.866         0.866         0.864         0.865
+ T16_R_DI       0.863         0.866         0.866         0.864         0.865
+ T16_R_WO       0.863         0.866         0.865         0.864         0.865
+ T20_POM        0.729         0.731         0.731         0.730         0.731
+ T20_HAPP       0.731         0.733         0.733         0.732         0.733
+ T20_R_NE       0.737         0.740         0.740         0.738         0.740
+ T20_R_DI       0.730         0.732         0.732         0.731         0.732
+ T20_R_WO       0.734         0.736         0.736         0.735         0.736
+
+
+           Covariance Coverage
+              T16_POM       T16_HAPP      T16_R_NE      T16_R_DI      T16_R_WO
+              ________      ________      ________      ________      ________
+ T16_POM        0.866
+ T16_HAPP       0.866         0.867
+ T16_R_NE       0.866         0.866         0.867
+ T16_R_DI       0.866         0.866         0.866         0.866
+ T16_R_WO       0.865         0.866         0.866         0.866         0.866
+ T20_POM        0.722         0.722         0.722         0.722         0.722
+ T20_HAPP       0.724         0.724         0.724         0.724         0.724
+ T20_R_NE       0.731         0.731         0.730         0.730         0.730
+ T20_R_DI       0.723         0.724         0.723         0.723         0.723
+ T20_R_WO       0.727         0.727         0.727         0.727         0.726
+
+
+           Covariance Coverage
+              T20_POM       T20_HAPP      T20_R_NE      T20_R_DI      T20_R_WO
+              ________      ________      ________      ________      ________
+ T20_POM        0.731
+ T20_HAPP       0.725         0.733
+ T20_R_NE       0.728         0.730         0.740
+ T20_R_DI       0.724         0.724         0.729         0.732
+ T20_R_WO       0.727         0.728         0.733         0.728         0.736
+
+
+UNIVARIATE PROPORTIONS AND COUNTS FOR CATEGORICAL VARIABLES
+
+    T12_POM
+      Category 1    0.060          297.000
+      Category 2    0.377         1874.000
+      Category 3    0.389         1935.000
+      Category 4    0.174          862.000
+    T12_HAPP
+      Category 1    0.036          181.000
+      Category 2    0.335         1670.000
+      Category 3    0.436         2173.000
+      Category 4    0.193          963.000
+    T12_R_NE
+      Category 1    0.018           88.000
+      Category 2    0.084          420.000
+      Category 3    0.520         2593.000
+      Category 4    0.378         1884.000
+    T12_R_DI
+      Category 1    0.027          135.000
+      Category 2    0.089          444.000
+      Category 3    0.482         2399.000
+      Category 4    0.402         2001.000
+    T12_R_WO
+      Category 1    0.026          128.000
+      Category 2    0.108          536.000
+      Category 3    0.403         2010.000
+      Category 4    0.463         2310.000
+    T16_POM
+      Category 1    0.010           43.000
+      Category 2    0.270         1169.000
+      Category 3    0.576         2489.000
+      Category 4    0.144          622.000
+    T16_HAPP
+      Category 1    0.007           32.000
+      Category 2    0.298         1288.000
+      Category 3    0.557         2411.000
+      Category 4    0.138          595.000
+    T16_R_NE
+      Category 1    0.029          125.000
+      Category 2    0.222          958.000
+      Category 3    0.651         2813.000
+      Category 4    0.099          428.000
+    T16_R_DI
+      Category 1    0.012           52.000
+      Category 2    0.096          414.000
+      Category 3    0.722         3119.000
+      Category 4    0.171          737.000
+    T16_R_WO
+      Category 1    0.016           69.000
+      Category 2    0.162          698.000
+      Category 3    0.667         2881.000
+      Category 4    0.156          673.000
+    T20_POM
+      Category 1    0.053          192.000
+      Category 2    0.394         1436.000
+      Category 3    0.361         1319.000
+      Category 4    0.192          702.000
+    T20_HAPP
+      Category 1    0.040          147.000
+      Category 2    0.341         1248.000
+      Category 3    0.402         1470.000
+      Category 4    0.217          794.000
+    T20_R_NE
+      Category 1    0.025           92.000
+      Category 2    0.070          259.000
+      Category 3    0.517         1909.000
+      Category 4    0.388         1434.000
+    T20_R_DI
+      Category 1    0.032          118.000
+      Category 2    0.086          315.000
+      Category 3    0.532         1943.000
+      Category 4    0.350         1278.000
+    T20_R_WO
+      Category 1    0.039          142.000
+      Category 2    0.109          401.000
+      Category 3    0.460         1690.000
+      Category 4    0.392         1441.000
+
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       81
+
+Chi-Square Test of Model Fit
+
+          Value                           1844.883*
+          Degrees of Freedom                    69
+          P-Value                           0.0000
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.072
+          90 Percent C.I.                    0.069  0.075
+          Probability RMSEA <= .05           0.000
+
+CFI/TLI
+
+          CFI                                0.959
+          TLI                                0.938
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                          43765.372
+          Degrees of Freedom                   105
+          P-Value                           0.0000
+
+Nested Model Check
+
+          Result                            Nested
+          Fit Function Value            0.00000002
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.042
+
+Optimum Function Value for Weighted Least-Squares Estimator
+
+          Value                     0.13144541D+00
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ F12      BY
+    T12_POM            0.796      0.026     30.753      0.000
+    T12_HAPPY          0.825      0.027     31.004      0.000
+    T12_R_NERV         1.074      0.036     29.814      0.000
+    T12_R_DIFF         1.096      0.037     29.937      0.000
+    T12_R_WORR         0.843      0.028     29.860      0.000
+
+ F16      BY
+    T16_POM            0.806      0.028     28.992      0.000
+    T16_HAPPY          0.618      0.024     25.932      0.000
+    T16_R_NERV         1.054      0.030     35.375      0.000
+    T16_R_DIFF         1.154      0.035     33.045      0.000
+    T16_R_WORR         1.295      0.039     32.913      0.000
+
+ F20      BY
+    T20_POM            0.840      0.031     27.330      0.000
+    T20_HAPPY          0.858      0.030     28.240      0.000
+    T20_R_NERV         1.186      0.044     27.087      0.000
+    T20_R_DIFF         0.997      0.034     29.009      0.000
+    T20_R_WORR         0.984      0.035     28.317      0.000
+
+ F12      WITH
+    F16                0.586      0.015     38.759      0.000
+    F20                0.649      0.016     41.536      0.000
+
+ F16      WITH
+    F20                0.651      0.015     42.717      0.000
+
+ T12_POM  WITH
+    T16_POM            0.265      0.020     13.489      0.000
+    T20_POM            0.272      0.020     13.488      0.000
+    T12_HAPPY          0.407      0.014     29.081      0.000
+
+ T12_HAPP WITH
+    T16_HAPPY          0.373      0.018     20.410      0.000
+    T20_HAPPY          0.311      0.022     14.336      0.000
+
+ T12_R_NE WITH
+    T16_R_NERV         0.169      0.028      6.145      0.000
+    T20_R_NERV         0.217      0.029      7.564      0.000
+
+ T12_R_DI WITH
+    T16_R_DIFF         0.048      0.028      1.679      0.093
+    T20_R_DIFF         0.162      0.028      5.763      0.000
+
+ T12_R_WO WITH
+    T16_R_WORR         0.250      0.027      9.121      0.000
+    T20_R_WORR         0.242      0.026      9.284      0.000
+
+ T16_POM  WITH
+    T20_POM            0.249      0.021     11.666      0.000
+    T16_HAPPY          0.499      0.013     38.462      0.000
+
+ T16_HAPP WITH
+    T20_HAPPY          0.354      0.020     17.418      0.000
+
+ T16_R_NE WITH
+    T20_R_NERV         0.105      0.030      3.482      0.000
+
+ T16_R_DI WITH
+    T20_R_DIFF         0.055      0.030      1.850      0.064
+
+ T16_R_WO WITH
+    T20_R_WORR         0.156      0.030      5.109      0.000
+
+ T20_POM  WITH
+    T20_HAPPY          0.429      0.016     26.134      0.000
+
+ Means
+    F12                0.000      0.000    999.000    999.000
+    F16                0.000      0.000    999.000    999.000
+    F20                0.000      0.000    999.000    999.000
+
+ Thresholds
+    T12_POM$1         -1.989      0.040    -50.292      0.000
+    T12_POM$2         -0.203      0.023     -8.846      0.000
+    T12_POM$3          1.202      0.029     42.118      0.000
+    T12_HAPP$1        -2.327      0.047    -49.540      0.000
+    T12_HAPP$2        -0.426      0.024    -17.920      0.000
+    T12_HAPP$3         1.123      0.028     39.914      0.000
+    T12_R_NE$1        -3.089      0.072    -42.625      0.000
+    T12_R_NE$2        -1.865      0.044    -42.275      0.000
+    T12_R_NE$3         0.456      0.027     16.949      0.000
+    T12_R_DI$1        -2.857      0.064    -44.629      0.000
+    T12_R_DI$2        -1.771      0.042    -41.685      0.000
+    T12_R_DI$3         0.369      0.027     13.764      0.000
+    T12_R_WO$1        -2.548      0.053    -48.525      0.000
+    T12_R_WO$2        -1.454      0.033    -44.153      0.000
+    T12_R_WO$3         0.120      0.023      5.171      0.000
+    T16_POM$1         -2.991      0.075    -39.803      0.000
+    T16_POM$2         -0.747      0.027    -27.426      0.000
+    T16_POM$3          1.366      0.033     41.627      0.000
+    T16_HAPP$1        -2.865      0.076    -37.846      0.000
+    T16_HAPP$2        -0.599      0.024    -25.098      0.000
+    T16_HAPP$3         1.283      0.029     43.753      0.000
+    T16_R_NE$1        -2.756      0.058    -47.337      0.000
+    T16_R_NE$2        -0.978      0.032    -30.545      0.000
+    T16_R_NE$3         1.870      0.042     44.947      0.000
+    T16_R_DI$1        -3.446      0.083    -41.629      0.000
+    T16_R_DI$2        -1.891      0.046    -40.985      0.000
+    T16_R_DI$3         1.454      0.038     37.942      0.000
+    T16_R_WO$1        -3.509      0.085    -41.443      0.000
+    T16_R_WO$2        -1.513      0.044    -34.557      0.000
+    T16_R_WO$3         1.656      0.044     37.686      0.000
+    T20_POM$1         -2.115      0.049    -43.133      0.000
+    T20_POM$2         -0.177      0.027     -6.487      0.000
+    T20_POM$3          1.135      0.033     34.364      0.000
+    T20_HAPP$1        -2.304      0.053    -43.449      0.000
+    T20_HAPP$2        -0.398      0.028    -14.194      0.000
+    T20_HAPP$3         1.031      0.032     32.363      0.000
+    T20_R_NE$1        -3.044      0.077    -39.311      0.000
+    T20_R_NE$2        -2.033      0.056    -36.531      0.000
+    T20_R_NE$3         0.441      0.033     13.467      0.000
+    T20_R_DI$1        -2.609      0.060    -43.479      0.000
+    T20_R_DI$2        -1.670      0.043    -39.228      0.000
+    T20_R_DI$3         0.545      0.030     18.009      0.000
+    T20_R_WO$1        -2.479      0.058    -42.854      0.000
+    T20_R_WO$2        -1.467      0.040    -36.818      0.000
+    T20_R_WO$3         0.384      0.029     13.084      0.000
+
+ Variances
+    F12                1.000      0.000    999.000    999.000
+    F16                1.000      0.000    999.000    999.000
+    F20                1.000      0.000    999.000    999.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ F12      BY
+    T12_POM            0.623      0.012     50.231      0.000
+    T12_HAPPY          0.636      0.012     52.081      0.000
+    T12_R_NERV         0.732      0.011     64.208      0.000
+    T12_R_DIFF         0.739      0.011     65.926      0.000
+    T12_R_WORR         0.645      0.013     51.085      0.000
+
+ F16      BY
+    T16_POM            0.628      0.013     47.841      0.000
+    T16_HAPPY          0.526      0.015     35.832      0.000
+    T16_R_NERV         0.725      0.010     74.640      0.000
+    T16_R_DIFF         0.756      0.010     77.063      0.000
+    T16_R_WORR         0.791      0.009     88.088      0.000
+
+ F20      BY
+    T20_POM            0.643      0.014     46.595      0.000
+    T20_HAPPY          0.651      0.013     49.030      0.000
+    T20_R_NERV         0.765      0.012     65.206      0.000
+    T20_R_DIFF         0.706      0.012     57.826      0.000
+    T20_R_WORR         0.701      0.013     55.744      0.000
+
+ F12      WITH
+    F16                0.586      0.015     38.759      0.000
+    F20                0.649      0.016     41.536      0.000
+
+ F16      WITH
+    F20                0.651      0.015     42.717      0.000
+
+ T12_POM  WITH
+    T16_POM            0.265      0.020     13.489      0.000
+    T20_POM            0.272      0.020     13.488      0.000
+    T12_HAPPY          0.407      0.014     29.081      0.000
+
+ T12_HAPP WITH
+    T16_HAPPY          0.373      0.018     20.410      0.000
+    T20_HAPPY          0.311      0.022     14.336      0.000
+
+ T12_R_NE WITH
+    T16_R_NERV         0.169      0.028      6.145      0.000
+    T20_R_NERV         0.217      0.029      7.564      0.000
+
+ T12_R_DI WITH
+    T16_R_DIFF         0.048      0.028      1.679      0.093
+    T20_R_DIFF         0.162      0.028      5.763      0.000
+
+ T12_R_WO WITH
+    T16_R_WORR         0.250      0.027      9.121      0.000
+    T20_R_WORR         0.242      0.026      9.284      0.000
+
+ T16_POM  WITH
+    T20_POM            0.249      0.021     11.666      0.000
+    T16_HAPPY          0.499      0.013     38.462      0.000
+
+ T16_HAPP WITH
+    T20_HAPPY          0.354      0.020     17.418      0.000
+
+ T16_R_NE WITH
+    T20_R_NERV         0.105      0.030      3.482      0.000
+
+ T16_R_DI WITH
+    T20_R_DIFF         0.055      0.030      1.850      0.064
+
+ T16_R_WO WITH
+    T20_R_WORR         0.156      0.030      5.109      0.000
+
+ T20_POM  WITH
+    T20_HAPPY          0.429      0.016     26.134      0.000
+
+ Means
+    F12                0.000      0.000    999.000    999.000
+    F16                0.000      0.000    999.000    999.000
+    F20                0.000      0.000    999.000    999.000
+
+ Thresholds
+    T12_POM$1         -1.557      0.028    -54.970      0.000
+    T12_POM$2         -0.159      0.018     -8.878      0.000
+    T12_POM$3          0.940      0.021     44.875      0.000
+    T12_HAPP$1        -1.795      0.033    -53.964      0.000
+    T12_HAPP$2        -0.329      0.018    -18.164      0.000
+    T12_HAPP$3         0.867      0.020     42.489      0.000
+    T12_R_NE$1        -2.105      0.043    -49.133      0.000
+    T12_R_NE$2        -1.271      0.024    -52.769      0.000
+    T12_R_NE$3         0.311      0.018     17.209      0.000
+    T12_R_DI$1        -1.925      0.037    -52.312      0.000
+    T12_R_DI$2        -1.194      0.023    -51.405      0.000
+    T12_R_DI$3         0.248      0.018     13.832      0.000
+    T12_R_WO$1        -1.948      0.037    -51.981      0.000
+    T12_R_WO$2        -1.111      0.022    -49.673      0.000
+    T12_R_WO$3         0.092      0.018      5.155      0.000
+    T16_POM$1         -2.328      0.057    -40.921      0.000
+    T16_POM$2         -0.582      0.020    -28.685      0.000
+    T16_POM$3          1.063      0.024     45.157      0.000
+    T16_HAPP$1        -2.437      0.064    -38.274      0.000
+    T16_HAPP$2        -0.510      0.020    -25.510      0.000
+    T16_HAPP$3         1.091      0.024     45.835      0.000
+    T16_R_NE$1        -1.897      0.039    -49.126      0.000
+    T16_R_NE$2        -0.673      0.021    -32.490      0.000
+    T16_R_NE$3         1.287      0.026     49.379      0.000
+    T16_R_DI$1        -2.256      0.053    -42.591      0.000
+    T16_R_DI$2        -1.238      0.025    -48.645      0.000
+    T16_R_DI$3         0.952      0.023     42.199      0.000
+    T16_R_WO$1        -2.145      0.048    -44.944      0.000
+    T16_R_WO$2        -0.925      0.022    -41.389      0.000
+    T16_R_WO$3         1.012      0.023     43.859      0.000
+    T20_POM$1         -1.620      0.034    -47.074      0.000
+    T20_POM$2         -0.135      0.021     -6.504      0.000
+    T20_POM$3          0.869      0.024     36.423      0.000
+    T20_HAPP$1        -1.749      0.038    -46.584      0.000
+    T20_HAPP$2        -0.302      0.021    -14.345      0.000
+    T20_HAPP$3         0.782      0.023     33.726      0.000
+    T20_R_NE$1        -1.962      0.044    -44.580      0.000
+    T20_R_NE$2        -1.310      0.029    -45.913      0.000
+    T20_R_NE$3         0.284      0.021     13.574      0.000
+    T20_R_DI$1        -1.848      0.040    -45.700      0.000
+    T20_R_DI$2        -1.183      0.027    -43.852      0.000
+    T20_R_DI$3         0.386      0.021     18.116      0.000
+    T20_R_WO$1        -1.767      0.038    -46.556      0.000
+    T20_R_WO$2        -1.046      0.025    -41.239      0.000
+    T20_R_WO$3         0.274      0.021     13.049      0.000
+
+ Variances
+    F12                1.000      0.000    999.000    999.000
+    F16                1.000      0.000    999.000    999.000
+    F20                1.000      0.000    999.000    999.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed     Scale
+    Variable        Estimate       S.E.  Est./S.E.    P-Value     Factors
+
+    T12_POM            0.388      0.015     25.115      0.000      0.782
+    T12_HAPP           0.405      0.016     26.041      0.000      0.772
+    T12_R_NE           0.536      0.017     32.104      0.000      0.681
+    T12_R_DI           0.546      0.017     32.963      0.000      0.674
+    T12_R_WO           0.415      0.016     25.542      0.000      0.765
+    T16_POM            0.394      0.016     23.921      0.000      0.778
+    T16_HAPP           0.276      0.015     17.916      0.000      0.851
+    T16_R_NE           0.526      0.014     37.320      0.000      0.688
+    T16_R_DI           0.571      0.015     38.532      0.000      0.655
+    T16_R_WO           0.626      0.014     44.044      0.000      0.611
+    T20_POM            0.413      0.018     23.298      0.000      0.766
+    T20_HAPP           0.424      0.017     24.515      0.000      0.759
+    T20_R_NE           0.585      0.018     32.603      0.000      0.645
+    T20_R_DI           0.498      0.017     28.913      0.000      0.708
+    T20_R_WO           0.492      0.018     27.872      0.000      0.713
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.807E-02
+       (ratio of smallest to largest eigenvalue)
+
+
+MODEL MODIFICATION INDICES
+
+NOTE:  Modification indices for direct effects of observed dependent variables
+regressed on covariates and residual covariances among observed dependent
+variables may not be included.  To include these, request MODINDICES (ALL).
+
+Minimum M.I. value for printing the modification index    10.000
+
+                                   M.I.     E.P.C.  Std E.P.C.  StdYX E.P.C.
+
+BY Statements
+
+F12      BY T16_POM              253.760     0.382      0.382        0.297
+F12      BY T16_HAPP             168.990     0.290      0.290        0.246
+F12      BY T16_R_NE              42.629    -0.190     -0.190       -0.131
+F12      BY T16_R_DI              28.869    -0.170     -0.170       -0.111
+F12      BY T16_R_WO             146.065    -0.408     -0.408       -0.249
+F12      BY T20_POM               40.698     0.201      0.201        0.154
+F12      BY T20_HAPP              44.850     0.215      0.215        0.163
+F12      BY T20_R_NE              16.330    -0.168     -0.168       -0.108
+F12      BY T20_R_DI              33.141    -0.209     -0.209       -0.148
+F16      BY T12_R_DI              37.034    -0.187     -0.187       -0.126
+F16      BY T20_POM               11.258     0.105      0.105        0.081
+F16      BY T20_HAPP              25.940     0.157      0.157        0.119
+F16      BY T20_R_DI              70.773    -0.302     -0.302       -0.214
+F20      BY T12_R_DI              22.513    -0.172     -0.172       -0.116
+F20      BY T16_POM              288.231     0.480      0.480        0.374
+F20      BY T16_HAPP             145.601     0.323      0.323        0.275
+F20      BY T16_R_NE              74.414    -0.292     -0.292       -0.201
+F20      BY T16_R_WO             162.765    -0.508     -0.508       -0.310
+
+WITH Statements
+
+T12_R_NE WITH T12_HAPP            14.759    -0.103     -0.103       -0.103
+T12_R_DI WITH T12_HAPP            15.545     0.102      0.102        0.102
+T12_R_WO WITH T12_POM             32.173    -0.133     -0.133       -0.133
+T12_R_WO WITH T12_HAPP            17.638    -0.100     -0.100       -0.100
+T12_R_WO WITH T12_R_NE            20.490     0.119      0.119        0.119
+T12_R_WO WITH T12_R_DI            10.327     0.084      0.084        0.084
+T16_POM  WITH T12_HAPP           221.689     0.313      0.313        0.313
+T16_HAPP WITH T12_POM            141.902     0.242      0.242        0.242
+T16_HAPP WITH T12_R_NE            11.670     0.089      0.089        0.089
+T16_R_NE WITH T12_POM             10.285    -0.089     -0.089       -0.089
+T16_R_NE WITH T12_HAPP            11.248    -0.096     -0.096       -0.096
+T16_R_NE WITH T12_R_DI            14.517    -0.126     -0.126       -0.126
+T16_R_NE WITH T12_R_WO            14.825     0.109      0.109        0.109
+T16_R_NE WITH T16_POM            125.097    -0.302     -0.302       -0.302
+T16_R_NE WITH T16_HAPP            79.616    -0.228     -0.228       -0.228
+T16_R_DI WITH T12_HAPP            11.494    -0.105     -0.105       -0.105
+T16_R_WO WITH T12_POM             20.442    -0.143     -0.143       -0.143
+T16_R_WO WITH T12_HAPP            25.859    -0.166     -0.166       -0.166
+T16_R_WO WITH T12_R_DI            38.757    -0.234     -0.234       -0.234
+T16_R_WO WITH T16_POM            165.940    -0.400     -0.400       -0.400
+T16_R_WO WITH T16_HAPP            62.804    -0.233     -0.233       -0.233
+T16_R_WO WITH T16_R_NE           499.126     0.646      0.646        0.646
+T16_R_WO WITH T16_R_DI            20.369     0.145      0.145        0.145
+T20_POM  WITH T12_HAPP            97.141     0.238      0.238        0.238
+T20_POM  WITH T16_HAPP           117.588     0.253      0.253        0.253
+T20_POM  WITH T16_R_NE            13.545    -0.112     -0.112       -0.112
+T20_HAPP WITH T12_POM             86.794     0.228      0.228        0.228
+T20_HAPP WITH T16_POM            220.843     0.341      0.341        0.341
+T20_HAPP WITH T16_R_NE            25.854    -0.157     -0.157       -0.157
+T20_HAPP WITH T16_R_WO            15.642    -0.137     -0.137       -0.137
+T20_R_NE WITH T12_HAPP            10.524    -0.109     -0.109       -0.109
+T20_R_NE WITH T20_HAPP            24.672    -0.158     -0.158       -0.158
+T20_R_DI WITH T12_R_NE            13.573    -0.127     -0.127       -0.127
+T20_R_DI WITH T16_R_NE            32.580    -0.196     -0.196       -0.196
+T20_R_DI WITH T16_R_WO            61.018    -0.302     -0.302       -0.302
+T20_R_WO WITH T20_POM             49.014    -0.200     -0.200       -0.200
+T20_R_WO WITH T20_HAPP            23.863    -0.140     -0.140       -0.140
+T20_R_WO WITH T20_R_NE            39.196     0.194      0.194        0.194
+T20_R_WO WITH T20_R_DI            37.608     0.169      0.169        0.169
+
+
+SAVEDATA INFORMATION
+
+
+  Difference testing
+
+  Save file
+    diff_config_3wave_loadingcheck.dat
+  Save format      Free
+
+     Beginning Time:  22:47:09
+        Ending Time:  22:47:09
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

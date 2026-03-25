@@ -1,0 +1,37 @@
+TITLE: 2012 vs 2020 common-item invariance - configural;
+
+DATA:
+  FILE = analysis/review/meaurement_invariance/common_set/mplus/emo_common_3wave_mplus.dat;
+
+VARIABLE:
+  NAMES =
+    id_ind id_house
+    pom happy r_nervous r_difficult r_worry 
+    wave;
+  USEVARIABLES =
+    pom happy r_nervous r_difficult r_worry 
+    wave; 
+  MISSING = .;
+  GROUPING = wave (1 = G1 3 = G2)
+
+ANALYSIS:
+  ESTIMATOR = MLR;
+  !PARAMETERIZATION = THETA;
+
+MODEL:
+  F1 BY
+    pom*
+    happy
+    r_nervous
+    r_difficult
+    r_worry;
+  [F1@0];
+  F1@1;
+
+OUTPUT:
+  STDYX;
+
+MODEL G2: 
+
+OUTPUT:
+STDYX

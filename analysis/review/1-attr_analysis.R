@@ -80,6 +80,17 @@ id_2016 = df_sub_psfd_2016$id_ind
 id_2018 = df_sub_psfd_2018$id_ind
 id_2020 = df_sub_psfd_2020$id_ind
 
+df_sub_psfd_2012_sub = 
+  df_sub_psfd_2012 %>% 
+  select(id_ind, id_house, supp_pos, supp_neg, reap_comp, overall_life_eval, overall_health, emo_wb_comp,  age, gender, ses_salary_range)
+
+df_sub_psfd_2012_sub %>% summarize(mean_age = mean(age, na.rm = TRUE))
+df_sub_psfd_2012_sub$gender %>% table %>% prop.table
+
+df_sub_psfd_2012_sub %>% 
+  select(-id_ind, -id_house) %>%
+  filter(!if_all(everything(), ~ !is.na(.))) 
+
 df_var_of_interest = df_var_of_interest %>% 
     mutate(t14_missing = ifelse(id_2012 %in% id_2014 , 0, 1)) %>% 
     mutate(t20_missing = ifelse(id_2012 %in% id_2020 , 0, 1))
@@ -142,7 +153,6 @@ out = glmer(
 ) %>% summary()
 
 out$coefficients[, "Estimate"] %>% exp() %>% round(2) %>% t() %>% t()
-
 
 
 df_var_of_interest %>% select(t14_missing, 
