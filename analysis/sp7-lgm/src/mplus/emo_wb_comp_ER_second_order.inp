@@ -1,0 +1,106 @@
+TITLE: Second-order LGM for affective well-being (common-set items);
+
+DATA:
+  FILE = "analysis/sp7-lgm/src/mplus/emo_wb_comp_ER_second_order.dat";
+
+VARIABLE:
+  NAMES = id_ind id_house 
+  t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+     supp_pos supp_neg reap_comp 
+     t16_pom t16_happy t16_r_nervous t16_r_difficult
+     t16_r_worry t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry; 
+
+  USEVARIABLES =
+    t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+    supp_pos supp_neg reap_comp 
+    t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+    t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+
+  CATEGORICAL =
+    t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+    t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+    t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+
+  MISSING = .;
+
+ANALYSIS:
+  ESTIMATOR = WLSMV;
+  PARAMETERIZATION = THETA;
+
+MODEL:
+
+  ! -----------------------------
+  ! First-order latent factors
+  ! -----------------------------
+  ! Use marker-variable identification here.
+  ! Do NOT fix F12/F16/F20 variances to 1 in a second-order LGM.
+
+  F12 BY
+    t12_pom@1
+    t12_happy
+    t12_r_nervous
+    t12_r_difficult
+    t12_r_worry;
+
+  F16 BY
+    t16_pom@1
+    t16_happy
+    t16_r_nervous
+    t16_r_difficult
+    t16_r_worry;
+
+  F20 BY
+    t20_pom@1
+    t20_happy
+    t20_r_nervous
+    t20_r_difficult
+    t20_r_worry;
+
+  ! -----------------------------
+  ! Second-order growth factors
+  ! -----------------------------
+  i s | F12@0 F16@1 F20@2;
+
+  [F12@0 F16@0 F20@0];
+
+  ! -----------------------------
+  ! Correlated uniquenesses
+  ! same items across waves
+  ! -----------------------------
+  t12_pom WITH t16_pom t20_pom;
+  t16_pom WITH t20_pom;
+
+  t12_happy WITH t16_happy t20_happy;
+  t16_happy WITH t20_happy;
+
+  t12_r_nervous WITH t16_r_nervous t20_r_nervous;
+  t16_r_nervous WITH t20_r_nervous;
+
+  t12_r_difficult WITH t16_r_difficult t20_r_difficult;
+  t16_r_difficult WITH t20_r_difficult;
+
+  t12_r_worry WITH t16_r_worry t20_r_worry;
+  t16_r_worry WITH t20_r_worry;
+
+  ! -----------------------------
+  ! Within-wave residual covariance
+  ! between positive items
+  ! -----------------------------
+  t12_pom WITH t12_happy;
+  t16_pom WITH t16_happy;
+  t20_pom WITH t20_happy;
+
+  ! -----------------------------
+  ! Using ER as predictors of growth factors
+  ! -----------------------------
+  i s ON
+   supp_pos supp_neg reap_comp;
+  
+  ! -----------------------------
+  ! Allow ER predictors to covary with each other
+  ! -----------------------------
+  supp_pos WITH supp_neg reap_comp;
+  supp_neg WITH reap_comp;
+  
+OUTPUT:
+  STDYX TECH1 TECH4 MODINDICES(10);

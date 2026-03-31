@@ -23,5 +23,8 @@ i with s;
 
 i on t12_supp_pos t12_supp_neg t12_reap_comp; 
 s on t12_supp_pos t12_supp_neg t12_reap_comp; 
+
+t12_supp_pos with t12_supp_neg t12_reap_comp;
+t12_supp_neg with t12_reap_comp;
 OUTPUT:
 stdyx CINTERVAL

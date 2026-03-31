@@ -1,6 +1,6 @@
 Mplus VERSION 8.3 (Mac)
 MUTHEN & MUTHEN
-10/02/2024  10:12 PM
+03/30/2026   2:49 PM
 
 INPUT INSTRUCTIONS
 
@@ -95,12 +95,12 @@ UNIVARIATE SAMPLE STATISTICS
          Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
         Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
 
-     T1_EMO_WB_COMP        2.993      -0.232       1.067    0.02%       2.600      2.867      3.000
-            4990.000       0.244      -0.016       4.000    1.50%       3.133      3.400
-     T2_EMO_WB_COMP        4.604      -0.339       1.571    0.05%       4.071      4.500      4.643
-            4327.000       0.454       0.161       6.000    1.16%       4.786      5.143
-     T3_EMO_WB_COMP        2.954      -0.125       1.000    0.05%       2.533      2.800      2.933
-            3717.000       0.269      -0.019       4.000    2.13%       3.067      3.400
+     T1_EMO_WB_COMP        0.000      -0.232      -3.897    0.02%      -0.795     -0.256      0.014
+            4990.000       1.000      -0.016       2.037    1.50%       0.284      0.823
+     T2_EMO_WB_COMP        0.000      -0.339      -4.502    0.05%      -0.791     -0.155      0.057
+            4327.000       1.000       0.161       2.072    1.16%       0.269      0.799
+     T3_EMO_WB_COMP        0.000      -0.125      -3.770    0.05%      -0.812     -0.297     -0.040
+            3717.000       1.000      -0.019       2.018    2.13%       0.217      0.860
 
 
 THE MODEL ESTIMATION TERMINATED NORMALLY
@@ -121,32 +121,32 @@ Number of Free Parameters                        8
 
 Loglikelihood
 
-          H0 Value                      -14128.677
-          H1 Value                       -9122.291
+          H0 Value                      -16789.770
+          H1 Value                      -16789.769
 
 Information Criteria
 
-          Akaike (AIC)                   28273.354
-          Bayesian (BIC)                 28325.475
-          Sample-Size Adjusted BIC       28300.054
+          Akaike (AIC)                   33595.540
+          Bayesian (BIC)                 33647.661
+          Sample-Size Adjusted BIC       33622.240
             (n* = (n + 2) / 24)
 
 Chi-Square Test of Model Fit
 
-          Value                          10012.772
+          Value                              0.001
           Degrees of Freedom                     1
-          P-Value                           0.0000
+          P-Value                           0.9709
 
 RMSEA (Root Mean Square Error Of Approximation)
 
-          Estimate                           1.416
-          90 Percent C.I.                    1.393  1.440
-          Probability RMSEA <= .05           0.000
+          Estimate                           0.000
+          90 Percent C.I.                    0.000  0.000
+          Probability RMSEA <= .05           1.000
 
 CFI/TLI
 
-          CFI                                0.000
-          TLI                               -7.825
+          CFI                                1.000
+          TLI                                1.001
 
 Chi-Square Test of Model Fit for the Baseline Model
 
@@ -156,7 +156,7 @@ Chi-Square Test of Model Fit for the Baseline Model
 
 SRMR (Standardized Root Mean Square Residual)
 
-          Value                              2.444
+          Value                              0.000
 
 
 
@@ -176,11 +176,11 @@ MODEL RESULTS
     T3_EMO_WB_         2.000      0.000    999.000    999.000
 
  S        WITH
-    I                  0.035      0.030      1.176      0.240
+    I                  0.050      0.015      3.276      0.001
 
  Means
-    I                  3.032      0.016    194.463      0.000
-    S                  0.017      0.012      1.459      0.144
+    I                  0.000      0.014      0.011      0.991
+    S                 -0.003      0.007     -0.466      0.641
 
  Intercepts
     T1_EMO_WB_         0.000      0.000    999.000    999.000
@@ -188,13 +188,13 @@ MODEL RESULTS
     T3_EMO_WB_         0.000      0.000    999.000    999.000
 
  Variances
-    I                  0.083      0.057      1.465      0.143
-    S                 -0.083      0.030     -2.775      0.006
+    I                  0.474      0.027     17.870      0.000
+    S                 -0.024      0.014     -1.792      0.073
 
  Residual Variances
-    T1_EMO_WB_         0.162      0.058      2.798      0.005
-    T2_EMO_WB_         2.805      0.067     41.689      0.000
-    T3_EMO_WB_         0.395      0.085      4.652      0.000
+    T1_EMO_WB_         0.525      0.027     19.509      0.000
+    T2_EMO_WB_         0.455      0.015     31.062      0.000
+    T3_EMO_WB_         0.432      0.028     15.333      0.000
 
 
 STANDARDIZED MODEL RESULTS
@@ -206,9 +206,9 @@ STDYX Standardization
                     Estimate       S.E.  Est./S.E.    P-Value
 
  I        |
-    T1_EMO_WB_         0.582      0.200      2.912      0.004
-    T2_EMO_WB_         0.170      0.057      2.989      0.003
-    T3_EMO_WB_         0.541      0.187      2.892      0.004
+    T1_EMO_WB_         0.689      0.018     38.274      0.000
+    T2_EMO_WB_         0.687      0.016     43.176      0.000
+    T3_EMO_WB_         0.686      0.021     33.090      0.000
 
  S        |
     T1_EMO_WB_       999.000    999.000    999.000    999.000
@@ -219,7 +219,7 @@ STDYX Standardization
     I                999.000    999.000    999.000    999.000
 
  Means
-    I                 10.501      3.633      2.890      0.004
+    I                  0.000      0.020      0.011      0.991
     S                999.000    999.000    999.000    999.000
 
  Intercepts
@@ -232,9 +232,9 @@ STDYX Standardization
     S                999.000    999.000    999.000    999.000
 
  Residual Variances
-    T1_EMO_WB_         0.661      0.233      2.837      0.005
-    T2_EMO_WB_         0.976      0.009    105.081      0.000
-    T3_EMO_WB_         1.390      0.272      5.115      0.000
+    T1_EMO_WB_         0.525      0.025     21.192      0.000
+    T2_EMO_WB_         0.453      0.011     42.272      0.000
+    T3_EMO_WB_         0.429      0.026     16.459      0.000
 
 
 R-SQUARE
@@ -242,19 +242,19 @@ R-SQUARE
     Observed                                        Two-Tailed
     Variable        Estimate       S.E.  Est./S.E.    P-Value
 
-    T1_EMO_W           0.339      0.233      1.456      0.145
-    T2_EMO_W           0.024      0.009      2.610      0.009
-    T3_EMO_W        Undefined  -0.39008E+00
+    T1_EMO_W           0.475      0.025     19.137      0.000
+    T2_EMO_W           0.547      0.011     50.980      0.000
+    T3_EMO_W           0.571      0.026     21.946      0.000
 
 
 QUALITY OF NUMERICAL RESULTS
 
-     Condition Number for the Information Matrix              0.736E-04
+     Condition Number for the Information Matrix              0.572E-02
        (ratio of smallest to largest eigenvalue)
 
 
-     Beginning Time:  22:12:43
-        Ending Time:  22:12:43
+     Beginning Time:  14:49:00
+        Ending Time:  14:49:00
        Elapsed Time:  00:00:00
 
 

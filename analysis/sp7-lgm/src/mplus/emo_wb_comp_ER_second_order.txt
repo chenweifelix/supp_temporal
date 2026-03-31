@@ -1,0 +1,1543 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+03/30/2026   4:22 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: Second-order LGM for affective well-being (common-set items);
+
+  DATA:
+    FILE = "analysis/sp7-lgm/src/mplus/emo_wb_comp_ER_second_order.dat";
+
+  VARIABLE:
+    NAMES = id_ind id_house
+    t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+       supp_pos supp_neg reap_comp
+       t16_pom t16_happy t16_r_nervous t16_r_difficult
+       t16_r_worry t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+
+    USEVARIABLES =
+      t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+      supp_pos supp_neg reap_comp
+      t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+      t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+
+    CATEGORICAL =
+      t12_pom t12_happy t12_r_nervous t12_r_difficult t12_r_worry
+      t16_pom t16_happy t16_r_nervous t16_r_difficult t16_r_worry
+      t20_pom t20_happy t20_r_nervous t20_r_difficult t20_r_worry;
+
+    MISSING = .;
+
+  ANALYSIS:
+    ESTIMATOR = WLSMV;
+    PARAMETERIZATION = THETA;
+
+  MODEL:
+
+    ! -----------------------------
+    ! First-order latent factors
+    ! -----------------------------
+    ! Use marker-variable identification here.
+    ! Do NOT fix F12/F16/F20 variances to 1 in a second-order LGM.
+
+    F12 BY
+      t12_pom@1
+      t12_happy
+      t12_r_nervous
+      t12_r_difficult
+      t12_r_worry;
+
+    F16 BY
+      t16_pom@1
+      t16_happy
+      t16_r_nervous
+      t16_r_difficult
+      t16_r_worry;
+
+    F20 BY
+      t20_pom@1
+      t20_happy
+      t20_r_nervous
+      t20_r_difficult
+      t20_r_worry;
+
+    ! -----------------------------
+    ! Second-order growth factors
+    ! -----------------------------
+    i s | F12@0 F16@1 F20@2;
+
+    [F12@0 F16@0 F20@0];
+
+    ! -----------------------------
+    ! Correlated uniquenesses
+    ! same items across waves
+    ! -----------------------------
+    t12_pom WITH t16_pom t20_pom;
+    t16_pom WITH t20_pom;
+
+    t12_happy WITH t16_happy t20_happy;
+    t16_happy WITH t20_happy;
+
+    t12_r_nervous WITH t16_r_nervous t20_r_nervous;
+    t16_r_nervous WITH t20_r_nervous;
+
+    t12_r_difficult WITH t16_r_difficult t20_r_difficult;
+    t16_r_difficult WITH t20_r_difficult;
+
+    t12_r_worry WITH t16_r_worry t20_r_worry;
+    t16_r_worry WITH t20_r_worry;
+
+    ! -----------------------------
+    ! Within-wave residual covariance
+    ! between positive items
+    ! -----------------------------
+    t12_pom WITH t12_happy;
+    t16_pom WITH t16_happy;
+    t20_pom WITH t20_happy;
+
+    ! -----------------------------
+    ! Using ER as predictors of growth factors
+    ! -----------------------------
+    i s ON
+     supp_pos supp_neg reap_comp;
+
+    ! -----------------------------
+    ! Allow ER predictors to covary with each other
+    ! -----------------------------
+    supp_pos WITH supp_neg reap_comp;
+    supp_neg WITH reap_comp;
+
+  OUTPUT:
+    STDYX TECH1 TECH4 MODINDICES(10);
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+Second-order LGM for affective well-being (common-set items);
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                   15
+Number of independent variables                                  3
+Number of continuous latent variables                            5
+
+Observed dependent variables
+
+  Binary and ordered categorical (ordinal)
+   T12_POM     T12_HAPP    T12_R_NE    T12_R_DI    T12_R_WO    T16_POM
+   T16_HAPP    T16_R_NE    T16_R_DI    T16_R_WO    T20_POM     T20_HAPP
+   T20_R_NE    T20_R_DI    T20_R_WO
+
+Observed independent variables
+   SUPP_POS    SUPP_NEG    REAP_COM
+
+Continuous latent variables
+   F12         F16         F20         I           S
+
+
+Estimator                                                    WLSMV
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Parameterization                                             THETA
+Link                                                        PROBIT
+
+Input data file(s)
+  analysis/sp7-lgm/src/mplus/emo_wb_comp_ER_second_order.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns            72
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T12_POM       T12_HAPP      T12_R_NE      T12_R_DI      T12_R_WO
+              ________      ________      ________      ________      ________
+ T12_POM        0.996
+ T12_HAPP       0.996         0.999
+ T12_R_NE       0.995         0.999         0.999
+ T12_R_DI       0.995         0.997         0.997         0.998
+ T12_R_WO       0.995         0.998         0.998         0.997         0.999
+ SUPP_POS       0.993         0.996         0.996         0.995         0.996
+ SUPP_NEG       0.992         0.995         0.995         0.994         0.995
+ REAP_COM       0.992         0.995         0.995         0.994         0.995
+ T16_POM        0.863         0.866         0.866         0.864         0.865
+ T16_HAPP       0.863         0.867         0.866         0.865         0.866
+ T16_R_NE       0.863         0.866         0.866         0.864         0.865
+ T16_R_DI       0.863         0.866         0.866         0.864         0.865
+ T16_R_WO       0.863         0.866         0.865         0.864         0.865
+ T20_POM        0.729         0.731         0.731         0.730         0.731
+ T20_HAPP       0.731         0.733         0.733         0.732         0.733
+ T20_R_NE       0.737         0.740         0.740         0.738         0.740
+ T20_R_DI       0.730         0.732         0.732         0.731         0.732
+ T20_R_WO       0.734         0.736         0.736         0.735         0.736
+
+
+           Covariance Coverage
+              SUPP_POS      SUPP_NEG      REAP_COM      T16_POM       T16_HAPP
+              ________      ________      ________      ________      ________
+ SUPP_POS       0.997
+ SUPP_NEG       0.994         0.996
+ REAP_COM       0.994         0.994         0.995
+ T16_POM        0.865         0.864         0.864         0.866
+ T16_HAPP       0.866         0.864         0.865         0.866         0.867
+ T16_R_NE       0.865         0.864         0.864         0.866         0.866
+ T16_R_DI       0.865         0.864         0.864         0.866         0.866
+ T16_R_WO       0.865         0.863         0.864         0.865         0.866
+ T20_POM        0.730         0.730         0.730         0.722         0.722
+ T20_HAPP       0.732         0.732         0.732         0.724         0.724
+ T20_R_NE       0.739         0.739         0.739         0.731         0.731
+ T20_R_DI       0.731         0.731         0.731         0.723         0.724
+ T20_R_WO       0.735         0.735         0.735         0.727         0.727
+
+
+           Covariance Coverage
+              T16_R_NE      T16_R_DI      T16_R_WO      T20_POM       T20_HAPP
+              ________      ________      ________      ________      ________
+ T16_R_NE       0.867
+ T16_R_DI       0.866         0.866
+ T16_R_WO       0.866         0.866         0.866
+ T20_POM        0.722         0.722         0.722         0.731
+ T20_HAPP       0.724         0.724         0.724         0.725         0.733
+ T20_R_NE       0.730         0.730         0.730         0.728         0.730
+ T20_R_DI       0.723         0.723         0.723         0.724         0.724
+ T20_R_WO       0.727         0.727         0.726         0.727         0.728
+
+
+           Covariance Coverage
+              T20_R_NE      T20_R_DI      T20_R_WO
+              ________      ________      ________
+ T20_R_NE       0.740
+ T20_R_DI       0.729         0.732
+ T20_R_WO       0.733         0.728         0.736
+
+
+UNIVARIATE PROPORTIONS AND COUNTS FOR CATEGORICAL VARIABLES
+
+    T12_POM
+      Category 1    0.060          297.000
+      Category 2    0.377         1874.000
+      Category 3    0.389         1935.000
+      Category 4    0.174          862.000
+    T12_HAPP
+      Category 1    0.036          181.000
+      Category 2    0.335         1670.000
+      Category 3    0.436         2173.000
+      Category 4    0.193          963.000
+    T12_R_NE
+      Category 1    0.018           88.000
+      Category 2    0.084          420.000
+      Category 3    0.520         2593.000
+      Category 4    0.378         1884.000
+    T12_R_DI
+      Category 1    0.027          135.000
+      Category 2    0.089          444.000
+      Category 3    0.482         2399.000
+      Category 4    0.402         2001.000
+    T12_R_WO
+      Category 1    0.026          128.000
+      Category 2    0.108          536.000
+      Category 3    0.403         2010.000
+      Category 4    0.463         2310.000
+    T16_POM
+      Category 1    0.010           43.000
+      Category 2    0.270         1169.000
+      Category 3    0.576         2489.000
+      Category 4    0.144          622.000
+    T16_HAPP
+      Category 1    0.007           32.000
+      Category 2    0.298         1288.000
+      Category 3    0.557         2411.000
+      Category 4    0.138          595.000
+    T16_R_NE
+      Category 1    0.029          125.000
+      Category 2    0.222          958.000
+      Category 3    0.651         2813.000
+      Category 4    0.099          428.000
+    T16_R_DI
+      Category 1    0.012           52.000
+      Category 2    0.096          414.000
+      Category 3    0.722         3119.000
+      Category 4    0.171          737.000
+    T16_R_WO
+      Category 1    0.016           69.000
+      Category 2    0.162          698.000
+      Category 3    0.667         2881.000
+      Category 4    0.156          673.000
+    T20_POM
+      Category 1    0.053          192.000
+      Category 2    0.394         1436.000
+      Category 3    0.361         1319.000
+      Category 4    0.192          702.000
+    T20_HAPP
+      Category 1    0.040          147.000
+      Category 2    0.341         1248.000
+      Category 3    0.402         1470.000
+      Category 4    0.217          794.000
+    T20_R_NE
+      Category 1    0.025           92.000
+      Category 2    0.070          259.000
+      Category 3    0.517         1909.000
+      Category 4    0.388         1434.000
+    T20_R_DI
+      Category 1    0.032          118.000
+      Category 2    0.086          315.000
+      Category 3    0.532         1943.000
+      Category 4    0.350         1278.000
+    T20_R_WO
+      Category 1    0.039          142.000
+      Category 2    0.109          401.000
+      Category 3    0.460         1690.000
+      Category 4    0.392         1441.000
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     SUPP_POS              3.242       0.447       1.000   12.95%       2.000      3.000      3.000
+            4974.000       2.351      -0.649       7.000    1.49%       3.000      5.000
+     SUPP_NEG              4.415      -0.436       1.000    3.82%       3.000      5.000      5.000
+            4968.000       2.325      -0.760       7.000    4.37%       5.000      6.000
+     REAP_COMP             5.098      -1.027       1.000    0.56%       4.333      5.000      5.000
+            4967.000       1.058       1.780       7.000    2.72%       5.333      6.000
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+     WARNING:  THE LATENT VARIABLE COVARIANCE MATRIX (PSI) IS NOT POSITIVE
+     DEFINITE.  THIS COULD INDICATE A NEGATIVE VARIANCE/RESIDUAL VARIANCE FOR A
+     LATENT VARIABLE, A CORRELATION GREATER OR EQUAL TO ONE BETWEEN TWO LATENT
+     VARIABLES, OR A LINEAR DEPENDENCY AMONG MORE THAN TWO LATENT VARIABLES.
+     CHECK THE TECH4 OUTPUT FOR MORE INFORMATION.
+     PROBLEM INVOLVING VARIABLE S.
+
+
+     THE STANDARD ERRORS OF THE MODEL PARAMETER ESTIMATES COULD NOT BE
+     COMPUTED.  THE MODEL MAY NOT BE IDENTIFIED.  CHECK YOUR MODEL.
+     PROBLEM INVOLVING THE FOLLOWING PARAMETER:
+     Parameter 76, [ S ]
+
+     THE CONDITION NUMBER IS       0.580D-19.
+
+
+
+MODEL RESULTS
+
+                    Estimate
+
+ I        |
+    F12                1.000
+    F16                1.000
+    F20                1.000
+
+ S        |
+    F12                0.000
+    F16                1.000
+    F20                2.000
+
+ F12      BY
+    T12_POM            1.000
+    T12_HAPPY          1.077
+    T12_R_NERV         1.333
+    T12_R_DIFF         1.376
+    T12_R_WORR         1.060
+
+ F16      BY
+    T16_POM            1.000
+    T16_HAPPY          0.752
+    T16_R_NERV         1.240
+    T16_R_DIFF         1.368
+    T16_R_WORR         1.532
+
+ F20      BY
+    T20_POM            1.000
+    T20_HAPPY          1.038
+    T20_R_NERV         1.414
+    T20_R_DIFF         1.190
+    T20_R_WORR         1.174
+
+ I        ON
+    SUPP_POS          -0.044
+    SUPP_NEG          -0.003
+    REAP_COMP          0.146
+
+ S        ON
+    SUPP_POS           0.014
+    SUPP_NEG          -0.001
+    REAP_COMP         -0.036
+
+ S        WITH
+    I                  0.048
+
+ T12_POM  WITH
+    T16_POM            0.262
+    T20_POM            0.274
+    T12_HAPPY          0.401
+
+ T16_POM  WITH
+    T20_POM            0.244
+    T16_HAPPY          0.490
+
+ T12_HAPP WITH
+    T16_HAPPY          0.370
+    T20_HAPPY          0.304
+
+ T16_HAPP WITH
+    T20_HAPPY          0.350
+
+ T12_R_NE WITH
+    T16_R_NERV         0.177
+    T20_R_NERV         0.222
+
+ T16_R_NE WITH
+    T20_R_NERV         0.112
+
+ T12_R_DI WITH
+    T16_R_DIFF         0.053
+    T20_R_DIFF         0.164
+
+ T16_R_DI WITH
+    T20_R_DIFF         0.059
+
+ T12_R_WO WITH
+    T16_R_WORR         0.254
+    T20_R_WORR         0.244
+
+ T16_R_WO WITH
+    T20_R_WORR         0.160
+
+ T20_POM  WITH
+    T20_HAPPY          0.427
+
+ SUPP_POS WITH
+    SUPP_NEG           0.699
+    REAP_COMP         -0.047
+
+ SUPP_NEG WITH
+    REAP_COMP          0.377
+
+ Means
+    SUPP_POS           3.242
+    SUPP_NEG           4.415
+    REAP_COMP          5.098
+
+ Intercepts
+    F12                0.000
+    F16                0.000
+    F20                0.000
+    I                  0.000
+    S                 -0.065
+
+ Thresholds
+    T12_POM$1         -1.399
+    T12_POM$2          0.384
+    T12_POM$3          1.786
+    T12_HAPP$1        -1.728
+    T12_HAPP$2         0.200
+    T12_HAPP$3         1.771
+    T12_R_NE$1        -2.278
+    T12_R_NE$2        -1.066
+    T12_R_NE$3         1.235
+    T12_R_DI$1        -2.040
+    T12_R_DI$2        -0.958
+    T12_R_DI$3         1.175
+    T12_R_WO$1        -1.922
+    T12_R_WO$2        -0.829
+    T12_R_WO$3         0.742
+    T16_POM$1         -2.660
+    T16_POM$2         -0.381
+    T16_POM$3          1.765
+    T16_HAPP$1        -2.597
+    T16_HAPP$2        -0.318
+    T16_HAPP$3         1.575
+    T16_R_NE$1        -2.267
+    T16_R_NE$2        -0.502
+    T16_R_NE$3         2.326
+    T16_R_DI$1        -2.915
+    T16_R_DI$2        -1.366
+    T16_R_DI$3         1.966
+    T16_R_WO$1        -2.912
+    T16_R_WO$2        -0.926
+    T16_R_WO$3         2.227
+    T20_POM$1         -1.942
+    T20_POM$2         -0.006
+    T20_POM$3          1.303
+    T20_HAPP$1        -2.139
+    T20_HAPP$2        -0.224
+    T20_HAPP$3         1.213
+    T20_R_NE$1        -2.797
+    T20_R_NE$2        -1.789
+    T20_R_NE$3         0.680
+    T20_R_DI$1        -2.405
+    T20_R_DI$2        -1.466
+    T20_R_DI$3         0.747
+    T20_R_WO$1        -2.276
+    T20_R_WO$2        -1.266
+    T20_R_WO$3         0.583
+
+ Variances
+    SUPP_POS           2.351
+    SUPP_NEG           2.325
+    REAP_COMP          1.058
+
+ Residual Variances
+    F12                0.280
+    F16                0.281
+    F20                0.218
+    I                  0.320
+    S                 -0.010
+
+
+STANDARDIZED MODEL RESULTS
+
+                      StdYX
+                    Estimate
+
+ I        |
+    F12                0.744
+    F16                0.703
+    F20                0.705
+
+ S        |
+    F12              999.000
+    F16              999.000
+    F20              999.000
+
+ F12      BY
+    T12_POM            0.621
+    T12_HAPPY          0.649
+    T12_R_NERV         0.726
+    T12_R_DIFF         0.737
+    T12_R_WORR         0.643
+
+ F16      BY
+    T16_POM            0.642
+    T16_HAPPY          0.533
+    T16_R_NERV         0.721
+    T16_R_DIFF         0.754
+    T16_R_WORR         0.789
+
+ F20      BY
+    T20_POM            0.641
+    T20_HAPPY          0.656
+    T20_R_NERV         0.763
+    T20_R_DIFF         0.705
+    T20_R_WORR         0.700
+
+ I        ON
+    SUPP_POS          -0.114
+    SUPP_NEG          -0.008
+    REAP_COMP          0.254
+
+ S        ON
+    SUPP_POS         999.000
+    SUPP_NEG         999.000
+    REAP_COMP        999.000
+
+ S        WITH
+    I                999.000
+
+ T12_POM  WITH
+    T16_POM            0.262
+    T20_POM            0.274
+    T12_HAPPY          0.401
+
+ T16_POM  WITH
+    T20_POM            0.244
+    T16_HAPPY          0.490
+
+ T12_HAPP WITH
+    T16_HAPPY          0.370
+    T20_HAPPY          0.304
+
+ T16_HAPP WITH
+    T20_HAPPY          0.350
+
+ T12_R_NE WITH
+    T16_R_NERV         0.177
+    T20_R_NERV         0.222
+
+ T16_R_NE WITH
+    T20_R_NERV         0.112
+
+ T12_R_DI WITH
+    T16_R_DIFF         0.053
+    T20_R_DIFF         0.164
+
+ T16_R_DI WITH
+    T20_R_DIFF         0.059
+
+ T12_R_WO WITH
+    T16_R_WORR         0.254
+    T20_R_WORR         0.244
+
+ T16_R_WO WITH
+    T20_R_WORR         0.160
+
+ T20_POM  WITH
+    T20_HAPPY          0.427
+
+ SUPP_POS WITH
+    SUPP_NEG           0.299
+    REAP_COMP         -0.030
+
+ SUPP_NEG WITH
+    REAP_COMP          0.241
+
+ Means
+    SUPP_POS           2.114
+    SUPP_NEG           2.895
+    REAP_COMP          4.956
+
+ Intercepts
+    F12                0.000
+    F16                0.000
+    F20                0.000
+    I                  0.000
+    S                999.000
+
+ Thresholds
+    T12_POM$1         -1.097
+    T12_POM$2          0.301
+    T12_POM$3          1.400
+    T12_HAPP$1        -1.314
+    T12_HAPP$2         0.152
+    T12_HAPP$3         1.347
+    T12_R_NE$1        -1.567
+    T12_R_NE$2        -0.733
+    T12_R_NE$3         0.849
+    T12_R_DI$1        -1.379
+    T12_R_DI$2        -0.648
+    T12_R_DI$3         0.794
+    T12_R_WO$1        -1.472
+    T12_R_WO$2        -0.635
+    T12_R_WO$3         0.568
+    T16_POM$1         -2.038
+    T16_POM$2         -0.292
+    T16_POM$3          1.353
+    T16_HAPP$1        -2.197
+    T16_HAPP$2        -0.269
+    T16_HAPP$3         1.332
+    T16_R_NE$1        -1.572
+    T16_R_NE$2        -0.348
+    T16_R_NE$3         1.613
+    T16_R_DI$1        -1.916
+    T16_R_DI$2        -0.898
+    T16_R_DI$3         1.292
+    T16_R_WO$1        -1.789
+    T16_R_WO$2        -0.569
+    T16_R_WO$3         1.368
+    T20_POM$1         -1.490
+    T20_POM$2         -0.005
+    T20_POM$3          1.000
+    T20_HAPP$1        -1.615
+    T20_HAPP$2        -0.169
+    T20_HAPP$3         0.916
+    T20_R_NE$1        -1.806
+    T20_R_NE$2        -1.155
+    T20_R_NE$3         0.439
+    T20_R_DI$1        -1.705
+    T20_R_DI$2        -1.039
+    T20_R_DI$3         0.529
+    T20_R_WO$1        -1.624
+    T20_R_WO$2        -0.904
+    T20_R_WO$3         0.416
+
+ Variances
+    SUPP_POS           1.000
+    SUPP_NEG           1.000
+    REAP_COMP          1.000
+
+ Residual Variances
+    F12                0.447
+    F16                0.400
+    F20                0.311
+    I                  0.921
+    S                999.000
+
+
+MODEL COMMAND WITH FINAL ESTIMATES USED AS STARTING VALUES
+
+     i s | f12@0 f16@1 f20@2;
+
+     f12 BY t12_pom@1;
+     f12 BY t12_happy*1.07725;
+     f12 BY t12_r_nervous*1.33341;
+     f12 BY t12_r_difficult*1.37624;
+     f12 BY t12_r_worry*1.06045;
+     f16 BY t16_pom@1;
+     f16 BY t16_happy*0.75214;
+     f16 BY t16_r_nervous*1.23994;
+     f16 BY t16_r_difficult*1.36766;
+     f16 BY t16_r_worry*1.53211;
+     f20 BY t20_pom@1;
+     f20 BY t20_happy*1.03847;
+     f20 BY t20_r_nervous*1.41379;
+     f20 BY t20_r_difficult*1.18989;
+     f20 BY t20_r_worry*1.17380;
+
+     i ON supp_pos*-0.04362;
+     i ON supp_neg*-0.00326;
+     i ON reap_comp*0.14565;
+     s ON supp_pos*0.01417;
+     s ON supp_neg*-0.00086;
+     s ON reap_comp*-0.03640;
+
+     t12_pom WITH t16_pom*0.26194;
+     t12_pom WITH t20_pom*0.27367;
+     t12_pom WITH t12_happy*0.40108;
+     t16_pom WITH t20_pom*0.24370;
+     t16_pom WITH t16_happy*0.49048;
+     t12_happy WITH t16_happy*0.37040;
+     t12_happy WITH t20_happy*0.30411;
+     t16_happy WITH t20_happy*0.35047;
+     t12_r_nervous WITH t16_r_nervous*0.17742;
+     t12_r_nervous WITH t20_r_nervous*0.22236;
+     t16_r_nervous WITH t20_r_nervous*0.11242;
+     t12_r_difficult WITH t16_r_difficult*0.05333;
+     t12_r_difficult WITH t20_r_difficult*0.16423;
+     t16_r_difficult WITH t20_r_difficult*0.05856;
+     t12_r_worry WITH t16_r_worry*0.25358;
+     t12_r_worry WITH t20_r_worry*0.24383;
+     t16_r_worry WITH t20_r_worry*0.15983;
+     t20_pom WITH t20_happy*0.42724;
+     supp_pos WITH supp_neg*0.69940;
+     supp_pos WITH reap_comp*-0.04681;
+     supp_neg WITH reap_comp*0.37733;
+     s WITH i*0.04843;
+
+     [ supp_pos*3.24165 ];
+     [ supp_neg*4.41486 ];
+     [ reap_comp*5.09823 ];
+     [ f12@0 ];
+     [ f16@0 ];
+     [ f20@0 ];
+     [ i@0 ];
+     [ s*-0.06492 ];
+
+     [ t12_pom$1*-1.39868 ];
+     [ t12_pom$2*0.38447 ];
+     [ t12_pom$3*1.78624 ];
+     [ t12_happ$1*-1.72769 ];
+     [ t12_happ$2*0.19999 ];
+     [ t12_happ$3*1.77101 ];
+     [ t12_r_ne$1*-2.27832 ];
+     [ t12_r_ne$2*-1.06551 ];
+     [ t12_r_ne$3*1.23451 ];
+     [ t12_r_di$1*-2.03952 ];
+     [ t12_r_di$2*-0.95800 ];
+     [ t12_r_di$3*1.17501 ];
+     [ t12_r_wo$1*-1.92194 ];
+     [ t12_r_wo$2*-0.82881 ];
+     [ t12_r_wo$3*0.74194 ];
+     [ t16_pom$1*-2.65950 ];
+     [ t16_pom$2*-0.38073 ];
+     [ t16_pom$3*1.76545 ];
+     [ t16_happ$1*-2.59669 ];
+     [ t16_happ$2*-0.31794 ];
+     [ t16_happ$3*1.57484 ];
+     [ t16_r_ne$1*-2.26702 ];
+     [ t16_r_ne$2*-0.50154 ];
+     [ t16_r_ne$3*2.32593 ];
+     [ t16_r_di$1*-2.91463 ];
+     [ t16_r_di$2*-1.36611 ];
+     [ t16_r_di$3*1.96586 ];
+     [ t16_r_wo$1*-2.91197 ];
+     [ t16_r_wo$2*-0.92572 ];
+     [ t16_r_wo$3*2.22701 ];
+     [ t20_pom$1*-1.94151 ];
+     [ t20_pom$2*-0.00647 ];
+     [ t20_pom$3*1.30286 ];
+     [ t20_happ$1*-2.13917 ];
+     [ t20_happ$2*-0.22366 ];
+     [ t20_happ$3*1.21259 ];
+     [ t20_r_ne$1*-2.79663 ];
+     [ t20_r_ne$2*-1.78863 ];
+     [ t20_r_ne$3*0.68006 ];
+     [ t20_r_di$1*-2.40454 ];
+     [ t20_r_di$2*-1.46570 ];
+     [ t20_r_di$3*0.74670 ];
+     [ t20_r_wo$1*-2.27553 ];
+     [ t20_r_wo$2*-1.26590 ];
+     [ t20_r_wo$3*0.58279 ];
+
+     supp_pos*2.35134;
+     supp_neg*2.32526;
+     reap_comp*1.05827;
+     f12*0.28000;
+     f16*0.28088;
+     f20*0.21761;
+     i*0.31952;
+     s*-0.00952;
+
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION
+
+
+           TAU
+              T12_POM$      T12_POM$      T12_POM$      T12_HAPP      T12_HAPP
+              ________      ________      ________      ________      ________
+                  1             2             3             4             5
+
+
+           TAU
+              T12_HAPP      T12_R_NE      T12_R_NE      T12_R_NE      T12_R_DI
+              ________      ________      ________      ________      ________
+                  6             7             8             9            10
+
+
+           TAU
+              T12_R_DI      T12_R_DI      T12_R_WO      T12_R_WO      T12_R_WO
+              ________      ________      ________      ________      ________
+                 11            12            13            14            15
+
+
+           TAU
+              T16_POM$      T16_POM$      T16_POM$      T16_HAPP      T16_HAPP
+              ________      ________      ________      ________      ________
+                 16            17            18            19            20
+
+
+           TAU
+              T16_HAPP      T16_R_NE      T16_R_NE      T16_R_NE      T16_R_DI
+              ________      ________      ________      ________      ________
+                 21            22            23            24            25
+
+
+           TAU
+              T16_R_DI      T16_R_DI      T16_R_WO      T16_R_WO      T16_R_WO
+              ________      ________      ________      ________      ________
+                 26            27            28            29            30
+
+
+           TAU
+              T20_POM$      T20_POM$      T20_POM$      T20_HAPP      T20_HAPP
+              ________      ________      ________      ________      ________
+                 31            32            33            34            35
+
+
+           TAU
+              T20_HAPP      T20_R_NE      T20_R_NE      T20_R_NE      T20_R_DI
+              ________      ________      ________      ________      ________
+                 36            37            38            39            40
+
+
+           TAU
+              T20_R_DI      T20_R_DI      T20_R_WO      T20_R_WO      T20_R_WO
+              ________      ________      ________      ________      ________
+                 41            42            43            44            45
+
+
+           NU
+              T12_POM       T12_HAPP      T12_R_NE      T12_R_DI      T12_R_WO
+              ________      ________      ________      ________      ________
+                  0             0             0             0             0
+
+
+           NU
+              SUPP_POS      SUPP_NEG      REAP_COM      T16_POM       T16_HAPP
+              ________      ________      ________      ________      ________
+                  0             0             0             0             0
+
+
+           NU
+              T16_R_NE      T16_R_DI      T16_R_WO      T20_POM       T20_HAPP
+              ________      ________      ________      ________      ________
+                  0             0             0             0             0
+
+
+           NU
+              T20_R_NE      T20_R_DI      T20_R_WO
+              ________      ________      ________
+                  0             0             0
+
+
+           LAMBDA
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ T12_POM            0             0             0             0             0
+ T12_HAPP          46             0             0             0             0
+ T12_R_NE          47             0             0             0             0
+ T12_R_DI          48             0             0             0             0
+ T12_R_WO          49             0             0             0             0
+ SUPP_POS           0             0             0             0             0
+ SUPP_NEG           0             0             0             0             0
+ REAP_COM           0             0             0             0             0
+ T16_POM            0             0             0             0             0
+ T16_HAPP           0            50             0             0             0
+ T16_R_NE           0            51             0             0             0
+ T16_R_DI           0            52             0             0             0
+ T16_R_WO           0            53             0             0             0
+ T20_POM            0             0             0             0             0
+ T20_HAPP           0             0            54             0             0
+ T20_R_NE           0             0            55             0             0
+ T20_R_DI           0             0            56             0             0
+ T20_R_WO           0             0            57             0             0
+
+
+           LAMBDA
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ T12_POM            0             0             0
+ T12_HAPP           0             0             0
+ T12_R_NE           0             0             0
+ T12_R_DI           0             0             0
+ T12_R_WO           0             0             0
+ SUPP_POS           0             0             0
+ SUPP_NEG           0             0             0
+ REAP_COM           0             0             0
+ T16_POM            0             0             0
+ T16_HAPP           0             0             0
+ T16_R_NE           0             0             0
+ T16_R_DI           0             0             0
+ T16_R_WO           0             0             0
+ T20_POM            0             0             0
+ T20_HAPP           0             0             0
+ T20_R_NE           0             0             0
+ T20_R_DI           0             0             0
+ T20_R_WO           0             0             0
+
+
+           THETA
+              T12_POM       T12_HAPP      T12_R_NE      T12_R_DI      T12_R_WO
+              ________      ________      ________      ________      ________
+ T12_POM            0
+ T12_HAPP          58             0
+ T12_R_NE           0             0             0
+ T12_R_DI           0             0             0             0
+ T12_R_WO           0             0             0             0             0
+ SUPP_POS           0             0             0             0             0
+ SUPP_NEG           0             0             0             0             0
+ REAP_COM           0             0             0             0             0
+ T16_POM           59             0             0             0             0
+ T16_HAPP           0            60             0             0             0
+ T16_R_NE           0             0            62             0             0
+ T16_R_DI           0             0             0            63             0
+ T16_R_WO           0             0             0             0            64
+ T20_POM           65             0             0             0             0
+ T20_HAPP           0            67             0             0             0
+ T20_R_NE           0             0            70             0             0
+ T20_R_DI           0             0             0            72             0
+ T20_R_WO           0             0             0             0            74
+
+
+           THETA
+              SUPP_POS      SUPP_NEG      REAP_COM      T16_POM       T16_HAPP
+              ________      ________      ________      ________      ________
+ SUPP_POS           0
+ SUPP_NEG           0             0
+ REAP_COM           0             0             0
+ T16_POM            0             0             0             0
+ T16_HAPP           0             0             0            61             0
+ T16_R_NE           0             0             0             0             0
+ T16_R_DI           0             0             0             0             0
+ T16_R_WO           0             0             0             0             0
+ T20_POM            0             0             0            66             0
+ T20_HAPP           0             0             0             0            68
+ T20_R_NE           0             0             0             0             0
+ T20_R_DI           0             0             0             0             0
+ T20_R_WO           0             0             0             0             0
+
+
+           THETA
+              T16_R_NE      T16_R_DI      T16_R_WO      T20_POM       T20_HAPP
+              ________      ________      ________      ________      ________
+ T16_R_NE           0
+ T16_R_DI           0             0
+ T16_R_WO           0             0             0
+ T20_POM            0             0             0             0
+ T20_HAPP           0             0             0            69             0
+ T20_R_NE          71             0             0             0             0
+ T20_R_DI           0            73             0             0             0
+ T20_R_WO           0             0            75             0             0
+
+
+           THETA
+              T20_R_NE      T20_R_DI      T20_R_WO
+              ________      ________      ________
+ T20_R_NE           0
+ T20_R_DI           0             0
+ T20_R_WO           0             0             0
+
+
+           ALPHA
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+                  0             0             0             0            76
+
+
+           ALPHA
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+                 77            78            79
+
+
+           BETA
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12                0             0             0             0             0
+ F16                0             0             0             0             0
+ F20                0             0             0             0             0
+ I                  0             0             0             0             0
+ S                  0             0             0             0             0
+ SUPP_POS           0             0             0             0             0
+ SUPP_NEG           0             0             0             0             0
+ REAP_COM           0             0             0             0             0
+
+
+           BETA
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ F12                0             0             0
+ F16                0             0             0
+ F20                0             0             0
+ I                 80            81            82
+ S                 83            84            85
+ SUPP_POS           0             0             0
+ SUPP_NEG           0             0             0
+ REAP_COM           0             0             0
+
+
+           PSI
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12               86
+ F16                0            87
+ F20                0             0            88
+ I                  0             0             0            89
+ S                  0             0             0            90            91
+ SUPP_POS           0             0             0             0             0
+ SUPP_NEG           0             0             0             0             0
+ REAP_COM           0             0             0             0             0
+
+
+           PSI
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS          92
+ SUPP_NEG          93            94
+ REAP_COM          95            96            97
+
+
+     STARTING VALUES
+
+
+           TAU
+              T12_POM$      T12_POM$      T12_POM$      T12_HAPP      T12_HAPP
+              ________      ________      ________      ________      ________
+               -1.557        -0.159         0.940        -1.795        -0.329
+
+
+           TAU
+              T12_HAPP      T12_R_NE      T12_R_NE      T12_R_NE      T12_R_DI
+              ________      ________      ________      ________      ________
+                0.867        -2.105        -1.271         0.311        -1.925
+
+
+           TAU
+              T12_R_DI      T12_R_DI      T12_R_WO      T12_R_WO      T12_R_WO
+              ________      ________      ________      ________      ________
+               -1.194         0.248        -1.948        -1.111         0.092
+
+
+           TAU
+              T16_POM$      T16_POM$      T16_POM$      T16_HAPP      T16_HAPP
+              ________      ________      ________      ________      ________
+               -2.328        -0.582         1.063        -2.437        -0.510
+
+
+           TAU
+              T16_HAPP      T16_R_NE      T16_R_NE      T16_R_NE      T16_R_DI
+              ________      ________      ________      ________      ________
+                1.091        -1.897        -0.673         1.287        -2.256
+
+
+           TAU
+              T16_R_DI      T16_R_DI      T16_R_WO      T16_R_WO      T16_R_WO
+              ________      ________      ________      ________      ________
+               -1.238         0.952        -2.145        -0.925         1.012
+
+
+           TAU
+              T20_POM$      T20_POM$      T20_POM$      T20_HAPP      T20_HAPP
+              ________      ________      ________      ________      ________
+               -1.620        -0.135         0.869        -1.749        -0.302
+
+
+           TAU
+              T20_HAPP      T20_R_NE      T20_R_NE      T20_R_NE      T20_R_DI
+              ________      ________      ________      ________      ________
+                0.782        -1.962        -1.310         0.284        -1.848
+
+
+           TAU
+              T20_R_DI      T20_R_DI      T20_R_WO      T20_R_WO      T20_R_WO
+              ________      ________      ________      ________      ________
+               -1.183         0.386        -1.767        -1.046         0.274
+
+
+           NU
+              T12_POM       T12_HAPP      T12_R_NE      T12_R_DI      T12_R_WO
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           NU
+              SUPP_POS      SUPP_NEG      REAP_COM      T16_POM       T16_HAPP
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           NU
+              T16_R_NE      T16_R_DI      T16_R_WO      T20_POM       T20_HAPP
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           NU
+              T20_R_NE      T20_R_DI      T20_R_WO
+              ________      ________      ________
+                0.000         0.000         0.000
+
+
+           LAMBDA
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ T12_POM        1.000         0.000         0.000         0.000         0.000
+ T12_HAPP       1.006         0.000         0.000         0.000         0.000
+ T12_R_NE       0.793         0.000         0.000         0.000         0.000
+ T12_R_DI       0.878         0.000         0.000         0.000         0.000
+ T12_R_WO       0.731         0.000         0.000         0.000         0.000
+ SUPP_POS       0.000         0.000         0.000         0.000         0.000
+ SUPP_NEG       0.000         0.000         0.000         0.000         0.000
+ REAP_COM       0.000         0.000         0.000         0.000         0.000
+ T16_POM        0.000         1.000         0.000         0.000         0.000
+ T16_HAPP       0.000         0.816         0.000         0.000         0.000
+ T16_R_NE       0.000         0.622         0.000         0.000         0.000
+ T16_R_DI       0.000         0.764         0.000         0.000         0.000
+ T16_R_WO       0.000         0.740         0.000         0.000         0.000
+ T20_POM        0.000         0.000         1.000         0.000         0.000
+ T20_HAPP       0.000         0.000         0.981         0.000         0.000
+ T20_R_NE       0.000         0.000         0.792         0.000         0.000
+ T20_R_DI       0.000         0.000         0.807         0.000         0.000
+ T20_R_WO       0.000         0.000         0.772         0.000         0.000
+
+
+           LAMBDA
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ T12_POM        0.000         0.000         0.000
+ T12_HAPP       0.000         0.000         0.000
+ T12_R_NE       0.000         0.000         0.000
+ T12_R_DI       0.000         0.000         0.000
+ T12_R_WO       0.000         0.000         0.000
+ SUPP_POS       1.000         0.000         0.000
+ SUPP_NEG       0.000         1.000         0.000
+ REAP_COM       0.000         0.000         1.000
+ T16_POM        0.000         0.000         0.000
+ T16_HAPP       0.000         0.000         0.000
+ T16_R_NE       0.000         0.000         0.000
+ T16_R_DI       0.000         0.000         0.000
+ T16_R_WO       0.000         0.000         0.000
+ T20_POM        0.000         0.000         0.000
+ T20_HAPP       0.000         0.000         0.000
+ T20_R_NE       0.000         0.000         0.000
+ T20_R_DI       0.000         0.000         0.000
+ T20_R_WO       0.000         0.000         0.000
+
+
+           THETA
+              T12_POM       T12_HAPP      T12_R_NE      T12_R_DI      T12_R_WO
+              ________      ________      ________      ________      ________
+ T12_POM        1.000
+ T12_HAPP       0.000         1.000
+ T12_R_NE       0.000         0.000         1.000
+ T12_R_DI       0.000         0.000         0.000         1.000
+ T12_R_WO       0.000         0.000         0.000         0.000         1.000
+ SUPP_POS       0.000         0.000         0.000         0.000         0.000
+ SUPP_NEG       0.000         0.000         0.000         0.000         0.000
+ REAP_COM       0.000         0.000         0.000         0.000         0.000
+ T16_POM        0.000         0.000         0.000         0.000         0.000
+ T16_HAPP       0.000         0.000         0.000         0.000         0.000
+ T16_R_NE       0.000         0.000         0.000         0.000         0.000
+ T16_R_DI       0.000         0.000         0.000         0.000         0.000
+ T16_R_WO       0.000         0.000         0.000         0.000         0.000
+ T20_POM        0.000         0.000         0.000         0.000         0.000
+ T20_HAPP       0.000         0.000         0.000         0.000         0.000
+ T20_R_NE       0.000         0.000         0.000         0.000         0.000
+ T20_R_DI       0.000         0.000         0.000         0.000         0.000
+ T20_R_WO       0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              SUPP_POS      SUPP_NEG      REAP_COM      T16_POM       T16_HAPP
+              ________      ________      ________      ________      ________
+ SUPP_POS       0.000
+ SUPP_NEG       0.000         0.000
+ REAP_COM       0.000         0.000         0.000
+ T16_POM        0.000         0.000         0.000         1.000
+ T16_HAPP       0.000         0.000         0.000         0.000         1.000
+ T16_R_NE       0.000         0.000         0.000         0.000         0.000
+ T16_R_DI       0.000         0.000         0.000         0.000         0.000
+ T16_R_WO       0.000         0.000         0.000         0.000         0.000
+ T20_POM        0.000         0.000         0.000         0.000         0.000
+ T20_HAPP       0.000         0.000         0.000         0.000         0.000
+ T20_R_NE       0.000         0.000         0.000         0.000         0.000
+ T20_R_DI       0.000         0.000         0.000         0.000         0.000
+ T20_R_WO       0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              T16_R_NE      T16_R_DI      T16_R_WO      T20_POM       T20_HAPP
+              ________      ________      ________      ________      ________
+ T16_R_NE       1.000
+ T16_R_DI       0.000         1.000
+ T16_R_WO       0.000         0.000         1.000
+ T20_POM        0.000         0.000         0.000         1.000
+ T20_HAPP       0.000         0.000         0.000         0.000         1.000
+ T20_R_NE       0.000         0.000         0.000         0.000         0.000
+ T20_R_DI       0.000         0.000         0.000         0.000         0.000
+ T20_R_WO       0.000         0.000         0.000         0.000         0.000
+
+
+           THETA
+              T20_R_NE      T20_R_DI      T20_R_WO
+              ________      ________      ________
+ T20_R_NE       1.000
+ T20_R_DI       0.000         1.000
+ T20_R_WO       0.000         0.000         1.000
+
+
+           ALPHA
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           ALPHA
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+                3.242         4.415         5.098
+
+
+           BETA
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            0.000         0.000         0.000         1.000         0.000
+ F16            0.000         0.000         0.000         1.000         1.000
+ F20            0.000         0.000         0.000         1.000         2.000
+ I              0.000         0.000         0.000         0.000         0.000
+ S              0.000         0.000         0.000         0.000         0.000
+ SUPP_POS       0.000         0.000         0.000         0.000         0.000
+ SUPP_NEG       0.000         0.000         0.000         0.000         0.000
+ REAP_COM       0.000         0.000         0.000         0.000         0.000
+
+
+           BETA
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ F12            0.000         0.000         0.000
+ F16            0.000         0.000         0.000
+ F20            0.000         0.000         0.000
+ I              0.000         0.000         0.000
+ S              0.000         0.000         0.000
+ SUPP_POS       0.000         0.000         0.000
+ SUPP_NEG       0.000         0.000         0.000
+ REAP_COM       0.000         0.000         0.000
+
+
+           PSI
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            0.050
+ F16            0.000         0.050
+ F20            0.000         0.000         0.050
+ I              0.000         0.000         0.000         0.050
+ S              0.000         0.000         0.000         0.000         0.050
+ SUPP_POS       0.000         0.000         0.000         0.000         0.000
+ SUPP_NEG       0.000         0.000         0.000         0.000         0.000
+ REAP_COM       0.000         0.000         0.000         0.000         0.000
+
+
+           PSI
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS       1.176
+ SUPP_NEG       0.000         1.163
+ REAP_COM       0.000         0.000         0.529
+
+
+TECHNICAL 4 OUTPUT
+
+
+     ESTIMATES DERIVED FROM THE MODEL
+
+
+           ESTIMATED MEANS FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+                0.587         0.378         0.170         0.587        -0.208
+
+
+           ESTIMATED MEANS FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+                3.242         4.415         5.098
+
+
+           ESTIMATED COVARIANCE MATRIX FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            0.627
+ F16            0.388         0.703
+ F20            0.429         0.455         0.699
+ I              0.347         0.388         0.429         0.347
+ S              0.041         0.034         0.026         0.041        -0.008
+ SUPP_POS      -0.112        -0.077        -0.043        -0.112         0.034
+ SUPP_NEG       0.017         0.011         0.005         0.017        -0.006
+ REAP_COM       0.155         0.115         0.076         0.155        -0.040
+
+
+           ESTIMATED COVARIANCE MATRIX FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS       2.351
+ SUPP_NEG       0.699         2.325
+ REAP_COM      -0.047         0.377         1.058
+
+
+           ESTIMATED CORRELATION MATRIX FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            1.000
+ F16            0.585         1.000
+ F20            0.649         0.650         1.000
+ I              0.744         0.786         0.872         1.000
+ S            999.000       999.000       999.000       999.000       999.000
+ SUPP_POS      -0.092        -0.060        -0.033        -0.124       999.000
+ SUPP_NEG       0.014         0.009         0.004         0.019       999.000
+ REAP_COM       0.190         0.134         0.088         0.256       999.000
+
+
+           ESTIMATED CORRELATION MATRIX FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS       1.000
+ SUPP_NEG       0.299         1.000
+ REAP_COM      -0.030         0.241         1.000
+
+
+     ESTIMATES DERIVED FROM THE MODEL
+
+
+           S.E. FOR ESTIMATED MEANS FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+                6.724        13.530        20.613         6.724         7.210
+
+
+           S.E. FOR ESTIMATED MEANS FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+                0.010         0.009         0.019
+
+
+           EST./S.E. FOR ESTIMATED MEANS FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+                0.087         0.028         0.008         0.087        -0.029
+
+
+           EST./S.E. FOR ESTIMATED MEANS FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+              337.608       517.718       263.480
+
+
+           TWO-TAILED P-VALUE FOR ESTIMATED MEANS FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+                0.930         0.978         0.993         0.930         0.977
+
+
+           TWO-TAILED P-VALUE FOR ESTIMATED MEANS FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+                0.000         0.000         0.000
+
+
+           S.E. FOR ESTIMATED COVARIANCE MATRIX FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            0.291
+ F16            0.774         1.444
+ F20            1.274         2.130         3.021
+ I              0.290         0.774         1.274         0.290
+ S              0.505         0.694         0.903         0.505         0.231
+ SUPP_POS       1.320         2.630         3.994         1.320         1.388
+ SUPP_NEG       1.765         3.519         5.345         1.765         1.859
+ REAP_COM       0.825         1.646         2.500         0.825         0.870
+
+
+           S.E. FOR ESTIMATED COVARIANCE MATRIX FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS       0.004
+ SUPP_NEG       0.006         0.003
+ REAP_COM       0.014         0.013         0.018
+
+
+           EST./S.E. FOR ESTIMATED COVARIANCE MATRIX FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            2.155
+ F16            0.502         0.487
+ F20            0.337         0.214         0.231
+ I              1.197         0.502         0.337         1.197
+ S              0.082         0.048         0.029         0.082        -0.033
+ SUPP_POS      -0.085        -0.029        -0.011        -0.085         0.025
+ SUPP_NEG       0.010         0.003         0.001         0.010        -0.003
+ REAP_COM       0.188         0.070         0.030         0.188        -0.045
+
+
+           EST./S.E. FOR ESTIMATED COVARIANCE MATRIX FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS     597.475
+ SUPP_NEG     126.862       745.778
+ REAP_COM      -3.400        30.115        60.187
+
+
+           TWO-TAILED P-VALUE FOR ESTIMATED COVARIANCE MATRIX FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            0.031
+ F16            0.616         0.627
+ F20            0.736         0.831         0.817
+ I              0.231         0.616         0.736         0.231
+ S              0.935         0.961         0.977         0.935         0.974
+ SUPP_POS       0.933         0.977         0.991         0.933         0.980
+ SUPP_NEG       0.992         0.997         0.999         0.992         0.997
+ REAP_COM       0.851         0.944         0.976         0.851         0.964
+
+
+           TWO-TAILED P-VALUE FOR ESTIMATED COVARIANCE MATRIX FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS       0.000
+ SUPP_NEG       0.000         0.000
+ REAP_COM       0.001         0.000         0.000
+
+
+           S.E. FOR ESTIMATED CORRELATION MATRIX FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            0.000
+ F16            0.455         0.000
+ F20            0.538         0.977         0.000
+ I              0.142         0.465         0.576         0.000
+ S            999.000       999.000       999.000       999.000         0.000
+ SUPP_POS       1.091         2.042         3.106         1.472       999.000
+ SUPP_NEG       1.461         2.753         4.193         1.963       999.000
+ REAP_COM       0.997         1.900         2.909         1.321       999.000
+
+
+           S.E. FOR ESTIMATED CORRELATION MATRIX FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS       0.000
+ SUPP_NEG       0.002         0.000
+ REAP_COM       0.009         0.008         0.000
+
+
+           EST./S.E. FOR ESTIMATED CORRELATION MATRIX FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12          999.000
+ F16            1.287       999.000
+ F20            1.206         0.665       999.000
+ I              5.231         1.689         1.515       999.000
+ S              1.000         1.000         1.000         1.000       999.000
+ SUPP_POS      -0.084        -0.029        -0.011        -0.084         1.000
+ SUPP_NEG       0.010         0.003         0.001         0.010         1.000
+ REAP_COM       0.191         0.070         0.030         0.194         1.000
+
+
+           EST./S.E. FOR ESTIMATED CORRELATION MATRIX FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS     999.000
+ SUPP_NEG     141.848       999.000
+ REAP_COM      -3.428        31.943       999.000
+
+
+           TWO-TAILED P-VALUE FOR ESTIMATED CORRELATION MATRIX FOR THE LATENT VARIABLES
+              F12           F16           F20           I             S
+              ________      ________      ________      ________      ________
+ F12            0.000
+ F16            0.198         0.000
+ F20            0.228         0.506         0.000
+ I              0.000         0.091         0.130         0.000
+ S              0.317         0.317         0.317         0.317         0.000
+ SUPP_POS       0.933         0.977         0.991         0.933         0.317
+ SUPP_NEG       0.992         0.997         0.999         0.992         0.317
+ REAP_COM       0.849         0.944         0.976         0.847         0.317
+
+
+           TWO-TAILED P-VALUE FOR ESTIMATED CORRELATION MATRIX FOR THE LATENT VARIABLES
+              SUPP_POS      SUPP_NEG      REAP_COM
+              ________      ________      ________
+ SUPP_POS       0.000
+ SUPP_NEG       0.000         0.000
+ REAP_COM       0.001         0.000         0.000
+
+
+     Beginning Time:  16:22:34
+        Ending Time:  16:22:35
+       Elapsed Time:  00:00:01
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

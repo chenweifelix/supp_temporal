@@ -1,0 +1,271 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+03/30/2026   2:49 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE:
+  lgm_emo_wb_comp
+  DATA:
+  FILE = "./analysis/sp6-lgm_each_var/src/mplus/emo_wb_comp.dat";
+
+  VARIABLE:
+  NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp;
+   MISSING=.;
+
+  MODEL:
+  i s |
+  t1_emo_wb_comp@0
+  t2_emo_wb_comp@1
+  t3_emo_wb_comp@2
+  OUTPUT:
+  stdyx
+
+
+
+*** WARNING in VARIABLE command
+  Note that only the first 8 characters of variable names are used in the output.
+  Shorten variable names to avoid any confusion.
+   1 WARNING(S) FOUND IN THE INPUT INSTRUCTIONS
+
+
+
+
+lgm_emo_wb_comp
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        4990
+
+Number of dependent variables                                    3
+Number of independent variables                                  0
+Number of continuous latent variables                            2
+
+Observed dependent variables
+
+  Continuous
+   T1_EMO_WB_  T2_EMO_WB_  T3_EMO_WB_
+
+Continuous latent variables
+   I           S
+
+
+Estimator                                                       ML
+Information matrix                                        OBSERVED
+Maximum number of iterations                                  1000
+Convergence criterion                                    0.500D-04
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+
+Input data file(s)
+  ./analysis/sp6-lgm_each_var/src/mplus/emo_wb_comp.dat
+
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of missing data patterns             4
+
+
+COVARIANCE COVERAGE OF DATA
+
+Minimum covariance coverage value   0.100
+
+
+     PROPORTION OF DATA PRESENT
+
+
+           Covariance Coverage
+              T1_EMO_W      T2_EMO_W      T3_EMO_W
+              ________      ________      ________
+ T1_EMO_W       1.000
+ T2_EMO_W       0.867         0.867
+ T3_EMO_W       0.745         0.736         0.745
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     T1_EMO_WB_COMP        0.000      -0.232      -3.897    0.02%      -0.795     -0.256      0.014
+            4990.000       1.000      -0.016       2.037    1.50%       0.284      0.823
+     T2_EMO_WB_COMP        0.000      -0.339      -4.502    0.05%      -0.791     -0.155      0.057
+            4327.000       1.000       0.161       2.072    1.16%       0.269      0.799
+     T3_EMO_WB_COMP        0.000      -0.125      -3.770    0.05%      -0.812     -0.297     -0.040
+            3717.000       1.000      -0.019       2.018    2.13%       0.217      0.860
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+     WARNING:  THE LATENT VARIABLE COVARIANCE MATRIX (PSI) IS NOT POSITIVE
+     DEFINITE.  THIS COULD INDICATE A NEGATIVE VARIANCE/RESIDUAL VARIANCE FOR A
+     LATENT VARIABLE, A CORRELATION GREATER OR EQUAL TO ONE BETWEEN TWO LATENT
+     VARIABLES, OR A LINEAR DEPENDENCY AMONG MORE THAN TWO LATENT VARIABLES.
+     CHECK THE TECH4 OUTPUT FOR MORE INFORMATION.
+     PROBLEM INVOLVING VARIABLE S.
+
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                        8
+
+Loglikelihood
+
+          H0 Value                      -16789.770
+          H1 Value                      -16789.769
+
+Information Criteria
+
+          Akaike (AIC)                   33595.540
+          Bayesian (BIC)                 33647.661
+          Sample-Size Adjusted BIC       33622.240
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                              0.001
+          Degrees of Freedom                     1
+          P-Value                           0.9709
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.000
+          90 Percent C.I.                    0.000  0.000
+          Probability RMSEA <= .05           1.000
+
+CFI/TLI
+
+          CFI                                1.000
+          TLI                                1.001
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           3406.351
+          Degrees of Freedom                     3
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value                              0.000
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ I        |
+    T1_EMO_WB_         1.000      0.000    999.000    999.000
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+    T3_EMO_WB_         1.000      0.000    999.000    999.000
+
+ S        |
+    T1_EMO_WB_         0.000      0.000    999.000    999.000
+    T2_EMO_WB_         1.000      0.000    999.000    999.000
+    T3_EMO_WB_         2.000      0.000    999.000    999.000
+
+ S        WITH
+    I                  0.050      0.015      3.276      0.001
+
+ Means
+    I                  0.000      0.014      0.011      0.991
+    S                 -0.003      0.007     -0.466      0.641
+
+ Intercepts
+    T1_EMO_WB_         0.000      0.000    999.000    999.000
+    T2_EMO_WB_         0.000      0.000    999.000    999.000
+    T3_EMO_WB_         0.000      0.000    999.000    999.000
+
+ Variances
+    I                  0.474      0.027     17.870      0.000
+    S                 -0.024      0.014     -1.792      0.073
+
+ Residual Variances
+    T1_EMO_WB_         0.525      0.027     19.509      0.000
+    T2_EMO_WB_         0.455      0.015     31.062      0.000
+    T3_EMO_WB_         0.432      0.028     15.333      0.000
+
+
+STANDARDIZED MODEL RESULTS
+
+
+STDYX Standardization
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+ I        |
+    T1_EMO_WB_         0.689      0.018     38.274      0.000
+    T2_EMO_WB_         0.687      0.016     43.176      0.000
+    T3_EMO_WB_         0.686      0.021     33.090      0.000
+
+ S        |
+    T1_EMO_WB_       999.000    999.000    999.000    999.000
+    T2_EMO_WB_       999.000    999.000    999.000    999.000
+    T3_EMO_WB_       999.000    999.000    999.000    999.000
+
+ S        WITH
+    I                999.000    999.000    999.000    999.000
+
+ Means
+    I                  0.000      0.020      0.011      0.991
+    S                999.000    999.000    999.000    999.000
+
+ Intercepts
+    T1_EMO_WB_         0.000      0.000    999.000    999.000
+    T2_EMO_WB_         0.000      0.000    999.000    999.000
+    T3_EMO_WB_         0.000      0.000    999.000    999.000
+
+ Variances
+    I                  1.000      0.000    999.000    999.000
+    S                999.000    999.000    999.000    999.000
+
+ Residual Variances
+    T1_EMO_WB_         0.525      0.025     21.192      0.000
+    T2_EMO_WB_         0.453      0.011     42.272      0.000
+    T3_EMO_WB_         0.429      0.026     16.459      0.000
+
+
+R-SQUARE
+
+    Observed                                        Two-Tailed
+    Variable        Estimate       S.E.  Est./S.E.    P-Value
+
+    T1_EMO_W           0.475      0.025     19.137      0.000
+    T2_EMO_W           0.547      0.011     50.980      0.000
+    T3_EMO_W           0.571      0.026     21.946      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.572E-02
+       (ratio of smallest to largest eigenvalue)
+
+
+     Beginning Time:  14:49:00
+        Ending Time:  14:49:00
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

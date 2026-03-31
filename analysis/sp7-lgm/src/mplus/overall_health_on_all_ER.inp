@@ -17,9 +17,13 @@ t2_overall_health@1
 t3_overall_health@2 
 t4_overall_health@3 
 t5_overall_health@4;
+
 i with s; 
 
 i on t12_supp_pos t12_supp_neg t12_reap_comp; 
 s on t12_supp_pos t12_supp_neg t12_reap_comp; 
+
+t12_supp_pos with t12_supp_neg t12_reap_comp;
+t12_supp_neg with t12_reap_comp;
 OUTPUT:
 stdyx CINTERVAL

@@ -1,0 +1,30 @@
+TITLE:
+emo_wb_comp_ER
+DATA:
+FILE = "analysis/sp7-lgm/src/mplus/emo_wb_comp_ER.dat";
+ 
+VARIABLE:
+NAMES = t1_emo_wb_comp t2_emo_wb_comp t3_emo_wb_comp 
+    t12_supp_pos t12_supp_neg
+    t12_reap_comp; 
+MISSING=.;
+
+ANALYSIS:
+ESTIMATOR = MLR
+
+MODEL:
+  i s |
+  t1_emo_wb_comp@0
+  t2_emo_wb_comp@1
+  t3_emo_wb_comp@2;
+
+  i with s;
+
+  i on t12_supp_pos t12_supp_neg t12_reap_comp;
+  s on t12_supp_pos t12_supp_neg t12_reap_comp;
+  
+  t12_supp_pos with t12_supp_neg t12_reap_comp;
+  t12_supp_neg with t12_reap_comp;
+
+OUTPUT:
+stdyx CINTERVAL
